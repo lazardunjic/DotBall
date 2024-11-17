@@ -1,6 +1,7 @@
 # This file is used to ignore files which are generated
 # ----------------------------------------------------------------------------
-
+build/
+*.user
 *~
 *.autosave
 *.a
@@ -38,6 +39,8 @@ Thumbs.db
 # qtcreator generated files
 *.pro.user*
 CMakeLists.txt.user*
+CMakeFiles/
+
 
 # xemacs temporary files
 *.flc
