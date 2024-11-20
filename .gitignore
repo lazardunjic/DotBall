@@ -69,6 +69,7 @@ CMakeFiles/
 *.opensdf
 *.vcxproj
 *vcxproj.*
+.vscode/
 
 # MinGW generated files
 *.Debug
