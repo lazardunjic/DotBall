@@ -1,4 +1,3 @@
-#include "player.hpp"
-#include <iostream>
+#include "player.h"
 
-
+player::player() {}

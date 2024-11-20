@@ -13,10 +13,10 @@ find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
 
 set(PROJECT_SOURCES
-        main.cpp
-        mainwindow.cpp
-        mainwindow.h
-        mainwindow.ui
+        src/main.cpp
+        src/mainwindow.cpp
+        src/mainwindow.h
+        src/mainwindow.ui
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
@@ -26,6 +26,11 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         resources.qrc
         images/background.jpeg
         resources.qrc
+        src/player.h src/player.cpp
+        src/ball.h src/ball.cpp
+        src/team.h src/team.cpp
+        src/gameSettings.h src/gameSettings.cpp
+        src/mode.h src/mode.cpp
     )
 # Define target properties for Android with Qt 6 as:
 #    set_property(TARGET DotBall APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR

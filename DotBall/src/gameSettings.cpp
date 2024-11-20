@@ -1,2 +1,2 @@
-#include "gameSettings.hpp"
+#include "gameSettings.h"
 #include <iostream>

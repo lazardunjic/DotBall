@@ -1,2 +1,2 @@
-#include "mode.hpp"
+#include "mode.h"
 #include <iostream>
