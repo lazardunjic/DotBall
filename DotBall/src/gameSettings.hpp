@@ -1,4 +1,0 @@
-#ifndef GAMESETTINGS_HPP
-#define GAMESETTINGS_HPP
-
-#endif
