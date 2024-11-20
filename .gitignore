@@ -40,7 +40,14 @@ Thumbs.db
 *.pro.user*
 CMakeLists.txt.user*
 CMakeFiles/
-
+*.files
+*.includes
+*.config
+*.creator
+.creator.user
+*.cxxflags
+*.cflags
+.qtc_clangd/
 
 # xemacs temporary files
 *.flc
