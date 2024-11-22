@@ -31,6 +31,9 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         src/team.h src/team.cpp
         src/gameSettings.h src/gameSettings.cpp
         src/mode.h src/mode.cpp
+        src/help.h
+        src/help.cpp
+        src/help.ui
     )
 # Define target properties for Android with Qt 6 as:
 #    set_property(TARGET DotBall APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR
