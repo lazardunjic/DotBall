@@ -18,6 +18,8 @@ public:
     ~MainWindow();
 protected:
     void paintEvent(QPaintEvent *event) override; // Deklaracija paintEvent funkcije
+private slots:
+    void openGameSettings();
 
 private:
     Ui::MainWindow *ui;
