@@ -12,9 +12,14 @@ private:
 
 
 public:
+    Ball(std::pair<float, float> m_position, float m_radius, float m_speed);
     void move(float x, float y);
 
+    ~Ball();
+
     std::pair<float, float> position() const;
+
+
 };
 
 
