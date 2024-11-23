@@ -32,8 +32,8 @@ podešavanje same aplikacije.
 
 ## Opis slučajeva upotrebe:
 
-<div style="text-align: center; font-weight: bold;">Igranje partije </div>
-<br>
+### Igranje partije ###
+
 
 **Kratak opis:** Igrač započinje jednu partiju igre odabirom odgovarajuće opcija iz glavnog menija aplikacije. Aplikacija učitava podešavanja partije i generiše kod za pristup drugih igrača. Ostali igrači pristupaju partiji uz pomoć koda i partija počinje. Nakon odigrane partije, aplikacija skladišti informacije o odigranoj partiji.
 
@@ -49,39 +49,38 @@ zatim je kod za pristup podeljen ostalim igračima.
 **Osnovni tok:**
 1. Host bira dugme “Create room” iz glavnog menija.
 2. Aplikacija prikazuje prozor za podešavanje partije. <br>
-2.1. Prelazi se na slučaj upotrebe podešavanje partije, po završetku prelazi se na korak 3.
+   2.1. Prelazi se na slučaj upotrebe podešavanje partije, po završetku prelazi se na korak 3.
 3. Aplikacija dohvata informacije o podešavanjima partije.
 4. Aplikacija generiše kod za pristup igri.
 5. Drugi igrači se pridružuju partiji koristeći kod.
 6. Igrači biraju timove.
 7. Host pokreće igru.
 8. Aplikacija konstruiše uslov završetka partije u zavisnosti od izabranog moda igre. <br>
-8.1. Ako je izabran mod na vreme potrebno je konstuisati tajmer. <br>
-8.1.1. Aplikacija konstruiše tajmer i započinje odbrojavanje. <br>
-8.1.2. Prelazi se na korak 9. <br>
-8.2. Ako je izabran mod na golove potrebno je konstruisati uslov zaustavljanja za golove.<br>
-8.2.1. Aplikacija postavlja maksimalni broj golova jednog tima na odabranu vrednost.<br>
-8.2.2. Prelazi se na korak 9.
+   8.1. Ako je izabran mod na vreme potrebno je konstuisati tajmer. <br>
+        8.1.1. Aplikacija konstruiše tajmer i započinje odbrojavanje. <br>
+        8.1.2. Prelazi se na korak 9. <br>
+   8.2. Ako je izabran mod na golove potrebno je konstruisati uslov zaustavljanja za golove.<br>
+        8.2.1. Aplikacija postavlja maksimalni broj golova jednog tima na odabranu vrednost.<br>
+        8.2.2. Prelazi se na korak 9.
 9. Aplikacija bira tim koji će da izvede loptu.
 10. Sve dok nije ispunjen uslov zaustavljanja, ponavljaju se naredni koraci. <br>
-10.1. Tim izabran za izvođenje lopte, izvodi loptu. <br>
-10.2. Aplikacija proverava da li je postignut gol. <br> 
-10.2.1. Ako je postignut gol, potrebno je promeniti rezultat i postaviti tim za izvođenje. <br>
-10.2.1.1. Aplikacija povećava broj golova ekipi koja je postigla gol. <br>
-10.2.1.2. Ako je ispunjen uslov zaustavljanja prelazi se na korak 11.<br>
-10.2.1.3. Aplikacija postavlja tim koji je primio gol za tim koji izvodi loptu.<br>
-10.2.1.4. Prelazi se na korak 10.1.<br>
-10.3. Igrač pritiska dugme za promenu stanja igre.<br>
-10.4. Aplikacija proverava dugme koje je igrač pritisnuo.<br>
-10.4.1. Ako je pritisnuto dugme za šut, potrebno je proveriti da li je lopta u radijusu za šutiranje lopte. <br>
-10.4.1.1. Aplikacija proverava da li je lopta u radijusu za šutiranje lopte igrača koji je pritisnuo dugme za šutiranje. <br>
-10.4.1.1.1. Ako je lopta u radijusu za šutiranje lopte, potrebno je poslati loptu u smeru šuta. <br>
-10.4.1.1.1.1. Aplikacija pomera loptu u smeru šuta. <br>
-10.4.2. Ako je pritisnuto dugme za pomeranje igrača, igrač se pomera u
-odgovarajućem smeru. <br>
-10.4.2.1. Aplikacija pomera igrača u odgovarajućem smeru.
+   10.1. Tim izabran za izvođenje lopte, izvodi loptu. <br>
+   10.2. Aplikacija proverava da li je postignut gol. <br> 
+        10.2.1. Ako je postignut gol, potrebno je promeniti rezultat i postaviti tim za izvođenje. <br>
+            10.2.1.1. Aplikacija povećava broj golova ekipi koja je postigla gol. <br>
+            10.2.1.2. Ako je ispunjen uslov zaustavljanja prelazi se na korak 11.<br>
+            10.2.1.3. Aplikacija postavlja tim koji je primio gol za tim koji izvodi loptu.<br>
+            10.2.1.4. Prelazi se na korak 10.1.<br>
+   10.3. Igrač pritiska dugme za promenu stanja igre.<br>
+   10.4. Aplikacija proverava dugme koje je igrač pritisnuo.<br>
+       10.4.1. Ako je pritisnuto dugme za šut, potrebno je proveriti da li je lopta u radijusu za šutiranje lopte. <br>
+           10.4.1.1. Aplikacija proverava da li je lopta u radijusu za šutiranje lopte igrača koji je pritisnuo dugme za šutiranje. <br>
+               10.4.1.1.1. Ako je lopta u radijusu za šutiranje lopte, potrebno je poslati loptu u smeru šuta. <br>
+                   10.4.1.1.1.1. Aplikacija pomera loptu u smeru šuta. <br>
+       10.4.2. Ako je pritisnuto dugme za pomeranje igrača, igrač se pomera u odgovarajućem smeru. <br>
+           10.4.2.1. Aplikacija pomera igrača u odgovarajućem smeru.
 11. Po ispunjenju uslova zaustavljanja, potrebno je prikazati konačan rezultat.
-11.1. Aplikacija prikazuje konačan rezultat.
+   11.1. Aplikacija prikazuje konačan rezultat.
 12. Aplikacija ažurira rang listu.
 13. Aplikacija prikazuje glavni meni. <br>
 
@@ -99,7 +98,7 @@ odgovarajućem smeru. <br>
 <br><br>
 
 
-<div style="text-align: center; font-weight: bold;">Podešavanje partije </div> <br>
+### Podešavanje partije ###
 
 **Kratak opis:** 
 Korisnik podešava opcije za novu partiju, uključujući broj igrača, mod igre, boju timova i korisničko ime i generiše kod za pristup ostalim igračima.
@@ -135,7 +134,7 @@ Room".
 <img src="dijagram_sekvenci_podesavanje_partije.png">
 <br><br>
 
-<div style="text-align: center; font-weight: bold;">Pristup partiji</div><br>
+### Pristup partiji ###
 
 **Kratak opis:** Igrač se povezuje na postojeću partiju pomoću dobijenog koda i unosi korisničko ime.
 
@@ -170,7 +169,7 @@ Room".
 <img src="dijagram_sekvenci_pristup_partiji.png">
 <br><br>
 
-<div style="text-align: center; font-weight: bold;">Podešavanje igre</div><br>
+### Podešavanje igre ###
 
 **Kratak opis:**  Igrač podešava igru, odnosno jačinu zvuka i uključivanje/isključivanje muzike.
 
@@ -199,7 +198,7 @@ Promena nivoa zvuka i statusa muzike mora biti trenutna bez ometanja igre.
 <img src="dijagram_sekvenci_game_settings.png">
 <br><br>
 
-<div style="text-align: center; font-weight: bold;">Prikaz najboljih rezultata</div><br>
+### Prikaz najboljih rezultata ###
 
 **Kratak opis:** Igrač pristupa opciji za pregled najboljih rezultata u glavnom meniju aplikacije. Aplikacija prikazuje rang listu sa najboljim rezultatima igrača koji su postignuti tokom odigranih partija.
 
@@ -225,7 +224,7 @@ najnovijih podataka o rezultatima.
 <img src="dijagram_sekvenci_bestplayers.png">
 <br><br>
 
-<div style="text-align: center; font-weight: bold;">Pomoć</div><br>
+### Pomoć ###
 
 **Kratak opis:** Igrač iz glavnog menija bira opciju „Help“. Otvara se prozor sa intrukcijama za igranje igre. Nakon što pročita potrebne informacije igrač može da zatvori prozor i vraća se na glavni meni.
 
