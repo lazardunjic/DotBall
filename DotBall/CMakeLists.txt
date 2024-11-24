@@ -18,6 +18,7 @@ set(PROJECT_SOURCES
         src/mainwindow.h
         src/mainwindow.ui
         src/gameSettings.ui
+        src/joinGame.ui
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
@@ -32,6 +33,9 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         src/gameSettings.h src/gameSettings.cpp
         src/mode.h src/mode.cpp
         src/gameSettings.ui
+        src/joinGame.h
+        src/joinGame.cpp
+        src/joinGame.ui
 
     )
 # Define target properties for Android with Qt 6 as:

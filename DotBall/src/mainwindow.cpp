@@ -1,6 +1,7 @@
 #include "mainwindow.h"
 #include "./ui_mainwindow.h"
 #include "gameSettings.h"
+#include "joinGame.h"
 #include <QPainter>
 #include <QDialog>
 MainWindow::MainWindow(QWidget *parent)
@@ -9,6 +10,8 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
     connect(ui->pushButton_settings,&QPushButton::clicked,this,&MainWindow::openGameSettings);
+    connect(ui->pushButton_joinGame, &QPushButton::clicked, this, &MainWindow::openJoinGame);
+
 }
 
 MainWindow::~MainWindow()
@@ -28,7 +31,6 @@ void MainWindow::openGameSettings() {
     GameSett dialog(this);
 
 
-    // Pokaži prozor i sačekaj rezultat
     if (dialog.exec() == QDialog::Accepted) {
         int intensity = dialog.getSoundIntensity();
         bool music = dialog.isMusicOn();
@@ -36,5 +38,18 @@ void MainWindow::openGameSettings() {
         // Iskoristi ove vrednosti u aplikaciji
         qDebug() << "Sound Intensity:" << intensity;
         qDebug() << "Music On:" << music;
+    }
+}
+void MainWindow::openJoinGame() {
+    JoinGame dialog(this);
+
+    if (dialog.exec() == QDialog::Accepted) {
+        QString username = dialog.getUsername();
+        QString gameCode = dialog.getGameCode();
+
+        qDebug() << "Username:" << username;
+        qDebug() << "Game Code:" << gameCode;
+
+        // Dalja logika za pridruživanje igri...
     }
 }
