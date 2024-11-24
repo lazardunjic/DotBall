@@ -36,6 +36,9 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         src/joinGame.h
         src/joinGame.cpp
         src/joinGame.ui
+        src/bestPlayers.h
+        src/bestPlayers.cpp
+        src/bestPlayers.ui
 
     )
 # Define target properties for Android with Qt 6 as:

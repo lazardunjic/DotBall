@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>BestPlayers</class>
+ <widget class="QDialog" name="BestPlayers">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>400</width>
+    <height>300</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Best Players</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">background-color: rgb(143, 240, 164);</string>
+  </property>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
