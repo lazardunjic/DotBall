@@ -251,3 +251,5 @@ najnovijih podataka o rezultatima.
 <img src="dijagram_sekvenci_help.png">
 
 ## Dijagram klasa
+
+<img src="dijagram_klasa1.png">
