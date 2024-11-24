@@ -2,6 +2,7 @@
 #include "./ui_mainwindow.h"
 #include <QPainter>
 #include "help.h"
+#include "newGame.h"
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -9,6 +10,7 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
     connect(ui->pushButton_help,&QPushButton::clicked,this,&MainWindow::openHelpWindow);
+    connect(ui->pushButton_newGame,&QPushButton::clicked,this,&MainWindow :: openNewGameWindow);
 }
 
 MainWindow::~MainWindow()
@@ -19,6 +21,11 @@ MainWindow::~MainWindow()
 void MainWindow::openHelpWindow(){
     Help helpWindow(this);
     helpWindow.exec();
+}
+
+void MainWindow :: openNewGameWindow(){
+    NewGame newGameWindow(this);
+    newGameWindow.exec();
 }
 void MainWindow::paintEvent(QPaintEvent *event)
 {

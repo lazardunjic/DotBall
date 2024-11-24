@@ -21,6 +21,7 @@ protected:
 
 private slots:
     void openHelpWindow();
+    void openNewGameWindow();
 
 private:
     Ui::MainWindow *ui;
