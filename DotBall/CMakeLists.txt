@@ -26,7 +26,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
         resources.qrc
-        images/background.jpeg
+
         src/player.h src/player.cpp
         src/ball.h src/ball.cpp
         src/team.h src/team.cpp
@@ -36,6 +36,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         src/joinGame.h
         src/joinGame.cpp
         src/joinGame.ui
+        images/dot.png images/DtBall.gif images/image1.jpeg images/background.jpeg images/image3.jpeg
 
     )
 # Define target properties for Android with Qt 6 as:

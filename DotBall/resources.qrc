@@ -1,5 +1,8 @@
 <RCC>
     <qresource prefix="/">
         <file>images/background.jpeg</file>
+        <file>images/image1.jpeg</file>
+        <file>images/image3.jpeg</file>
+        <file>images/dot.png</file>
     </qresource>
 </RCC>
