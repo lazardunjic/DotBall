@@ -20,10 +20,13 @@
    <property name="geometry">
     <rect>
      <x>140</x>
-     <y>90</y>
+     <y>70</y>
      <width>113</width>
      <height>25</height>
     </rect>
+   </property>
+   <property name="focusPolicy">
+    <enum>Qt::FocusPolicy::NoFocus</enum>
    </property>
    <property name="styleSheet">
     <string notr="true">background-color: rgb(255, 255, 255);</string>
@@ -33,10 +36,13 @@
    <property name="geometry">
     <rect>
      <x>140</x>
-     <y>170</y>
+     <y>140</y>
      <width>113</width>
      <height>25</height>
     </rect>
+   </property>
+   <property name="focusPolicy">
+    <enum>Qt::FocusPolicy::NoFocus</enum>
    </property>
    <property name="styleSheet">
     <string notr="true">background-color: rgb(255, 255, 255);</string>
@@ -46,7 +52,7 @@
    <property name="geometry">
     <rect>
      <x>160</x>
-     <y>140</y>
+     <y>110</y>
      <width>91</width>
      <height>17</height>
     </rect>
@@ -63,7 +69,7 @@ color: rgb(255, 255, 255);</string>
    <property name="geometry">
     <rect>
      <x>140</x>
-     <y>60</y>
+     <y>40</y>
      <width>111</width>
      <height>17</height>
     </rect>
@@ -81,6 +87,9 @@ color: rgb(255, 255, 255);</string>
      <height>25</height>
     </rect>
    </property>
+   <property name="focusPolicy">
+    <enum>Qt::FocusPolicy::NoFocus</enum>
+   </property>
    <property name="styleSheet">
     <string notr="true">color: rgb(143, 240, 164);
 background-color: rgb(154, 153, 150);</string>
@@ -97,6 +106,9 @@ background-color: rgb(154, 153, 150);</string>
      <width>89</width>
      <height>25</height>
     </rect>
+   </property>
+   <property name="focusPolicy">
+    <enum>Qt::FocusPolicy::NoFocus</enum>
    </property>
    <property name="styleSheet">
     <string notr="true">background-color: rgb(154, 153, 150);
