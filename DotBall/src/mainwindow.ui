@@ -35,7 +35,7 @@
    </size>
   </property>
   <property name="windowTitle">
-   <string>MainWindow</string>
+   <string>DotBall</string>
   </property>
   <property name="iconSize">
    <size>
@@ -47,64 +47,60 @@
    <widget class="QWidget" name="verticalLayoutWidget">
     <property name="geometry">
      <rect>
-      <x>240</x>
-      <y>270</y>
-      <width>611</width>
+      <x>360</x>
+      <y>330</y>
+      <width>371</width>
       <height>391</height>
      </rect>
     </property>
     <layout class="QVBoxLayout" name="verticalLayout">
      <item>
       <widget class="QPushButton" name="pushButton_newGame">
+       <property name="styleSheet">
+        <string notr="true">font: 500 12pt &quot;Ubuntu&quot;;</string>
+       </property>
        <property name="text">
-        <string>New game</string>
+        <string>NEW GAME</string>
        </property>
       </widget>
      </item>
      <item>
       <widget class="QPushButton" name="pushButton_joinGame">
+       <property name="styleSheet">
+        <string notr="true">font: 500 12pt &quot;Ubuntu&quot;;</string>
+       </property>
        <property name="text">
-        <string>Join game</string>
+        <string>JOIN GAME</string>
        </property>
       </widget>
      </item>
      <item>
       <widget class="QPushButton" name="pushButton_bestPlayers">
+       <property name="styleSheet">
+        <string notr="true">font: 500 12pt &quot;Ubuntu&quot;;</string>
+       </property>
        <property name="text">
-        <string>Best players</string>
+        <string>BEST PLAYERS</string>
        </property>
       </widget>
      </item>
      <item>
       <widget class="QPushButton" name="pushButton_help">
+       <property name="styleSheet">
+        <string notr="true">font: 500 12pt &quot;Ubuntu&quot;;</string>
+       </property>
        <property name="text">
-        <string>Help</string>
+        <string>HELP</string>
        </property>
       </widget>
      </item>
      <item>
       <widget class="QPushButton" name="pushButton_settings">
-       <property name="text">
-        <string>Settings</string>
+       <property name="styleSheet">
+        <string notr="true">font: 500 12pt &quot;Ubuntu&quot;;</string>
        </property>
-      </widget>
-     </item>
-    </layout>
-   </widget>
-   <widget class="QWidget" name="gridLayoutWidget">
-    <property name="geometry">
-     <rect>
-      <x>310</x>
-      <y>70</y>
-      <width>451</width>
-      <height>171</height>
-     </rect>
-    </property>
-    <layout class="QGridLayout" name="gridLayout_4">
-     <item row="1" column="0">
-      <widget class="QLabel" name="label">
        <property name="text">
-        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:48pt;&quot;&gt;DotBall&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        <string>SETTINGS</string>
        </property>
       </widget>
      </item>
