@@ -23,6 +23,10 @@ private slots:
     void openJoinGame();
     void openBestPlayers();
 
+private slots:
+    void openHelpWindow();
+    void openNewGameWindow();
+
 private:
     Ui::MainWindow *ui;
 };

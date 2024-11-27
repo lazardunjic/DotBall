@@ -5,6 +5,9 @@
 #include "bestPlayers.h"
 #include <QPainter>
 #include <QDialog>
+#include "help.h"
+#include "newGame.h"
+
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
@@ -14,6 +17,9 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->pushButton_joinGame, &QPushButton::clicked, this, &MainWindow::openJoinGame);
     connect(ui->pushButton_bestPlayers, &QPushButton::clicked, this, &MainWindow::openBestPlayers);
 
+
+    connect(ui->pushButton_help,&QPushButton::clicked,this,&MainWindow::openHelpWindow);
+    connect(ui->pushButton_newGame,&QPushButton::clicked,this,&MainWindow :: openNewGameWindow);
 }
 
 MainWindow::~MainWindow()
@@ -21,6 +27,15 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
+void MainWindow::openHelpWindow(){
+    Help helpWindow(this);
+    helpWindow.exec();
+}
+
+void MainWindow :: openNewGameWindow(){
+    NewGame newGameWindow(this);
+    newGameWindow.exec();
+}
 void MainWindow::paintEvent(QPaintEvent *event)
 {
     QMainWindow::paintEvent(event); // Poziva originalni paintEvent
