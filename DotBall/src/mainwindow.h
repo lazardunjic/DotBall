@@ -21,6 +21,7 @@ protected:
 private slots:
     void openGameSettings();
     void openJoinGame();
+    void openBestPlayers();
 
 private:
     Ui::MainWindow *ui;

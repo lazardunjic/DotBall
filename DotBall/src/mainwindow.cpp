@@ -2,6 +2,7 @@
 #include "./ui_mainwindow.h"
 #include "gameSettings.h"
 #include "joinGame.h"
+#include "bestPlayers.h"
 #include <QPainter>
 #include <QDialog>
 MainWindow::MainWindow(QWidget *parent)
@@ -11,6 +12,7 @@ MainWindow::MainWindow(QWidget *parent)
     ui->setupUi(this);
     connect(ui->pushButton_settings,&QPushButton::clicked,this,&MainWindow::openGameSettings);
     connect(ui->pushButton_joinGame, &QPushButton::clicked, this, &MainWindow::openJoinGame);
+    connect(ui->pushButton_bestPlayers, &QPushButton::clicked, this, &MainWindow::openBestPlayers);
 
 }
 
@@ -53,3 +55,9 @@ void MainWindow::openJoinGame() {
         // Dalja logika za pridruživanje igri...
     }
 }
+void MainWindow::openBestPlayers()
+{
+    BestPlayers dialog(this);
+    dialog.exec();
+}
+
