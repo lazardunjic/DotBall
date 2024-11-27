@@ -14,7 +14,8 @@
    <string>Best Players</string>
   </property>
   <property name="styleSheet">
-   <string notr="true">background-color: rgb(143, 240, 164);</string>
+   <string notr="true">background-image: url(:/images/image1.jpeg);
+background-position:center</string>
   </property>
  </widget>
  <resources/>
