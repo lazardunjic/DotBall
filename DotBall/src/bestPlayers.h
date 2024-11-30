@@ -14,6 +14,7 @@ class BestPlayers : public QDialog
 public:
      BestPlayers(QWidget *parent = nullptr);
     ~BestPlayers();
+     void showList();;
 
 private:
     Ui::BestPlayers *ui;

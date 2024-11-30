@@ -13,3 +13,7 @@ BestPlayers::~BestPlayers()
 {
     delete ui;
 }
+
+void BestPlayers::showList(){
+
+}

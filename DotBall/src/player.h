@@ -8,7 +8,7 @@ class Player
 {
 public:
     Player();
-    Player(QString username, float radius, float shootRadius);
+    Player(QString username, float radius, float shotRadius);
     ~Player();
     void movePlayer(std::pair<float,float> posChange);
     void shoot(Ball ball);
@@ -19,11 +19,11 @@ public:
     std::pair<float, float> position() const;
     void setPosition(const std::pair<float, float> &newPosition);
 
-private:
+protected: //changed to protected because of class Host
     QString m_username;
     std::pair<float, float> m_position;
     float m_radius;
-    float m_shootRadius;
+    float m_shotRadius;
     float m_speed;
 
 
