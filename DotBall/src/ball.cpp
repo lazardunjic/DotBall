@@ -2,6 +2,11 @@
 #include <iostream>
 
 
+Ball::Ball()
+{
+
+}
+
 Ball::Ball(std::pair<float, float> m_position, float m_radius, float m_speed)
 : m_position(std::move(m_position)), m_radius(m_radius),m_speed(m_speed){}
 

@@ -10,13 +10,15 @@ private:
     int m_goalNum;
 
 public:
+    Team();
     Team(const std::list<Player> &players, int goalNum = 0);
     ~Team();
 
     void addPlayer(Player player);;
-    int scoreChange();;
+    void scoreChange();;
     void chooseTeam();;
 
+    int goalNum() const;
 };
 
 #endif
