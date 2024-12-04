@@ -1,12 +1,45 @@
 #include "game.h"
+#include "playernode.h"
+#include "player.h"
+#include <QPixmap>
+
+Game::Game(): QGraphicsView(){
+    m_field = new Field();
+
+    setScene(m_field);
 
 
-Game::Game(Ball& ball, std::pair<Team, Team>& teams) :
-    m_ball(ball), m_teams(teams)
-{
+
+    // Vestacki primer za proveru
+    Player* player1 = new Player();
+    PlayerNode* playerNode1 = new PlayerNode(nullptr, player1, QColor(71, 156, 252));
+
+    playerNode1->setPos(m_field->width()/4 + playerNode1->rect().width()/2, m_field->height()/2 - playerNode1->rect().height()/2);
+
+    Player* player2 = new Player();
+    PlayerNode* playerNode2 = new PlayerNode(nullptr, player2, QColor(255, 78, 78));
+
+    playerNode2->setPos(3*m_field->width()/4 - playerNode1->rect().width(), m_field->height()/2 - playerNode2->rect().height()/2);
+
+    m_field->addPlayer(playerNode1);
+    m_field->addPlayer(playerNode2);
+
+    playerNode1->setFlag(QGraphicsItem::ItemIsFocusable);
+    playerNode1->setFocus();
+
+    setFixedSize(1260,730);
+    setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
 
 }
 
+Game::~Game()
+{
+    delete m_ball;
+    delete m_field;
+    delete m_teams.first;
+    delete m_teams.second;
+}
 
 void Game::beginGame()
 {
@@ -18,9 +51,9 @@ void Game::endGame()
 
 };
 
-void Game::setBallHolder(const Team &newBallHolder)
+void Game::setBallHolder(Team *newBallHolder)
 {
-    ballHolder = newBallHolder;
+    m_ballHolder = newBallHolder;
 }
 
 void Game::kickOff()
@@ -35,7 +68,7 @@ void Game::keyCallback()
 
 std::pair<int, int> Game::getCurrentResult()
 {
-    return std::make_pair(m_teams.first.goalNum(), m_teams.second.goalNum());
+    return std::make_pair(m_teams.first->goalNum(), m_teams.second->goalNum());
 }
 
 // bool Game::isGoal()

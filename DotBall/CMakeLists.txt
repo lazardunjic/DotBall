@@ -48,6 +48,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         images/lobby1.png
         images/lobby2.png
         images/help.png
+        images/pitch.png
 
         src/bestPlayers.h
         src/bestPlayers.cpp
@@ -63,6 +64,10 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         src/game.h src/game.cpp
         src/host.h src/host.cpp
         src/newGameSettings.h src/newGameSettings.cpp
+        src/field.h src/field.cpp
+        src/playernode.h src/playernode.cpp
+        src/ballnode.h src/ballnode.cpp
+
 
 
     )
