@@ -1,0 +1,18 @@
+#include "goalLimit.h"
+
+GoalLimit::GoalLimit(int max) :
+    m_maxGoals(max), m_currentGoals(0){}
+
+bool GoalLimit::isGameOver() const
+{
+    return m_currentGoals >= m_maxGoals;
+}
+
+void GoalLimit::scoreGoal()
+{
+    if(!isGameOver()){
+        ++m_currentGoals;
+    }
+}
+
+

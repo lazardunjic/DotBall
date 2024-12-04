@@ -1,7 +1,6 @@
 #include "mainwindow.h"
 #include "./ui_mainwindow.h"
 #include "gameSettings.h"
-#include "joinGame.h"
 #include "bestPlayers.h"
 #include <QPainter>
 #include <QDialog>
@@ -64,14 +63,14 @@ void MainWindow::openGameSettings() {
     }
 }
 void MainWindow::openJoinGame() {
-    JoinGame dialog(this);
+   // JoinGame dialog(this);
 
 
-        QString username = dialog.getUsername();
-        QString gameCode = dialog.getGameCode();
+     //   QString username = dialog.getUsername();
+       // QString gameCode = dialog.getGameCode();
 
-        qDebug() << "Username:" << username;
-        qDebug() << "Game Code:" << gameCode;
+        //qDebug() << "Username:" << username;
+        //qDebug() << "Game Code:" << gameCode;
 
         // Dalja logika za pridruživanje igri...
 
@@ -79,9 +78,25 @@ void MainWindow::openJoinGame() {
 
 
 }
+void MainWindow::on_pushButton_join_clicked()
+{
+
+}
+void MainWindow::on_pushButton_cancel_clicked()
+{
+    ui->stackedWidget->setCurrentWidget(ui->firstpage);
+}
 void MainWindow::openBestPlayers()
 {
     BestPlayers dialog(this);
     dialog.exec();
 }
+QString MainWindow::getUsername() const {
+    return ui->usernameLine->text();
+}
+
+QString MainWindow::getGameCode() const {
+    return ui->codeLine->text();
+}
+
 
