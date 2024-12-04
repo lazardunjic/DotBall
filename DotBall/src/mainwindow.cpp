@@ -5,6 +5,7 @@
 #include <QPainter>
 #include <QDialog>
 #include "help.h"
+#include "QRandomGenerator"
 #include "newGame.h"
 
 MainWindow::MainWindow(QWidget *parent)
@@ -48,6 +49,19 @@ void MainWindow::paintEvent(QPaintEvent *event)
     QPainter painter(this);
     QPixmap background(":/images/background.jpeg");
     painter.drawPixmap(this->rect(), background);
+
+    if (ui->stackedWidget->currentWidget() == ui->joinpage || ui->stackedWidget->currentWidget() == ui->createpage) {
+        QPainter painter1(ui->joinpage);
+
+        //random background
+        QString num = "";
+        int randomNum = QRandomGenerator::global()->bounded(2) + 1;
+        num.append(QString::number(randomNum));
+
+        QPixmap backgroundJoinPage(":/images/lobby" + num + ".png");
+        QRect targetRect = ui->joinpage->rect();
+        painter.drawPixmap(targetRect, backgroundJoinPage);
+    }
 }
 void MainWindow::openGameSettings() {
     GameSett dialog(this);
@@ -82,7 +96,13 @@ void MainWindow::on_pushButton_join_clicked()
 {
 
 }
-void MainWindow::on_pushButton_cancel_clicked()
+
+void MainWindow::on_pushButton_back_clicked()
+{
+    ui->stackedWidget->setCurrentWidget(ui->firstpage);
+}
+
+void MainWindow::on_pushButton_back2_clicked()
 {
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
 }
@@ -98,5 +118,6 @@ QString MainWindow::getUsername() const {
 QString MainWindow::getGameCode() const {
     return ui->codeLine->text();
 }
+
 
 

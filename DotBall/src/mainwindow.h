@@ -28,8 +28,11 @@ private slots:
     void openHelpWindow();
     void openNewGameWindow();
     void backToMainMenu();
+    //createpage
+    void on_pushButton_back_clicked();
+    //joinpage
     void on_pushButton_join_clicked();
-    void on_pushButton_cancel_clicked();
+    void on_pushButton_back2_clicked();
 
 private:
     Ui::MainWindow *ui;
