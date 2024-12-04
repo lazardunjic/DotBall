@@ -48,12 +48,359 @@
     <property name="geometry">
      <rect>
       <x>0</x>
-      <y>0</y>
+      <y>-10</y>
       <width>1100</width>
       <height>800</height>
      </rect>
     </property>
-    <widget class="QWidget" name="createpage"/>
+    <property name="styleSheet">
+     <string notr="true"/>
+    </property>
+    <widget class="QWidget" name="createpage">
+     <widget class="QRadioButton" name="button_1v1">
+      <property name="geometry">
+       <rect>
+        <x>170</x>
+        <y>200</y>
+        <width>191</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QRadioButton {
+    color: white
+; 
+}
+
+QRadioButton::indicator {
+    width: 20px;
+    height: 20px;
+    border: 2px solid black;
+    border-radius: 10px; 
+    background-color: lightgray;  
+}
+
+QRadioButton::indicator:checked {
+    background-color: green; 
+}
+</string>
+      </property>
+      <property name="text">
+       <string>1v1</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pushButton_host">
+      <property name="geometry">
+       <rect>
+        <x>520</x>
+        <y>620</y>
+        <width>141</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: rgb(255, 255, 255);</string>
+      </property>
+      <property name="text">
+       <string>host game</string>
+      </property>
+     </widget>
+     <widget class="QRadioButton" name="radioButton_colorBlue">
+      <property name="geometry">
+       <rect>
+        <x>690</x>
+        <y>490</y>
+        <width>112</width>
+        <height>23</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QRadioButton {
+    color: white; /* Tekst boje */
+}
+
+QRadioButton::indicator {
+    width: 20px;
+    height: 20px;
+    border: 2px solid black;
+    border-radius: 10px; /* Zaokružen indikator */
+    background-color: lightgray; /* Pozadina kada nije selektovano */
+}
+
+QRadioButton::indicator:checked {
+    background-color: green; /* Pozadina kada je selektovano */
+}
+</string>
+      </property>
+      <property name="text">
+       <string>blue</string>
+      </property>
+     </widget>
+     <widget class="QSpinBox" name="spinBox_goals">
+      <property name="geometry">
+       <rect>
+        <x>750</x>
+        <y>340</y>
+        <width>44</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="minimum">
+       <number>1</number>
+      </property>
+      <property name="maximum">
+       <number>10</number>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="line_username">
+      <property name="geometry">
+       <rect>
+        <x>420</x>
+        <y>130</y>
+        <width>171</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: rgb(255, 255, 255);</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pushButton_back">
+      <property name="geometry">
+       <rect>
+        <x>680</x>
+        <y>620</y>
+        <width>151</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: rgb(255, 255, 255);</string>
+      </property>
+      <property name="text">
+       <string>back</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_3">
+      <property name="geometry">
+       <rect>
+        <x>430</x>
+        <y>410</y>
+        <width>141</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: rgb(255, 255, 255);</string>
+      </property>
+      <property name="text">
+       <string>choose color</string>
+      </property>
+     </widget>
+     <widget class="QRadioButton" name="radioButton_colorRed">
+      <property name="geometry">
+       <rect>
+        <x>160</x>
+        <y>490</y>
+        <width>112</width>
+        <height>23</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QRadioButton {
+    color: white; /* Tekst boje */
+}
+
+QRadioButton::indicator {
+    width: 20px;
+    height: 20px;
+    border: 2px solid black;
+    border-radius: 10px; /* Zaokružen indikator */
+    background-color: lightgray; /* Pozadina kada nije selektovano */
+}
+
+QRadioButton::indicator:checked {
+    background-color: green; /* Pozadina kada je selektovano */
+}
+</string>
+      </property>
+      <property name="text">
+       <string>red</string>
+      </property>
+     </widget>
+     <widget class="QRadioButton" name="button_timer">
+      <property name="geometry">
+       <rect>
+        <x>170</x>
+        <y>330</y>
+        <width>112</width>
+        <height>23</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QRadioButton {
+    color: white; /* Tekst boje */
+}
+
+QRadioButton::indicator {
+    width: 20px;
+    height: 20px;
+    border: 2px solid black;
+    border-radius: 10px; /* Zaokružen indikator */
+    background-color: lightgray; /* Pozadina kada nije selektovano */
+}
+
+QRadioButton::indicator:checked {
+    background-color: green; /* Pozadina kada je selektovano */
+}
+</string>
+      </property>
+      <property name="text">
+       <string>timer</string>
+      </property>
+     </widget>
+     <widget class="QRadioButton" name="button_2v2">
+      <property name="geometry">
+       <rect>
+        <x>680</x>
+        <y>210</y>
+        <width>141</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QRadioButton {
+    color: white
+; 
+}
+
+QRadioButton::indicator {
+    width: 20px;
+    height: 20px;
+    border: 2px solid black;
+    border-radius: 10px; 
+    background-color: lightgray;  
+}
+
+QRadioButton::indicator:checked {
+    background-color: green; 
+}
+
+</string>
+      </property>
+      <property name="text">
+       <string>2v2</string>
+      </property>
+     </widget>
+     <widget class="QSpinBox" name="spinBox_time">
+      <property name="enabled">
+       <bool>true</bool>
+      </property>
+      <property name="geometry">
+       <rect>
+        <x>280</x>
+        <y>330</y>
+        <width>44</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="minimum">
+       <number>1</number>
+      </property>
+      <property name="maximum">
+       <number>10</number>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pushButton_createCode">
+      <property name="geometry">
+       <rect>
+        <x>520</x>
+        <y>560</y>
+        <width>141</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: rgb(255, 255, 255);</string>
+      </property>
+      <property name="text">
+       <string>generate code</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_4">
+      <property name="geometry">
+       <rect>
+        <x>420</x>
+        <y>260</y>
+        <width>171</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: rgb(255, 255, 255);</string>
+      </property>
+      <property name="text">
+       <string>choose mode</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_5">
+      <property name="geometry">
+       <rect>
+        <x>420</x>
+        <y>40</y>
+        <width>191</width>
+        <height>71</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: rgb(255, 255, 255);</string>
+      </property>
+      <property name="text">
+       <string>enter username</string>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="line_code">
+      <property name="geometry">
+       <rect>
+        <x>680</x>
+        <y>560</y>
+        <width>151</width>
+        <height>31</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QRadioButton" name="button_goals">
+      <property name="geometry">
+       <rect>
+        <x>620</x>
+        <y>340</y>
+        <width>112</width>
+        <height>23</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QRadioButton {
+    color: white; /* Tekst boje */
+}
+
+QRadioButton::indicator {
+    width: 20px;
+    height: 20px;
+    border: 2px solid black;
+    border-radius: 10px; /* Zaokružen indikator */
+    background-color: lightgray; /* Pozadina kada nije selektovano */
+}
+
+QRadioButton::indicator:checked {
+    background-color: green; /* Pozadina kada je selektovano */
+}
+</string>
+      </property>
+      <property name="text">
+       <string>goal limit</string>
+      </property>
+     </widget>
+    </widget>
     <widget class="QWidget" name="joinpage">
      <property name="styleSheet">
       <string notr="true">background-color: rgb(98, 160, 234);</string>
