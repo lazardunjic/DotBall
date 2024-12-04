@@ -17,6 +17,8 @@ class MainWindow : public QMainWindow
 public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
+    QString getUsername() const;
+    QString getGameCode() const;
 protected:
     void paintEvent(QPaintEvent *event) override; // Deklaracija paintEvent funkcije
 private slots:

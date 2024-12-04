@@ -74,7 +74,7 @@
        <string>enter username</string>
       </property>
      </widget>
-     <widget class="QLineEdit" name="lineEdit">
+     <widget class="QLineEdit" name="usernameLine">
       <property name="geometry">
        <rect>
         <x>370</x>
@@ -100,7 +100,7 @@
        <string>enter code</string>
       </property>
      </widget>
-     <widget class="QLineEdit" name="lineEdit_2">
+     <widget class="QLineEdit" name="codeLine">
       <property name="geometry">
        <rect>
         <x>380</x>
