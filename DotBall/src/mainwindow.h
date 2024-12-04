@@ -10,7 +10,6 @@ class MainWindow;
 }
 QT_END_NAMESPACE
 
-
 class MainWindow : public QMainWindow
 {
     Q_OBJECT
@@ -27,6 +26,8 @@ private slots:
     void openHelpWindow();
     void openNewGameWindow();
     void backToMainMenu();
+    void on_pushButton_join_clicked();
+    void on_pushButton_cancel_clicked();
 
 private:
     Ui::MainWindow *ui;

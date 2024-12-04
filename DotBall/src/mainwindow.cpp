@@ -64,20 +64,28 @@ void MainWindow::openGameSettings() {
     }
 }
 void MainWindow::openJoinGame() {
-    JoinGame dialog(this);
+   // JoinGame dialog(this);
 
 
-        QString username = dialog.getUsername();
-        QString gameCode = dialog.getGameCode();
+     //   QString username = dialog.getUsername();
+       // QString gameCode = dialog.getGameCode();
 
-        qDebug() << "Username:" << username;
-        qDebug() << "Game Code:" << gameCode;
+        //qDebug() << "Username:" << username;
+        //qDebug() << "Game Code:" << gameCode;
 
         // Dalja logika za pridruživanje igri...
 
     ui->stackedWidget->setCurrentWidget(ui->joinpage); // Prikazuje stranicu "joinpage"
 
 
+}
+void MainWindow::on_pushButton_join_clicked()
+{
+
+}
+void MainWindow::on_pushButton_cancel_clicked()
+{
+    ui->stackedWidget->setCurrentWidget(ui->firstpage);
 }
 void MainWindow::openBestPlayers()
 {
