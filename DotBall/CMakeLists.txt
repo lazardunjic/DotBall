@@ -37,7 +37,18 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         src/joinGame.h
         src/joinGame.cpp
         src/joinGame.ui
-        images/dot.png images/DtBall.gif images/image1.jpeg images/background.jpeg images/image3.jpeg images/button.png
+
+        images/dot.png
+        images/DtBall.gif
+        images/image1.jpeg
+        images/background.jpeg
+        images/image3.jpeg
+        images/button.png
+        images/settings.png
+        images/lobby1.png
+        images/lobby2.png
+        images/help.png
+
         src/bestPlayers.h
         src/bestPlayers.cpp
         src/bestPlayers.ui

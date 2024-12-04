@@ -36,6 +36,7 @@ void MainWindow :: openNewGameWindow(){
     NewGame newGameWindow(this);
     newGameWindow.exec();
 }
+
 void MainWindow::paintEvent(QPaintEvent *event)
 {
     QMainWindow::paintEvent(event); // Poziva originalni paintEvent

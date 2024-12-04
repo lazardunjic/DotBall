@@ -16,6 +16,9 @@ public:
     ~BestPlayers();
      void showList();;
 
+ protected:
+     void paintEvent(QPaintEvent *event) override;
+
 private:
     Ui::BestPlayers *ui;
 };

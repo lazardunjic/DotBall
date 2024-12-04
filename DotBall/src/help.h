@@ -15,7 +15,8 @@ public:
     explicit Help(QWidget *parent = nullptr);
     ~Help();
 
-
+protected:
+    void paintEvent(QPaintEvent *event) override;
 
 private:
     Ui::Help *ui;
