@@ -44,25 +44,30 @@ void MainWindow::backToMainMenu()
 
 void MainWindow::paintEvent(QPaintEvent *event)
 {
-    QMainWindow::paintEvent(event); // Poziva originalni paintEvent
+    // Pozivanje originalnog paintEvent-a
+    QMainWindow::paintEvent(event);
 
+    // Inicijalizacija glavnog painter-a
     QPainter painter(this);
+
+    // Postavljanje osnovne pozadine
     QPixmap background(":/images/background.jpeg");
     painter.drawPixmap(this->rect(), background);
 
-    if (ui->stackedWidget->currentWidget() == ui->joinpage || ui->stackedWidget->currentWidget() == ui->createpage) {
-        QPainter painter1(ui->joinpage);
-
-        //random background
-        QString num = "";
+    // Provera trenutne stranice u stackedWidget-u
+    if (ui->stackedWidget->currentWidget() == ui->joinpage) {
+        // Randomizovana pozadina za "joinpage"
         int randomNum = QRandomGenerator::global()->bounded(2) + 1;
-        num.append(QString::number(randomNum));
-
-        QPixmap backgroundJoinPage(":/images/lobby" + num + ".png");
-        QRect targetRect = ui->joinpage->rect();
-        painter.drawPixmap(targetRect, backgroundJoinPage);
+        QPixmap backgroundJoinPage(":/images/lobby" + QString::number(randomNum) + ".png");
+        painter.drawPixmap(ui->joinpage->geometry(), backgroundJoinPage);
+    } else if (ui->stackedWidget->currentWidget() == ui->createpage) {
+        // Randomizovana pozadina za "createpage"
+        int randomNum = QRandomGenerator::global()->bounded(2) + 1;
+        QPixmap backgroundCreatePage(":/images/lobby" + QString::number(randomNum) + ".png");
+        painter.drawPixmap(ui->createpage->geometry(), backgroundCreatePage);
     }
 }
+
 void MainWindow::openGameSettings() {
     GameSett dialog(this);
 
