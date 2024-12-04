@@ -4,6 +4,9 @@
 JoinGame::JoinGame(QWidget *parent)
     : QDialog(parent), ui(new Ui::JoinGame) {
     ui->setupUi(this);
+    //ui->usernameLineEdit->setEnabled(true);
+   // ui->usernameLineEdit->setReadOnly(false); // Omogućava unos
+
 }
 
 JoinGame::~JoinGame() {
