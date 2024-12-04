@@ -1,7 +1,6 @@
 #include "mainwindow.h"
 #include "./ui_mainwindow.h"
 #include "gameSettings.h"
-#include "joinGame.h"
 #include "bestPlayers.h"
 #include <QPainter>
 #include <QDialog>
@@ -92,4 +91,12 @@ void MainWindow::openBestPlayers()
     BestPlayers dialog(this);
     dialog.exec();
 }
+QString MainWindow::getUsername() const {
+    return ui->usernameLine->text();
+}
+
+QString MainWindow::getGameCode() const {
+    return ui->codeLine->text();
+}
+
 

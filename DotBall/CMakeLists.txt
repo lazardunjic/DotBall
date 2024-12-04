@@ -19,7 +19,7 @@ set(PROJECT_SOURCES
         src/mainwindow.h
         src/mainwindow.ui
         src/gameSettings.ui
-        src/joinGame.ui
+
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
@@ -34,9 +34,9 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         src/gameSettings.h src/gameSettings.cpp
         src/mode.h src/mode.cpp
         src/gameSettings.ui
-        src/joinGame.h
-        src/joinGame.cpp
-        src/joinGame.ui
+
+
+
 
         images/dot.png
         images/DtBall.gif
@@ -65,6 +65,8 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         src/newGameSettings.h src/newGameSettings.cpp
         src/timer.h src/timer.cpp
         src/goalLimit.h src/goalLimit.cpp
+
+
 
 
     )
