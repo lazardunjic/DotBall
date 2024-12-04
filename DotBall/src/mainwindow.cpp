@@ -13,13 +13,14 @@ MainWindow::MainWindow(QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+    ui->stackedWidget->setCurrentWidget(ui->firstpage);
+
     connect(ui->pushButton_settings,&QPushButton::clicked,this,&MainWindow::openGameSettings);
-    connect(ui->pushButton_joinGame, &QPushButton::clicked, this, &MainWindow::openJoinGame);
     connect(ui->pushButton_bestPlayers, &QPushButton::clicked, this, &MainWindow::openBestPlayers);
-
-
     connect(ui->pushButton_help,&QPushButton::clicked,this,&MainWindow::openHelpWindow);
-    connect(ui->pushButton_newGame,&QPushButton::clicked,this,&MainWindow :: openNewGameWindow);
+    connect(ui->pushButton_newGame, &QPushButton::clicked, this, &MainWindow::openNewGameWindow);
+    connect(ui->pushButton_joinGame, &QPushButton::clicked, this, &MainWindow::openJoinGame);
+
 }
 
 MainWindow::~MainWindow()
@@ -33,8 +34,12 @@ void MainWindow::openHelpWindow(){
 }
 
 void MainWindow :: openNewGameWindow(){
-    NewGame newGameWindow(this);
-    newGameWindow.exec();
+    ui->stackedWidget->setCurrentWidget(ui->createpage); // Prikazuje stranicu "createpage"
+
+}
+void MainWindow::backToMainMenu()
+{
+    ui->stackedWidget->setCurrentWidget(ui->firstpage); // Vraća na glavnu stranicu
 }
 
 void MainWindow::paintEvent(QPaintEvent *event)
@@ -61,7 +66,7 @@ void MainWindow::openGameSettings() {
 void MainWindow::openJoinGame() {
     JoinGame dialog(this);
 
-    if (dialog.exec() == QDialog::Accepted) {
+
         QString username = dialog.getUsername();
         QString gameCode = dialog.getGameCode();
 
@@ -69,7 +74,10 @@ void MainWindow::openJoinGame() {
         qDebug() << "Game Code:" << gameCode;
 
         // Dalja logika za pridruživanje igri...
-    }
+
+    ui->stackedWidget->setCurrentWidget(ui->joinpage); // Prikazuje stranicu "joinpage"
+
+
 }
 void MainWindow::openBestPlayers()
 {
