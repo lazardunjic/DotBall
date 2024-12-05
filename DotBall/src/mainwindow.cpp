@@ -65,7 +65,11 @@ void MainWindow::paintEvent(QPaintEvent *event)
         int randomNum = QRandomGenerator::global()->bounded(2) + 1;
         QPixmap backgroundCreatePage(":/images/lobby" + QString::number(randomNum) + ".png");
         painter.drawPixmap(ui->createpage->geometry(), backgroundCreatePage);
+    }else if (ui->stackedWidget->currentWidget() == ui->lobby) {
+        QPixmap backgroundLobby(":/images/lobby1.png");
+        painter.drawPixmap(ui->createpage->geometry(), backgroundLobby);
     }
+
 }
 
 void MainWindow::openGameSettings() {
@@ -82,16 +86,6 @@ void MainWindow::openGameSettings() {
     }
 }
 void MainWindow::openJoinGame() {
-   // JoinGame dialog(this);
-
-
-     //   QString username = dialog.getUsername();
-       // QString gameCode = dialog.getGameCode();
-
-        //qDebug() << "Username:" << username;
-        //qDebug() << "Game Code:" << gameCode;
-
-        // Dalja logika za pridruživanje igri...
 
     ui->stackedWidget->setCurrentWidget(ui->joinpage); // Prikazuje stranicu "joinpage"
 
@@ -99,12 +93,54 @@ void MainWindow::openJoinGame() {
 }
 void MainWindow::on_pushButton_join_clicked()
 {
+    ui->stackedWidget->setCurrentWidget(ui->lobby);
+
+}
+void MainWindow::on_pushButton_host_clicked()
+{
+    ui->stackedWidget->setCurrentWidget(ui->lobby);
+
+}
+void MainWindow::on_pushButton_Leave_clicked(){
+    ui->stackedWidget->setCurrentWidget(ui->joinpage);
 
 }
 
 void MainWindow::on_pushButton_back_clicked()
 {
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
+}
+void MainWindow::on_pushButton_Red_clicked()
+{
+    //iz join page dodavanje u crveni tim ako vec taj username nije dodat u neki tim
+    QString username=getUsername();
+    if (!username.isEmpty() && !containsString(ui->teamBlueList, username) && !containsString(ui->teamRedList, username)){
+        ui->teamRedList->addItem(username);
+    }
+    else{
+        //ne moze da se unese,mozda dodam nesto neka poruka da izadje
+    }
+
+}
+void MainWindow::on_pushButton_Blue_clicked()
+{
+    //iz join page dodavanje u plavi tim ako vec taj username nije dodat u neki tim
+    QString username=getUsername();
+    if (!username.isEmpty() && !containsString(ui->teamBlueList, username) && !containsString(ui->teamRedList, username)){
+        ui->teamBlueList->addItem(username);
+    }
+    else{
+        //ne moze da se unese,mozda dodam nesto neka poruka da izadje
+    }
+}
+bool MainWindow::containsString(QListWidget* listWidget, const QString& searchString) {
+    for (int i = 0; i < listWidget->count(); ++i) {
+        QListWidgetItem* item = listWidget->item(i);
+        if (item->text() == searchString) {
+            return true; // Pronađen string
+        }
+    }
+    return false; // String nije pronađen
 }
 
 void MainWindow::on_pushButton_back2_clicked()
