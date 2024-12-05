@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>402</width>
-    <height>403</height>
+    <width>865</width>
+    <height>499</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -400,8 +400,8 @@ QRadioButton::indicator:checked {
   </connection>
  </connections>
  <buttongroups>
-  <buttongroup name="buttonGroup_color"/>
-  <buttongroup name="buttonGroup_players"/>
   <buttongroup name="buttonGroup_mode"/>
+  <buttongroup name="buttonGroup_players"/>
+  <buttongroup name="buttonGroup_color"/>
  </buttongroups>
 </ui>
