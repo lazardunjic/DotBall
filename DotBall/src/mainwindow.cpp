@@ -5,7 +5,8 @@
 #include <QPainter>
 #include <QDialog>
 #include "help.h"
-#include "QRandomGenerator"
+#include <QRandomGenerator>
+#include <QChar>
 #include "newGame.h"
 
 MainWindow::MainWindow(QWidget *parent)
@@ -102,7 +103,7 @@ void MainWindow::on_pushButton_host_clicked()
 
 }
 void MainWindow::on_pushButton_Leave_clicked(){
-    ui->stackedWidget->setCurrentWidget(ui->joinpage);
+    ui->stackedWidget->setCurrentWidget(ui->firstpage);
 
 }
 
@@ -142,6 +143,23 @@ bool MainWindow::containsString(QListWidget* listWidget, const QString& searchSt
     }
     return false; // String nije pronađen
 }
+void MainWindow::on_pushButton_createCode_clicked()
+{
+    QString code;
+    QString allowedChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuwxyz";
+
+    // Dužina generisanog koda
+    const int codeLength = 6;
+
+    for (int i = 0; i < codeLength; ++i) {
+        int index = QRandomGenerator::global()->bounded(allowedChars.length());
+        code.append(allowedChars[index]);
+    }
+
+
+    ui->line_code->setText(code);
+}
+
 
 void MainWindow::on_pushButton_back2_clicked()
 {

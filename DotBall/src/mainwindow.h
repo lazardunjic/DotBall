@@ -35,6 +35,7 @@ private slots:
     void on_pushButton_Leave_clicked();
     void on_pushButton_Red_clicked();
     void on_pushButton_Blue_clicked();
+    void on_pushButton_createCode_clicked();
     bool containsString(QListWidget* listWidget, const QString& searchString);
 private:
     Ui::MainWindow *ui;

@@ -59,7 +59,7 @@ height: 50px;
 background: transparent;</string>
     </property>
     <property name="currentIndex">
-     <number>3</number>
+     <number>0</number>
     </property>
     <widget class="QWidget" name="createpage">
      <widget class="QLineEdit" name="usernameLine_2">
@@ -361,7 +361,10 @@ border: none;</string>
        </rect>
       </property>
       <property name="styleSheet">
-       <string notr="true">background-color: rgb(153, 193, 241);</string>
+       <string notr="true">background-color: rgb(153, 193, 241);
+color: rgb(255, 255, 255);
+font: 500 20pt &quot;Horta&quot;;
+</string>
       </property>
      </widget>
     </widget>
