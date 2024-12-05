@@ -15,9 +15,20 @@ public:
     void addPlayer(PlayerNode* player);
     void setBall(BallNode* ball);
 
+    QVector<PlayerNode *> players() const;
+
 private:
     QVector<PlayerNode*> m_players;
     BallNode* m_ball;
+    QGraphicsRectItem* m_fieldBounds;
+    QGraphicsLineItem* m_middleLine;
+    QGraphicsEllipseItem* m_middleDot;
+    QGraphicsEllipseItem* m_middleCircle;
+    QGraphicsRectItem* m_goalLeft;
+    QGraphicsRectItem* m_goalRight;
+
+
+
 };
 
 #endif // FIELD_H

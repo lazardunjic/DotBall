@@ -6,9 +6,9 @@
 #include <QGraphicsScene>
 #include <QDebug>
 
-PlayerNode::PlayerNode(QGraphicsItem *parent, Player* player, QColor color):QObject(),QGraphicsEllipseItem(parent),m_player(player)
+PlayerNode::PlayerNode(QGraphicsItem *parent, Player* player, QColor color, int scene_width):QObject(),QGraphicsEllipseItem(parent),m_player(player)
 {
-    setRect(0,0,50,50);
+    setRect(0,0,scene_width/25,scene_width/25);
     QBrush brush(color);
     setBrush(brush);
     QPen pen(Qt::black);
@@ -16,27 +16,14 @@ PlayerNode::PlayerNode(QGraphicsItem *parent, Player* player, QColor color):QObj
     setPen(pen);
 
     timer = new QTimer();
-    timer->setInterval(20);
+    timer->setInterval(6);
     timer->start();
 
     connect(timer, &QTimer::timeout, this, &PlayerNode::timerOutEvent);
 
 }
 
-void PlayerNode::advance(int phase){
-    if (phase == 0)
-        return;
 
-    qDebug() << "Ovde bi trebalo";
-    QList<QGraphicsItem*> collidingItems = scene()->collidingItems(this);
-    for (QGraphicsItem* item : collidingItems) {
-        if (item != this ) {
-
-            setPos(oldPos);
-            break;
-        }
-    }
-}
 
 void PlayerNode::setOldPos()
 {
@@ -63,36 +50,46 @@ void PlayerNode::keyReleaseEvent(QKeyEvent *event)
     }
 }
 
+void PlayerNode::checkPlayerCollision(){
+    for (QGraphicsItem* item : scene()->collidingItems(this)) {
 
-void PlayerNode::timerOutEvent()
-{
-    setOldPos();
-
-
-    if(pressedKeys.contains(Qt::Key_Up))
-    {
-        setPos(x(),y()-3);
-    }
-    if(pressedKeys.contains(Qt::Key_Down))
-    {
-        setPos(x(),y()+3);
-    }
-    if(pressedKeys.contains(Qt::Key_Left))
-    {
-        setPos(x()-3,y());
-    }
-    if(pressedKeys.contains(Qt::Key_Right))
-    {
-        setPos(x()+3,y());
-    }
-    QList<QGraphicsItem*> collidingItems = scene()->collidingItems(this);
-    for (QGraphicsItem* item : collidingItems) {
-
-        if (item != this ) {
+        if (item != this and (typeid(*item)==typeid(PlayerNode))) {
 
             setPos(oldPos);
             break;
         }
     }
+}
+
+void PlayerNode::timerOutEvent()
+{
+
+
+    if(pressedKeys.contains(Qt::Key_Up))
+    {
+        setOldPos();
+        setPos(x(),y()-1);
+        checkPlayerCollision();
+    }
+    if(pressedKeys.contains(Qt::Key_Down))
+    {
+        setOldPos();
+        setPos(x(),y()+1);
+        checkPlayerCollision();
+    }
+    if(pressedKeys.contains(Qt::Key_Left))
+    {
+        setOldPos();
+        setPos(x()-1,y());
+        checkPlayerCollision();
+    }
+    if(pressedKeys.contains(Qt::Key_Right))
+    {
+        setOldPos();
+        setPos(x()+1,y());
+        checkPlayerCollision();
+    }
+
+
 
 }

@@ -8,16 +8,16 @@ Game::Game(): QGraphicsView(){
 
     setScene(m_field);
 
-
+    setRenderHint(QPainter::Antialiasing);
 
     // Vestacki primer za proveru
     Player* player1 = new Player();
-    PlayerNode* playerNode1 = new PlayerNode(nullptr, player1, QColor(71, 156, 252));
+    PlayerNode* playerNode1 = new PlayerNode(nullptr, player1, QColor(71, 156, 252), m_field->width());
 
     playerNode1->setPos(m_field->width()/4 + playerNode1->rect().width()/2, m_field->height()/2 - playerNode1->rect().height()/2);
 
     Player* player2 = new Player();
-    PlayerNode* playerNode2 = new PlayerNode(nullptr, player2, QColor(255, 78, 78));
+    PlayerNode* playerNode2 = new PlayerNode(nullptr, player2, QColor(255, 78, 78), m_field->width());
 
     playerNode2->setPos(3*m_field->width()/4 - playerNode1->rect().width(), m_field->height()/2 - playerNode2->rect().height()/2);
 
@@ -27,7 +27,7 @@ Game::Game(): QGraphicsView(){
     playerNode1->setFlag(QGraphicsItem::ItemIsFocusable);
     playerNode1->setFocus();
 
-    setFixedSize(1260,730);
+    setFixedSize(1260, 730);
     setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
 
