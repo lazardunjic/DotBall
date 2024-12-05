@@ -47,10 +47,10 @@
    <widget class="QStackedWidget" name="stackedWidget">
     <property name="geometry">
      <rect>
-      <x>-10</x>
+      <x>0</x>
       <y>0</y>
-      <width>1111</width>
-      <height>891</height>
+      <width>1100</width>
+      <height>800</height>
      </rect>
     </property>
     <property name="styleSheet">
@@ -59,7 +59,7 @@ height: 50px;
 background: transparent;</string>
     </property>
     <property name="currentIndex">
-     <number>2</number>
+     <number>3</number>
     </property>
     <widget class="QWidget" name="createpage">
      <widget class="QLineEdit" name="usernameLine_2">
@@ -574,39 +574,129 @@ border: none;</string>
       </property>
      </widget>
     </widget>
+    <widget class="QWidget" name="lobby">
+     <property name="styleSheet">
+      <string notr="true">background-image: url(:/images/lobby1.png);</string>
+     </property>
+     <widget class="QListWidget" name="teamRedList">
+      <property name="geometry">
+       <rect>
+        <x>100</x>
+        <y>140</y>
+        <width>371</width>
+        <height>461</height>
+       </rect>
+      </property>
+      <property name="layoutDirection">
+       <enum>Qt::LayoutDirection::LeftToRight</enum>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background:transparent;
+font: 20pt &quot;Horta&quot;;</string>
+      </property>
+     </widget>
+     <widget class="QListWidget" name="teamBlueList">
+      <property name="geometry">
+       <rect>
+        <x>570</x>
+        <y>140</y>
+        <width>371</width>
+        <height>461</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background:transparent;
+font: 20pt &quot;Horta&quot;;
+</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pushButton_Red">
+      <property name="geometry">
+       <rect>
+        <x>230</x>
+        <y>60</y>
+        <width>121</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: rgb(246, 245, 244);
+color: rgb(192, 28, 40);
+background:transparent;
+background-color: rgb(224, 27, 36);
+</string>
+      </property>
+      <property name="text">
+       <string>RED</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pushButton_Blue">
+      <property name="geometry">
+       <rect>
+        <x>690</x>
+        <y>60</y>
+        <width>121</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: rgb(28, 113, 216);
+background:transparent;
+background-color: rgb(98, 160, 234);
+</string>
+      </property>
+      <property name="text">
+       <string>BLUE</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pushButton_Ready">
+      <property name="geometry">
+       <rect>
+        <x>370</x>
+        <y>660</y>
+        <width>131</width>
+        <height>51</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font: 500 20pt &quot;Horta&quot;;
+height: 50px;
+background-image: url(:images/button.png);
+border-radius: 12px;
+border: none;</string>
+      </property>
+      <property name="text">
+       <string>READY</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pushButton_Leave">
+      <property name="geometry">
+       <rect>
+        <x>540</x>
+        <y>660</y>
+        <width>141</width>
+        <height>51</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font: 500 20pt &quot;Horta&quot;;
+height: 50px;
+background-image: url(:images/button.png);
+border-radius: 12px;
+border: none;</string>
+      </property>
+      <property name="text">
+       <string>LEAVE</string>
+      </property>
+     </widget>
+     <zorder>teamRedList</zorder>
+     <zorder>pushButton_Red</zorder>
+     <zorder>pushButton_Blue</zorder>
+     <zorder>pushButton_Ready</zorder>
+     <zorder>pushButton_Leave</zorder>
+     <zorder>teamBlueList</zorder>
+    </widget>
    </widget>
-  </widget>
-  <widget class="QMenuBar" name="menubar">
-   <property name="enabled">
-    <bool>true</bool>
-   </property>
-   <property name="geometry">
-    <rect>
-     <x>0</x>
-     <y>0</y>
-     <width>1100</width>
-     <height>22</height>
-    </rect>
-   </property>
-  </widget>
-  <widget class="QStatusBar" name="statusbar">
-   <property name="enabled">
-    <bool>true</bool>
-   </property>
-  </widget>
-  <widget class="QToolBar" name="toolBar">
-   <property name="enabled">
-    <bool>false</bool>
-   </property>
-   <property name="windowTitle">
-    <string>toolBar</string>
-   </property>
-   <attribute name="toolBarArea">
-    <enum>TopToolBarArea</enum>
-   </attribute>
-   <attribute name="toolBarBreak">
-    <bool>false</bool>
-   </attribute>
   </widget>
  </widget>
  <resources/>

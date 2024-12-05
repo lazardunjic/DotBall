@@ -3,7 +3,7 @@
 
 #include <QMainWindow>
 #include <QWidget>
-
+#include <QListWidget>
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class MainWindow;
@@ -28,12 +28,14 @@ private slots:
     void openHelpWindow();
     void openNewGameWindow();
     void backToMainMenu();
-    //createpage
     void on_pushButton_back_clicked();
-    //joinpage
     void on_pushButton_join_clicked();
     void on_pushButton_back2_clicked();
-
+    void on_pushButton_host_clicked();
+    void on_pushButton_Leave_clicked();
+    void on_pushButton_Red_clicked();
+    void on_pushButton_Blue_clicked();
+    bool containsString(QListWidget* listWidget, const QString& searchString);
 private:
     Ui::MainWindow *ui;
 };
