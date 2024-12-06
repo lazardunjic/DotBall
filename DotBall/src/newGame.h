@@ -3,6 +3,7 @@
 
 #include "newGameSettings.h"
 #include <QDialog>
+#include <QMessageBox>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -22,16 +23,10 @@ private slots:
     void onHostGame();
     void onCreateCode();
     void onBack();
-    void onModeChanged(bool checked);
-    void onNumPlayerChanged(bool checked);
-    void onColorChanged(bool checked);
-
 
 private:
     Ui::NewGame *ui;
     NewGameSettings m_settings;
-
-
 };
 
 #endif // NEWGAME_H

@@ -2,7 +2,6 @@
 #define TIMER_H
 
 #include "mode.h"
-#include <iostream>
 
 class Timer : public Mode
 {
@@ -13,6 +12,7 @@ private:
 public:
     Timer(int t);
     bool isGameOver() const override;
+    QString getModeInfo() const override;
     void start();
     void tick();
 };

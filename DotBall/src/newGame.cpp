@@ -11,20 +11,10 @@ NewGame::NewGame(QWidget *parent) : QDialog(parent), ui(new Ui::NewGame) {
     ui->spinBox_goals->setEnabled(false);
     ui->line_code->setEnabled(false);
 
-    connect(ui->pushButton_back, &QPushButton::clicked, this, &NewGame::onHostGame);
+    //dugmici
+    connect(ui->pushButton_host, &QPushButton::clicked, this, &NewGame::onHostGame);
     connect(ui->pushButton_createCode, &QPushButton::clicked, this, &NewGame :: onCreateCode);
     connect(ui->pushButton_back, &QPushButton::clicked, this, &NewGame :: onBack);
-
-    connect(ui->button_1v1, &QRadioButton::toggled, this, &NewGame::onNumPlayerChanged);
-    connect(ui->button_2v2, &QRadioButton::toggled, this, &NewGame::onNumPlayerChanged);
-
-
-    connect(ui->button_timer,&QRadioButton :: toggled,this,&NewGame :: onModeChanged);
-    connect(ui->button_goals,&QRadioButton :: toggled,this,&NewGame :: onModeChanged);
-
-    //boja
-    connect(ui->radioButton_colorBlue,&QRadioButton :: toggled, this, &NewGame :: onColorChanged);
-    connect(ui->radioButton_colorRed,&QRadioButton :: toggled, this, &NewGame :: onColorChanged);
 }
 
 
@@ -35,7 +25,7 @@ NewGame::~NewGame() {
 
 QString NewGame::generateRandomCode(int len)
 {
-    const QString possibleChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    const QString possibleChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
     QString randomCode;
     QRandomGenerator gen;
 
@@ -61,21 +51,32 @@ void NewGame::onHostGame()
 
     //mode
     if(ui->button_goals->isChecked()){
-        m_settings.setMode("Goal Limit");
-    }else if(ui->button_timer->isChecked()){
-        m_settings.setMode("Timer");
+        m_settings.setGoalLimitMode(ui->spinBox_goals->value());
+    }
+    if(ui->button_timer->isChecked()){
+        m_settings.setTimerMode(ui->spinBox_time->value());
     }
 
     // color
     if(ui->radioButton_colorRed->isChecked()){
-        m_settings.setTeamColor("Red");
+        m_settings.setTeamColor(QColor(Qt::red));
     }else if(ui->radioButton_colorBlue->isChecked()){
-        m_settings.setTeamColor("Blue");
+        m_settings.setTeamColor(QColor(Qt::blue));
     }
 
-    //TODO validacija unetih podataka
 
-    accept();
+    //validacija unetih podataka
+
+    if(!ui->line_username->text().isEmpty()){
+        QMessageBox::warning(this, "Error", "You must enter your username before you start the game.");
+    }
+
+    else if(!ui->line_code->text().isEmpty()){
+        QMessageBox::warning(this, "Error", "You must generate code before you start the game.");
+    }
+    else{
+        accept();
+    }
 
 }
 
@@ -91,19 +92,6 @@ void NewGame::onBack()
     reject();
 }
 
-void NewGame::onModeChanged(bool checked)
-{
 
-}
-
-void NewGame::onNumPlayerChanged(bool checked)
-{
-
-}
-
-void NewGame::onColorChanged(bool checked)
-{
-
-}
 
 

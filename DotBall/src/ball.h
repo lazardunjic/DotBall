@@ -21,6 +21,9 @@ public:
     std::pair<float, float> position() const;
 
 
+    void setPosition(const std::pair<float, float> &newPosition);
+    void setRadius(float newRadius);
+    void setSpeed(float newSpeed);
 };
 
 

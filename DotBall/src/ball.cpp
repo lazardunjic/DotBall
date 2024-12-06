@@ -2,6 +2,21 @@
 #include <iostream>
 
 
+void Ball::setPosition(const std::pair<float, float> &newPosition)
+{
+    m_position = newPosition;
+}
+
+void Ball::setRadius(float newRadius)
+{
+    m_radius = newRadius;
+}
+
+void Ball::setSpeed(float newSpeed)
+{
+    m_speed = newSpeed;
+}
+
 Ball::Ball()
 {
 

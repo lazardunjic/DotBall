@@ -10,10 +10,6 @@ void NewGameSettings::setTeamColor(const QColor &newTeamColor)
     m_teamColor = newTeamColor;
 }
 
-void NewGameSettings::setMode(const QString &newMode)
-{
-    m_mode = newMode;
-}
 
 void NewGameSettings::setNumOfPlayers(int newNumOfPlayers)
 {
@@ -35,11 +31,6 @@ QColor NewGameSettings::teamColor() const
     return m_teamColor;
 }
 
-QString NewGameSettings::mode() const
-{
-    return m_mode;
-}
-
 int NewGameSettings::numOfPlayers() const
 {
     return m_numOfPlayers;
@@ -50,11 +41,39 @@ QString NewGameSettings::generatedCode() const
     return m_generatedCode;
 }
 
+int NewGameSettings::maxGoals() const
+{
+    return m_maxGoals;
+}
+
+int NewGameSettings::timeLimit() const
+{
+    return m_timeLimit;
+}
+
 NewGameSettings::NewGameSettings() {}
 
-NewGameSettings::NewGameSettings(const QString &username, const QColor &teamColor, const QString &mode, int numOfPlayers, const QString &generatedCode) : m_username(username),
+NewGameSettings::NewGameSettings(const QString &username, const QColor &teamColor, int numOfPlayers, const QString &generatedCode, int maxGoals, int timeLimit) :
     m_teamColor(teamColor),
-    m_mode(mode),
+    m_maxGoals(maxGoals),
+    m_timeLimit(timeLimit),
     m_numOfPlayers(numOfPlayers),
     m_generatedCode(generatedCode)
-{}
+{
+    m_mode = std::make_unique<Timer>(timeLimit);
+}
+
+
+
+void NewGameSettings::setTimerMode(int timeLimit)
+{
+    m_timeLimit = timeLimit;
+    m_mode = std::make_unique<Timer>(timeLimit);
+}
+
+void NewGameSettings::setGoalLimitMode(int maxGoals)
+{
+    m_maxGoals = maxGoals;
+    m_mode = std::make_unique<GoalLimit>(maxGoals);
+}
+

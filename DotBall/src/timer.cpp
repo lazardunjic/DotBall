@@ -8,6 +8,11 @@ bool Timer::isGameOver() const
     return m_time <= 0;
 }
 
+QString Timer::getModeInfo() const
+{
+    return QString("Timer");
+}
+
 void Timer::start()
 {
     //TO DO format ispisa vremena na ekranu.

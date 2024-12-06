@@ -14,6 +14,7 @@ private:
 public:
     GoalLimit(int max);
     bool isGameOver() const override;
+    QString getModeInfo() const override;
     void scoreGoal();
 };
 
