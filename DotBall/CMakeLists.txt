@@ -57,9 +57,9 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         src/help.h
         src/help.cpp
         src/help.ui
-        src/newGame.cpp
-        src/newGame.h
-        src/newGame.ui
+
+
+
         src/game.h src/game.cpp
         src/host.h src/host.cpp
         src/newGameSettings.h src/newGameSettings.cpp

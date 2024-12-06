@@ -7,7 +7,6 @@
 #include "help.h"
 #include <QRandomGenerator>
 #include <QChar>
-#include "newGame.h"
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -21,7 +20,10 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->pushButton_help_mw,&QPushButton::clicked,this,&MainWindow::openHelpWindow);
     connect(ui->pushButton_newGame_mw, &QPushButton::clicked, this, &MainWindow::openNewGameWindow);
     connect(ui->pushButton_joinGame_mw, &QPushButton::clicked, this, &MainWindow::openJoinGame);
-
+    //create game
+    connect(ui->pushButton_back_cg, &QPushButton::clicked, this, &MainWindow::onBack);
+    connect(ui->pushButton_createCode_cg, &QPushButton::clicked, this, &MainWindow::onCreateCode);
+    connect(ui->pushButton_host_cg, &QPushButton::clicked, this, &MainWindow::onHostGame);
 }
 
 MainWindow::~MainWindow()
@@ -143,6 +145,7 @@ bool MainWindow::containsString(QListWidget* listWidget, const QString& searchSt
     }
     return false; // String nije pronađen
 }
+
 void MainWindow::on_pushButton_createCode_cg_clicked()
 {
     QString code;
@@ -178,5 +181,61 @@ QString MainWindow::getGameCode() const {
     return ui->line_code_cg->text();
 }
 
+//create game
+QString MainWindow::generateRandomCode(int len)
+{
+    const QString possibleChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    QString randomCode;
+    QRandomGenerator gen;
+
+    for (int i = 0; i < len; i++) {
+        int index = gen.bounded(possibleChars.length());
+        randomCode.append(possibleChars.at(index));
+    }
+
+    return randomCode;
+}
+
+void MainWindow::onHostGame()
+{
+    //username
+    m_settings.setUsername(ui->line_username_cg->text());
+
+    //num of players
+    if(ui->radioButton_1v1_cg->isChecked()){
+        m_settings.setNumOfPlayers(2);
+    }else if(ui->radioButton_2v2_cg->isChecked()){
+        m_settings.setNumOfPlayers(4);
+    }
+
+    //mode
+    if(ui->radioButton_goals_cg->isChecked()){
+        m_settings.setGoalLimitMode(ui->spinBox_goals_cg->value());
+    }
+    if(ui->radioButton_timer_cg->isChecked()){
+        m_settings.setTimerMode(ui->spinBox_time_cg->value());
+    }
+
+    //validacija podataka
+    if(!ui->line_username_cg->text().isEmpty() && !ui->line_code_cg->text().isEmpty()){
+        ui->stackedWidget->setCurrentWidget(ui->lobby);
+    }
+    else{
+        ui->stackedWidget->setCurrentWidget(ui->createpage);
+        // u ovoj liniji je potrebno uneti tekst o neispravnosti unosa u labelu label_error_cg
+    }
+}
+
+void MainWindow::onCreateCode()
+{
+    QString tmpCode = generateRandomCode(7);
+    m_settings.setGeneratedKey(tmpCode);
+    ui->line_code_cg->setText(tmpCode);
+}
+
+void MainWindow::onBack()
+{
+    ui->stackedWidget->setCurrentWidget(ui->firstpage);
+}
 
 

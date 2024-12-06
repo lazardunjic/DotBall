@@ -5,12 +5,6 @@ void NewGameSettings::setUsername(const QString &newUsername)
     m_username = newUsername;
 }
 
-void NewGameSettings::setTeamColor(const QColor &newTeamColor)
-{
-    m_teamColor = newTeamColor;
-}
-
-
 void NewGameSettings::setNumOfPlayers(int newNumOfPlayers)
 {
     m_numOfPlayers = newNumOfPlayers;
@@ -24,11 +18,6 @@ void NewGameSettings::setGeneratedKey(const QString &newGeneratedCode)
 QString NewGameSettings::username() const
 {
     return m_username;
-}
-
-QColor NewGameSettings::teamColor() const
-{
-    return m_teamColor;
 }
 
 int NewGameSettings::numOfPlayers() const
@@ -53,8 +42,7 @@ int NewGameSettings::timeLimit() const
 
 NewGameSettings::NewGameSettings() {}
 
-NewGameSettings::NewGameSettings(const QString &username, const QColor &teamColor, int numOfPlayers, const QString &generatedCode, int maxGoals, int timeLimit) :
-    m_teamColor(teamColor),
+NewGameSettings::NewGameSettings(const QString &username, int numOfPlayers, const QString &generatedCode, int maxGoals, int timeLimit) :
     m_maxGoals(maxGoals),
     m_timeLimit(timeLimit),
     m_numOfPlayers(numOfPlayers),

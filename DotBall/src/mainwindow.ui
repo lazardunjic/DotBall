@@ -59,7 +59,7 @@ height: 50px;
 background: transparent;</string>
     </property>
     <property name="currentIndex">
-     <number>3</number>
+     <number>0</number>
     </property>
     <widget class="QWidget" name="createpage">
      <widget class="QLineEdit" name="line_username_cg">
@@ -374,6 +374,19 @@ border: none;</string>
 color: rgb(255, 255, 255);
 font: 500 20pt &quot;Horta&quot;;
 </string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_error_cg">
+      <property name="geometry">
+       <rect>
+        <x>380</x>
+        <y>740</y>
+        <width>351</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string/>
       </property>
      </widget>
     </widget>
