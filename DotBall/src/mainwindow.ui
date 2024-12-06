@@ -59,10 +59,10 @@ height: 50px;
 background: transparent;</string>
     </property>
     <property name="currentIndex">
-     <number>0</number>
+     <number>3</number>
     </property>
     <widget class="QWidget" name="createpage">
-     <widget class="QLineEdit" name="usernameLine_2">
+     <widget class="QLineEdit" name="line_username_cg">
       <property name="geometry">
        <rect>
         <x>400</x>
@@ -75,7 +75,7 @@ background: transparent;</string>
        <string notr="true">background-color: rgb(153, 193, 241);</string>
       </property>
      </widget>
-     <widget class="QLabel" name="label_username">
+     <widget class="QLabel" name="label_username_cg">
       <property name="geometry">
        <rect>
         <x>480</x>
@@ -94,7 +94,7 @@ text-align: center;</string>
        <string>ENTER USERNAME:</string>
       </property>
      </widget>
-     <widget class="QLabel" name="label_gameMode">
+     <widget class="QLabel" name="label_gameMode_cg">
       <property name="geometry">
        <rect>
         <x>470</x>
@@ -113,7 +113,7 @@ text-align: center;</string>
        <string>CHOOSE GAME MODE:</string>
       </property>
      </widget>
-     <widget class="QLabel" name="label_numOfPlayers">
+     <widget class="QLabel" name="label_numOfPlayers_cg">
       <property name="geometry">
        <rect>
         <x>440</x>
@@ -143,7 +143,7 @@ text-align: center;</string>
       </property>
       <layout class="QFormLayout" name="formLayout">
        <item row="1" column="1">
-        <widget class="QRadioButton" name="button_2v2">
+        <widget class="QRadioButton" name="radioButton_2v2_cg">
          <property name="styleSheet">
           <string notr="true">QRadioButton {
     color: white;
@@ -169,7 +169,7 @@ QRadioButton::indicator:checked {
         </widget>
        </item>
        <item row="0" column="1">
-        <widget class="QRadioButton" name="button_1v1">
+        <widget class="QRadioButton" name="radioButton_1v1_cg">
          <property name="styleSheet">
           <string notr="true">QRadioButton {
     color: white;
@@ -210,7 +210,7 @@ QRadioButton::indicator:checked {
       </property>
       <layout class="QFormLayout" name="formLayout_2">
        <item row="0" column="0">
-        <widget class="QRadioButton" name="button_timer">
+        <widget class="QRadioButton" name="radioButton_timer_cg">
          <property name="styleSheet">
           <string notr="true">QRadioButton {
     color: white;
@@ -239,7 +239,7 @@ QRadioButton::indicator:checked {
         </widget>
        </item>
        <item row="1" column="0">
-        <widget class="QRadioButton" name="button_goals">
+        <widget class="QRadioButton" name="radioButton_goals_cg">
          <property name="styleSheet">
           <string notr="true">QRadioButton {
     color: white;
@@ -266,7 +266,7 @@ QRadioButton::indicator:checked {
         </widget>
        </item>
        <item row="0" column="1">
-        <widget class="QSpinBox" name="spinBox_time">
+        <widget class="QSpinBox" name="spinBox_time_cg">
          <property name="enabled">
           <bool>true</bool>
          </property>
@@ -285,7 +285,7 @@ QRadioButton::indicator:checked {
         </widget>
        </item>
        <item row="1" column="1">
-        <widget class="QSpinBox" name="spinBox_goals">
+        <widget class="QSpinBox" name="spinBox_goals_cg">
          <property name="styleSheet">
           <string notr="true">background-color: rgb(153, 193, 241);
 height: 50px;</string>
@@ -300,7 +300,7 @@ height: 50px;</string>
        </item>
       </layout>
      </widget>
-     <widget class="QPushButton" name="pushButton_host">
+     <widget class="QPushButton" name="pushButton_host_cg">
       <property name="geometry">
        <rect>
         <x>260</x>
@@ -320,7 +320,7 @@ border: none;</string>
        <string>HOST GAME</string>
       </property>
      </widget>
-     <widget class="QPushButton" name="pushButton_back">
+     <widget class="QPushButton" name="pushButton_back_cg">
       <property name="geometry">
        <rect>
         <x>560</x>
@@ -340,7 +340,7 @@ border: none;</string>
        <string>BACK</string>
       </property>
      </widget>
-     <widget class="QPushButton" name="pushButton_createCode">
+     <widget class="QPushButton" name="pushButton_createCode_cg">
       <property name="geometry">
        <rect>
         <x>300</x>
@@ -360,7 +360,7 @@ border: none;</string>
        <string>GENERATE CODE</string>
       </property>
      </widget>
-     <widget class="QLineEdit" name="line_code">
+     <widget class="QLineEdit" name="line_code_cg">
       <property name="geometry">
        <rect>
         <x>520</x>
@@ -381,7 +381,7 @@ font: 500 20pt &quot;Horta&quot;;
      <property name="styleSheet">
       <string notr="true"/>
      </property>
-     <widget class="QLabel" name="label">
+     <widget class="QLabel" name="label_username_jr">
       <property name="geometry">
        <rect>
         <x>470</x>
@@ -400,7 +400,7 @@ text-align: center;</string>
        <string>ENTER USERNAME:</string>
       </property>
      </widget>
-     <widget class="QLineEdit" name="usernameLine">
+     <widget class="QLineEdit" name="line_username_jr">
       <property name="geometry">
        <rect>
         <x>390</x>
@@ -413,7 +413,7 @@ text-align: center;</string>
        <string notr="true">background-color: rgb(153, 193, 241);</string>
       </property>
      </widget>
-     <widget class="QLabel" name="label_2">
+     <widget class="QLabel" name="label_code_jr">
       <property name="geometry">
        <rect>
         <x>490</x>
@@ -431,7 +431,7 @@ background: transparent;</string>
        <string>ENTER CODE:</string>
       </property>
      </widget>
-     <widget class="QLineEdit" name="codeLine">
+     <widget class="QLineEdit" name="line_code_jr">
       <property name="geometry">
        <rect>
         <x>390</x>
@@ -444,7 +444,7 @@ background: transparent;</string>
        <string notr="true">background-color: rgb(153, 193, 241);</string>
       </property>
      </widget>
-     <widget class="QPushButton" name="pushButton_join">
+     <widget class="QPushButton" name="pushButton_join_jr">
       <property name="geometry">
        <rect>
         <x>390</x>
@@ -464,7 +464,7 @@ border: none;</string>
        <string>JOIN</string>
       </property>
      </widget>
-     <widget class="QPushButton" name="pushButton_back2">
+     <widget class="QPushButton" name="pushButton_back_jr">
       <property name="geometry">
        <rect>
         <x>390</x>
@@ -486,7 +486,7 @@ border: none;</string>
      </widget>
     </widget>
     <widget class="QWidget" name="firstpage">
-     <widget class="QPushButton" name="pushButton_newGame">
+     <widget class="QPushButton" name="pushButton_newGame_mw">
       <property name="geometry">
        <rect>
         <x>370</x>
@@ -506,7 +506,7 @@ border: none;</string>
        <string>NEW GAME</string>
       </property>
      </widget>
-     <widget class="QPushButton" name="pushButton_joinGame">
+     <widget class="QPushButton" name="pushButton_joinGame_mw">
       <property name="geometry">
        <rect>
         <x>370</x>
@@ -526,7 +526,7 @@ border: none;</string>
        <string>JOIN GAME</string>
       </property>
      </widget>
-     <widget class="QPushButton" name="pushButton_bestPlayers">
+     <widget class="QPushButton" name="pushButton_bestPlayers_mw">
       <property name="geometry">
        <rect>
         <x>370</x>
@@ -546,7 +546,7 @@ border: none;</string>
        <string>BEST PLAYERS</string>
       </property>
      </widget>
-     <widget class="QPushButton" name="pushButton_help">
+     <widget class="QPushButton" name="pushButton_help_mw">
       <property name="geometry">
        <rect>
         <x>370</x>
@@ -566,7 +566,7 @@ border: none;</string>
        <string>HELP</string>
       </property>
      </widget>
-     <widget class="QPushButton" name="pushButton_settings">
+     <widget class="QPushButton" name="pushButton_settings_mw">
       <property name="geometry">
        <rect>
         <x>370</x>
@@ -591,7 +591,7 @@ border: none;</string>
      <property name="styleSheet">
       <string notr="true">background-image: url(:/images/lobby1.png);</string>
      </property>
-     <widget class="QListWidget" name="teamRedList">
+     <widget class="QListWidget" name="list_redTeam_lobby">
       <property name="geometry">
        <rect>
         <x>100</x>
@@ -608,7 +608,7 @@ border: none;</string>
 font: 20pt &quot;Horta&quot;;</string>
       </property>
      </widget>
-     <widget class="QListWidget" name="teamBlueList">
+     <widget class="QListWidget" name="list_blueTeam_lobby">
       <property name="geometry">
        <rect>
         <x>570</x>
@@ -623,7 +623,7 @@ font: 20pt &quot;Horta&quot;;
 </string>
       </property>
      </widget>
-     <widget class="QPushButton" name="pushButton_Red">
+     <widget class="QPushButton" name="pushButton_red_lobby">
       <property name="geometry">
        <rect>
         <x>230</x>
@@ -643,7 +643,7 @@ background-color: rgb(224, 27, 36);
        <string>RED</string>
       </property>
      </widget>
-     <widget class="QPushButton" name="pushButton_Blue">
+     <widget class="QPushButton" name="pushButton_blue_lobby">
       <property name="geometry">
        <rect>
         <x>690</x>
@@ -662,7 +662,7 @@ background-color: rgb(98, 160, 234);
        <string>BLUE</string>
       </property>
      </widget>
-     <widget class="QPushButton" name="pushButton_Ready">
+     <widget class="QPushButton" name="pushButton_ready_lobby">
       <property name="geometry">
        <rect>
         <x>370</x>
@@ -682,7 +682,7 @@ border: none;</string>
        <string>READY</string>
       </property>
      </widget>
-     <widget class="QPushButton" name="pushButton_Leave">
+     <widget class="QPushButton" name="pushButton_leave_lobby">
       <property name="geometry">
        <rect>
         <x>540</x>
@@ -702,12 +702,12 @@ border: none;</string>
        <string>LEAVE</string>
       </property>
      </widget>
-     <zorder>teamRedList</zorder>
-     <zorder>pushButton_Red</zorder>
-     <zorder>pushButton_Blue</zorder>
-     <zorder>pushButton_Ready</zorder>
-     <zorder>pushButton_Leave</zorder>
-     <zorder>teamBlueList</zorder>
+     <zorder>list_redTeam_lobby</zorder>
+     <zorder>pushButton_red_lobby</zorder>
+     <zorder>pushButton_blue_lobby</zorder>
+     <zorder>pushButton_ready_lobby</zorder>
+     <zorder>pushButton_leave_lobby</zorder>
+     <zorder>list_blueTeam_lobby</zorder>
     </widget>
    </widget>
   </widget>

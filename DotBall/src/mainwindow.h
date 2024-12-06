@@ -28,14 +28,14 @@ private slots:
     void openHelpWindow();
     void openNewGameWindow();
     void backToMainMenu();
-    void on_pushButton_back_clicked();
-    void on_pushButton_join_clicked();
-    void on_pushButton_back2_clicked();
-    void on_pushButton_host_clicked();
-    void on_pushButton_Leave_clicked();
-    void on_pushButton_Red_clicked();
-    void on_pushButton_Blue_clicked();
-    void on_pushButton_createCode_clicked();
+    void on_pushButton_back_cg_clicked();
+    void on_pushButton_join_jr_clicked();
+    void on_pushButton_back_jr_clicked();
+    void on_pushButton_host_cg_clicked();
+    void on_pushButton_leave_lobby_clicked();
+    void on_pushButton_red_lobby_clicked();
+    void on_pushButton_blue_lobby_clicked();
+    void on_pushButton_createCode_cg_clicked();
     bool containsString(QListWidget* listWidget, const QString& searchString);
 private:
     Ui::MainWindow *ui;

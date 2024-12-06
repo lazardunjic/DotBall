@@ -16,11 +16,11 @@ MainWindow::MainWindow(QWidget *parent)
     ui->setupUi(this);
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
 
-    connect(ui->pushButton_settings,&QPushButton::clicked,this,&MainWindow::openGameSettings);
-    connect(ui->pushButton_bestPlayers, &QPushButton::clicked, this, &MainWindow::openBestPlayers);
-    connect(ui->pushButton_help,&QPushButton::clicked,this,&MainWindow::openHelpWindow);
-    connect(ui->pushButton_newGame, &QPushButton::clicked, this, &MainWindow::openNewGameWindow);
-    connect(ui->pushButton_joinGame, &QPushButton::clicked, this, &MainWindow::openJoinGame);
+    connect(ui->pushButton_settings_mw,&QPushButton::clicked,this,&MainWindow::openGameSettings);
+    connect(ui->pushButton_bestPlayers_mw, &QPushButton::clicked, this, &MainWindow::openBestPlayers);
+    connect(ui->pushButton_help_mw,&QPushButton::clicked,this,&MainWindow::openHelpWindow);
+    connect(ui->pushButton_newGame_mw, &QPushButton::clicked, this, &MainWindow::openNewGameWindow);
+    connect(ui->pushButton_joinGame_mw, &QPushButton::clicked, this, &MainWindow::openJoinGame);
 
 }
 
@@ -92,43 +92,43 @@ void MainWindow::openJoinGame() {
 
 
 }
-void MainWindow::on_pushButton_join_clicked()
+void MainWindow::on_pushButton_join_jr_clicked()
 {
     ui->stackedWidget->setCurrentWidget(ui->lobby);
 
 }
-void MainWindow::on_pushButton_host_clicked()
+void MainWindow::on_pushButton_host_cg_clicked()
 {
     ui->stackedWidget->setCurrentWidget(ui->lobby);
 
 }
-void MainWindow::on_pushButton_Leave_clicked(){
+void MainWindow::on_pushButton_leave_lobby_clicked(){
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
 
 }
 
-void MainWindow::on_pushButton_back_clicked()
+void MainWindow::on_pushButton_back_jr_clicked()
 {
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
 }
-void MainWindow::on_pushButton_Red_clicked()
+void MainWindow::on_pushButton_red_lobby_clicked()
 {
     //iz join page dodavanje u crveni tim ako vec taj username nije dodat u neki tim
     QString username=getUsername();
-    if (!username.isEmpty() && !containsString(ui->teamBlueList, username) && !containsString(ui->teamRedList, username)){
-        ui->teamRedList->addItem(username);
+    if (!username.isEmpty() && !containsString(ui->list_blueTeam_lobby, username) && !containsString(ui->list_redTeam_lobby, username)){
+        ui->list_redTeam_lobby->addItem(username);
     }
     else{
         //ne moze da se unese,mozda dodam nesto neka poruka da izadje
     }
 
 }
-void MainWindow::on_pushButton_Blue_clicked()
+void MainWindow::on_pushButton_blue_lobby_clicked()
 {
     //iz join page dodavanje u plavi tim ako vec taj username nije dodat u neki tim
     QString username=getUsername();
-    if (!username.isEmpty() && !containsString(ui->teamBlueList, username) && !containsString(ui->teamRedList, username)){
-        ui->teamBlueList->addItem(username);
+    if (!username.isEmpty() && !containsString(ui->list_blueTeam_lobby, username) && !containsString(ui->list_redTeam_lobby, username)){
+        ui->list_blueTeam_lobby->addItem(username);
     }
     else{
         //ne moze da se unese,mozda dodam nesto neka poruka da izadje
@@ -143,7 +143,7 @@ bool MainWindow::containsString(QListWidget* listWidget, const QString& searchSt
     }
     return false; // String nije pronađen
 }
-void MainWindow::on_pushButton_createCode_clicked()
+void MainWindow::on_pushButton_createCode_cg_clicked()
 {
     QString code;
     QString allowedChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuwxyz";
@@ -157,11 +157,11 @@ void MainWindow::on_pushButton_createCode_clicked()
     }
 
 
-    ui->line_code->setText(code);
+    ui->line_code_cg->setText(code);
 }
 
 
-void MainWindow::on_pushButton_back2_clicked()
+void MainWindow::on_pushButton_back_cg_clicked()
 {
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
 }
@@ -171,11 +171,11 @@ void MainWindow::openBestPlayers()
     dialog.exec();
 }
 QString MainWindow::getUsername() const {
-    return ui->usernameLine->text();
+    return ui->line_username_cg->text();
 }
 
 QString MainWindow::getGameCode() const {
-    return ui->codeLine->text();
+    return ui->line_code_cg->text();
 }
 
 
