@@ -19,7 +19,7 @@ PlayerNode::PlayerNode(QGraphicsItem *parent, Player* player, QColor color, int 
 
 
     m_timer = new QTimer();
-    m_timer->setInterval(6);
+    m_timer->setInterval(12);
     m_timer->start();
 
     connect(m_timer, &QTimer::timeout, this, &PlayerNode::timerOutEvent);
@@ -77,34 +77,57 @@ void PlayerNode::checkCollisions(){
 }
 
 
+
 void PlayerNode::timerOutEvent()
 {
 
 
-    if(m_pressedKeys.contains(Qt::Key_Up))
+    if(m_pressedKeys.contains(Qt::Key_Up) and m_pressedKeys.contains(Qt::Key_Left))
     {
         setOldPos();
-        setPos(x(),y()-1);
+        setPos(x()-sqrt(2),y()-sqrt(2));
         checkCollisions();
     }
-    if(m_pressedKeys.contains(Qt::Key_Down))
+    else if(m_pressedKeys.contains(Qt::Key_Up) and m_pressedKeys.contains(Qt::Key_Right)){
+        setOldPos();
+        setPos(x()+sqrt(2),y()-sqrt(2));
+        checkCollisions();
+    }
+    else if(m_pressedKeys.contains(Qt::Key_Down) and m_pressedKeys.contains(Qt::Key_Right)){
+        setOldPos();
+        setPos(x()+sqrt(2),y()+sqrt(2));
+        checkCollisions();
+    }
+    else if(m_pressedKeys.contains(Qt::Key_Down) and m_pressedKeys.contains(Qt::Key_Left))
     {
         setOldPos();
-        setPos(x(),y()+1);
+        setPos(x()-sqrt(2),y()+sqrt(2));
         checkCollisions();
     }
-    if(m_pressedKeys.contains(Qt::Key_Left))
+    else if(m_pressedKeys.contains(Qt::Key_Up)){
+        setOldPos();
+        setPos(x(),y()-2);
+        checkCollisions();
+    }
+    else if(m_pressedKeys.contains(Qt::Key_Down))
     {
         setOldPos();
-        setPos(x()-1,y());
+        setPos(x(),y()+2);
         checkCollisions();
     }
-    if(m_pressedKeys.contains(Qt::Key_Right))
+    else if(m_pressedKeys.contains(Qt::Key_Left))
     {
         setOldPos();
-        setPos(x()+1,y());
+        setPos(x()-2,y());
         checkCollisions();
     }
+    else if(m_pressedKeys.contains(Qt::Key_Right))
+    {
+        setOldPos();
+        setPos(x()+2,y());
+        checkCollisions();
+    }
+
 }
 
 void PlayerNode::setDissalowedLine(QGraphicsLineItem *newDissalowedLine)
