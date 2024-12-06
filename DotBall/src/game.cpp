@@ -23,7 +23,11 @@ Game::Game(): QGraphicsView(){
     Player* player2 = new Player();
     PlayerNode* playerNode2 = new PlayerNode(nullptr, player2, QColor(255, 78, 78), m_field->width());
 
-    playerNode2->setPos(3*m_field->width()/4 - playerNode1->rect().width(), m_field->height()/2 - playerNode2->rect().height()/2);
+    playerNode2->setPos(3*m_field->width()/4 - 1.5 * playerNode2->rect().width(), m_field->height()/2 - playerNode2->rect().height()/2);
+
+    playerNode2->setAllowedArea(m_field->fullField());
+    playerNode2->setDissalowedLine(m_field->middleLine());
+    playerNode2->setDissalowedCircle(m_field->middleCircle());
 
     m_field->addPlayer(playerNode1);
     m_field->addPlayer(playerNode2);

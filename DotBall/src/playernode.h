@@ -23,6 +23,10 @@ private:
     void keyReleaseEvent(QKeyEvent* event) override;
     void setOldPos();
     void checkCollisions();
+    void moveUp();
+    void moveDown();
+    void moveLeft();
+    void moveRight();
 
 private slots:
     void timerOutEvent();
@@ -36,6 +40,7 @@ private:
     QTimer* m_timer;
     Player* m_player;
     QPointF m_oldPos;
+    bool m_moved;
 };
 
 #endif // PLAYERNODE_H
