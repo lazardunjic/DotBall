@@ -59,7 +59,7 @@ height: 50px;
 background: transparent;</string>
     </property>
     <property name="currentIndex">
-     <number>0</number>
+     <number>1</number>
     </property>
     <widget class="QWidget" name="createpage">
      <widget class="QLineEdit" name="line_username_cg">
@@ -72,7 +72,10 @@ background: transparent;</string>
        </rect>
       </property>
       <property name="styleSheet">
-       <string notr="true">background-color: rgb(153, 193, 241);</string>
+       <string notr="true">background-color: rgb(153, 193, 241);
+
+QLineEdit::placeholder-text { color: red; }
+</string>
       </property>
      </widget>
      <widget class="QLabel" name="label_username_cg">
@@ -371,7 +374,6 @@ border: none;</string>
       </property>
       <property name="styleSheet">
        <string notr="true">background-color: rgb(153, 193, 241);
-color: rgb(255, 255, 255);
 font: 500 20pt &quot;Horta&quot;;
 </string>
       </property>

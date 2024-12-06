@@ -92,18 +92,41 @@ void MainWindow::openJoinGame() {
 
     ui->stackedWidget->setCurrentWidget(ui->joinpage); // Prikazuje stranicu "joinpage"
 
-
 }
+
 void MainWindow::on_pushButton_join_jr_clicked()
 {
-    ui->stackedWidget->setCurrentWidget(ui->lobby);
+    if(!ui->line_username_jr->text().isEmpty() && !ui->line_code_jr->text().isEmpty()){
+        ui->stackedWidget->setCurrentWidget(ui->lobby);
+        ui->line_username_jr->clear();
+        ui->line_code_jr->clear();
+    }
+    else{
+        if(ui->line_username_jr->text().isEmpty()){
+            ui->line_username_jr->setPlaceholderText("Korisnicko ime nije uneto!");
+            QPalette palette = ui->line_username_jr->palette();
+            palette.setColor(QPalette::PlaceholderText, Qt::red);
+            ui->line_username_jr->setPalette(palette);
+            ui->stackedWidget->setCurrentWidget(ui->joinpage);
+        }
+
+        if(ui->line_code_jr->text().isEmpty()){
+            ui->line_code_jr->setPlaceholderText("Kod za pristup nije unet!");
+            QPalette palette = ui->line_code_jr->palette();
+            palette.setColor(QPalette::PlaceholderText, Qt::red);
+            ui->line_code_jr->setPalette(palette);
+            ui->stackedWidget->setCurrentWidget(ui->joinpage);
+        }
+    }
 
 }
+
 void MainWindow::on_pushButton_host_cg_clicked()
 {
     ui->stackedWidget->setCurrentWidget(ui->lobby);
 
 }
+
 void MainWindow::on_pushButton_leave_lobby_clicked(){
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
 
@@ -113,6 +136,7 @@ void MainWindow::on_pushButton_back_jr_clicked()
 {
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
 }
+
 void MainWindow::on_pushButton_red_lobby_clicked()
 {
     //iz join page dodavanje u crveni tim ako vec taj username nije dodat u neki tim
@@ -125,6 +149,7 @@ void MainWindow::on_pushButton_red_lobby_clicked()
     }
 
 }
+
 void MainWindow::on_pushButton_blue_lobby_clicked()
 {
     //iz join page dodavanje u plavi tim ako vec taj username nije dodat u neki tim
@@ -136,6 +161,7 @@ void MainWindow::on_pushButton_blue_lobby_clicked()
         //ne moze da se unese,mozda dodam nesto neka poruka da izadje
     }
 }
+
 bool MainWindow::containsString(QListWidget* listWidget, const QString& searchString) {
     for (int i = 0; i < listWidget->count(); ++i) {
         QListWidgetItem* item = listWidget->item(i);
@@ -163,16 +189,17 @@ void MainWindow::on_pushButton_createCode_cg_clicked()
     ui->line_code_cg->setText(code);
 }
 
-
 void MainWindow::on_pushButton_back_cg_clicked()
 {
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
 }
+
 void MainWindow::openBestPlayers()
 {
     BestPlayers dialog(this);
     dialog.exec();
 }
+
 QString MainWindow::getUsername() const {
     return ui->line_username_cg->text();
 }
@@ -219,10 +246,24 @@ void MainWindow::onHostGame()
     //validacija podataka
     if(!ui->line_username_cg->text().isEmpty() && !ui->line_code_cg->text().isEmpty()){
         ui->stackedWidget->setCurrentWidget(ui->lobby);
-    }
-    else{
-        ui->stackedWidget->setCurrentWidget(ui->createpage);
-        // u ovoj liniji je potrebno uneti tekst o neispravnosti unosa u labelu label_error_cg
+        ui->line_username_cg->clear();
+        ui->line_code_cg->clear();
+    }else{
+        if(ui->line_username_cg->text().isEmpty()){
+            ui->line_username_cg->setPlaceholderText("Korisnicko ime nije uneto!");
+            QPalette palette = ui->line_username_cg->palette();
+            palette.setColor(QPalette::PlaceholderText, Qt::red);
+            ui->line_username_cg->setPalette(palette);
+            ui->stackedWidget->setCurrentWidget(ui->createpage);
+        }
+
+        if(ui->line_code_cg->text().isEmpty()){
+            ui->line_code_cg->setPlaceholderText("Kod za pristup nije generisan!");
+            QPalette palette = ui->line_code_cg->palette();
+            palette.setColor(QPalette::PlaceholderText, Qt::red);
+            ui->line_code_cg->setPalette(palette);
+            ui->stackedWidget->setCurrentWidget(ui->createpage);
+        }
     }
 }
 
