@@ -19,10 +19,9 @@ class MainWindow : public QMainWindow
 public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
-    QString getUsername() const;
+    QString getHostUsername() const;
+    QString getPlayerUsername() const;
     QString getGameCode() const;
-    //create game
-    QString generateRandomCode(int len);
 
 protected:
     void paintEvent(QPaintEvent *event) override; // Deklaracija paintEvent funkcije
@@ -42,10 +41,6 @@ private slots:
     void on_pushButton_blue_lobby_clicked();
     void on_pushButton_createCode_cg_clicked();
     bool containsString(QListWidget* listWidget, const QString& searchString);
-    //create game
-    void onHostGame();
-    void onCreateCode();
-    void onBack();
 
 private:
     Ui::MainWindow *ui;

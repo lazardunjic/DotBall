@@ -7,7 +7,7 @@
 #include "help.h"
 #include <QRandomGenerator>
 #include <QChar>
-
+#include <QDebug>
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
@@ -20,10 +20,6 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->pushButton_help_mw,&QPushButton::clicked,this,&MainWindow::openHelpWindow);
     connect(ui->pushButton_newGame_mw, &QPushButton::clicked, this, &MainWindow::openNewGameWindow);
     connect(ui->pushButton_joinGame_mw, &QPushButton::clicked, this, &MainWindow::openJoinGame);
-    //create game
-    connect(ui->pushButton_back_cg, &QPushButton::clicked, this, &MainWindow::onBack);
-    connect(ui->pushButton_createCode_cg, &QPushButton::clicked, this, &MainWindow::onCreateCode);
-    connect(ui->pushButton_host_cg, &QPushButton::clicked, this, &MainWindow::onHostGame);
 }
 
 MainWindow::~MainWindow()
@@ -96,28 +92,26 @@ void MainWindow::openJoinGame() {
 
 void MainWindow::on_pushButton_join_jr_clicked()
 {
-    if(!ui->line_username_jr->text().isEmpty() && !ui->line_code_jr->text().isEmpty()){
-        ui->stackedWidget->setCurrentWidget(ui->lobby);
-        ui->line_username_jr->clear();
-        ui->line_code_jr->clear();
-    }
-    else{
-        if(ui->line_username_jr->text().isEmpty()){
-            ui->line_username_jr->setPlaceholderText("Korisnicko ime nije uneto!");
-            QPalette palette = ui->line_username_jr->palette();
-            palette.setColor(QPalette::PlaceholderText, Qt::red);
-            ui->line_username_jr->setPalette(palette);
-            ui->stackedWidget->setCurrentWidget(ui->joinpage);
-        }
 
-        if(ui->line_code_jr->text().isEmpty()){
-            ui->line_code_jr->setPlaceholderText("Kod za pristup nije unet!");
-            QPalette palette = ui->line_code_jr->palette();
-            palette.setColor(QPalette::PlaceholderText, Qt::red);
-            ui->line_code_jr->setPalette(palette);
-            ui->stackedWidget->setCurrentWidget(ui->joinpage);
-        }
-    }
+         if(ui->line_username_jr->text().isEmpty()){
+             ui->line_username_jr->setPlaceholderText("Korisnicko ime nije uneto!");
+             QPalette palette = ui->line_username_jr->palette();
+             palette.setColor(QPalette::PlaceholderText, Qt::red);
+             ui->line_username_jr->setPalette(palette);
+             ui->stackedWidget->setCurrentWidget(ui->joinpage);
+         }
+        else if(ui->line_code_jr->text().isEmpty()){
+             ui->line_code_jr->setPlaceholderText("Kod za pristup nije unet!");
+             QPalette palette = ui->line_code_jr->palette();
+             palette.setColor(QPalette::PlaceholderText, Qt::red);
+             ui->line_code_jr->setPalette(palette);
+             ui->stackedWidget->setCurrentWidget(ui->joinpage);
+         }
+         else{
+             ui->stackedWidget->setCurrentWidget(ui->lobby);
+
+         }
+
 
 }
 
@@ -125,40 +119,93 @@ void MainWindow::on_pushButton_host_cg_clicked()
 {
     ui->stackedWidget->setCurrentWidget(ui->lobby);
 
+     //validacija podataka
+     if(!ui->line_username_cg->text().isEmpty() && !ui->line_code_cg->text().isEmpty()){
+        m_settings.setUsername(ui->line_username_cg->text());
+
+        //num of players
+        if(ui->radioButton_1v1_cg->isChecked()){
+            m_settings.setNumOfPlayers(2);
+        }else if(ui->radioButton_2v2_cg->isChecked()){
+            m_settings.setNumOfPlayers(4);
+        }
+
+        //mode
+        if(ui->radioButton_goals_cg->isChecked()){
+            m_settings.setGoalLimitMode(ui->spinBox_goals_cg->value());
+        }
+        if(ui->radioButton_timer_cg->isChecked()){
+            m_settings.setTimerMode(ui->spinBox_time_cg->value());
+        }
+         ui->stackedWidget->setCurrentWidget(ui->lobby);
+
+     }else{
+         if(ui->line_username_cg->text().isEmpty()){
+             ui->line_username_cg->setPlaceholderText("Korisnicko ime nije uneto!");
+             QPalette palette = ui->line_username_cg->palette();
+             palette.setColor(QPalette::PlaceholderText, Qt::red);
+             ui->line_username_cg->setPalette(palette);
+             ui->stackedWidget->setCurrentWidget(ui->createpage);
+         }
+
+         if(ui->line_code_cg->text().isEmpty()){
+             ui->line_code_cg->setPlaceholderText("Kod za pristup nije generisan!");
+             QPalette palette = ui->line_code_cg->palette();
+             palette.setColor(QPalette::PlaceholderText, Qt::red);
+             ui->line_code_cg->setPalette(palette);
+             ui->stackedWidget->setCurrentWidget(ui->createpage);
+         }
+     }
+
+
 }
 
 void MainWindow::on_pushButton_leave_lobby_clicked(){
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
+    ui->line_code_cg->clear();
+    ui->line_username_cg->clear();
+    ui->line_code_jr->clear();
+    ui->line_username_jr->clear();
+    ui->list_blueTeam_lobby->clear();
+    ui->list_redTeam_lobby->clear();
 
 }
 
 void MainWindow::on_pushButton_back_jr_clicked()
 {
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
+    ui->line_code_jr->clear();
+    ui->line_username_jr->clear();
 }
 
 void MainWindow::on_pushButton_red_lobby_clicked()
 {
-    //iz join page dodavanje u crveni tim ako vec taj username nije dodat u neki tim
-    QString username=getUsername();
+    QString hUsername=getHostUsername();
+    QString username=getPlayerUsername();
+    //ako imamo ime igraca znaci zovemo iz jr
     if (!username.isEmpty() && !containsString(ui->list_blueTeam_lobby, username) && !containsString(ui->list_redTeam_lobby, username)){
         ui->list_redTeam_lobby->addItem(username);
-    }
-    else{
-        //ne moze da se unese,mozda dodam nesto neka poruka da izadje
+        ui->line_username_jr->clear();
+    }//ako nemamo ime igraca onda imamo hosta
+    else if(username.isEmpty() && !containsString(ui->list_blueTeam_lobby, hUsername) && !containsString(ui->list_redTeam_lobby, hUsername) ){
+        ui->list_redTeam_lobby->addItem(hUsername);
+        ui->line_username_cg->clear();
     }
 
 }
 
 void MainWindow::on_pushButton_blue_lobby_clicked()
 {
-    //iz join page dodavanje u plavi tim ako vec taj username nije dodat u neki tim
-    QString username=getUsername();
+    QString hUsername=getHostUsername();
+    QString username=getPlayerUsername();
+    //ako imamo ime igraca znaci zovemo iz jr
     if (!username.isEmpty() && !containsString(ui->list_blueTeam_lobby, username) && !containsString(ui->list_redTeam_lobby, username)){
         ui->list_blueTeam_lobby->addItem(username);
-    }
-    else{
-        //ne moze da se unese,mozda dodam nesto neka poruka da izadje
+        ui->line_username_jr->clear();
+    }//ako nemamo ime igraca onda imamo hosta
+    else if(username.isEmpty() && !containsString(ui->list_blueTeam_lobby, hUsername) && !containsString(ui->list_redTeam_lobby, hUsername) ){
+        ui->list_blueTeam_lobby->addItem(hUsername);
+        ui->line_username_cg->clear();
     }
 }
 
@@ -185,13 +232,15 @@ void MainWindow::on_pushButton_createCode_cg_clicked()
         code.append(allowedChars[index]);
     }
 
-
+    m_settings.setGeneratedKey(code);
     ui->line_code_cg->setText(code);
 }
 
 void MainWindow::on_pushButton_back_cg_clicked()
 {
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
+    ui->line_code_cg->clear();
+    ui->line_username_cg->clear();
 }
 
 void MainWindow::openBestPlayers()
@@ -200,83 +249,19 @@ void MainWindow::openBestPlayers()
     dialog.exec();
 }
 
-QString MainWindow::getUsername() const {
+QString MainWindow::getHostUsername() const {
     return ui->line_username_cg->text();
+}
+QString MainWindow::getPlayerUsername() const {
+    return ui->line_username_jr->text();
 }
 
 QString MainWindow::getGameCode() const {
     return ui->line_code_cg->text();
 }
 
-//create game
-QString MainWindow::generateRandomCode(int len)
-{
-    const QString possibleChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-    QString randomCode;
-    QRandomGenerator gen;
 
-    for (int i = 0; i < len; i++) {
-        int index = gen.bounded(possibleChars.length());
-        randomCode.append(possibleChars.at(index));
-    }
 
-    return randomCode;
-}
 
-void MainWindow::onHostGame()
-{
-    //username
-    m_settings.setUsername(ui->line_username_cg->text());
-
-    //num of players
-    if(ui->radioButton_1v1_cg->isChecked()){
-        m_settings.setNumOfPlayers(2);
-    }else if(ui->radioButton_2v2_cg->isChecked()){
-        m_settings.setNumOfPlayers(4);
-    }
-
-    //mode
-    if(ui->radioButton_goals_cg->isChecked()){
-        m_settings.setGoalLimitMode(ui->spinBox_goals_cg->value());
-    }
-    if(ui->radioButton_timer_cg->isChecked()){
-        m_settings.setTimerMode(ui->spinBox_time_cg->value());
-    }
-
-    //validacija podataka
-    if(!ui->line_username_cg->text().isEmpty() && !ui->line_code_cg->text().isEmpty()){
-        ui->stackedWidget->setCurrentWidget(ui->lobby);
-        ui->line_username_cg->clear();
-        ui->line_code_cg->clear();
-    }else{
-        if(ui->line_username_cg->text().isEmpty()){
-            ui->line_username_cg->setPlaceholderText("Korisnicko ime nije uneto!");
-            QPalette palette = ui->line_username_cg->palette();
-            palette.setColor(QPalette::PlaceholderText, Qt::red);
-            ui->line_username_cg->setPalette(palette);
-            ui->stackedWidget->setCurrentWidget(ui->createpage);
-        }
-
-        if(ui->line_code_cg->text().isEmpty()){
-            ui->line_code_cg->setPlaceholderText("Kod za pristup nije generisan!");
-            QPalette palette = ui->line_code_cg->palette();
-            palette.setColor(QPalette::PlaceholderText, Qt::red);
-            ui->line_code_cg->setPalette(palette);
-            ui->stackedWidget->setCurrentWidget(ui->createpage);
-        }
-    }
-}
-
-void MainWindow::onCreateCode()
-{
-    QString tmpCode = generateRandomCode(7);
-    m_settings.setGeneratedKey(tmpCode);
-    ui->line_code_cg->setText(tmpCode);
-}
-
-void MainWindow::onBack()
-{
-    ui->stackedWidget->setCurrentWidget(ui->firstpage);
-}
 
 
