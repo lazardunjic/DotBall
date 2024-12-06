@@ -16,6 +16,17 @@ public:
     void setBall(BallNode* ball);
 
     QVector<PlayerNode *> players() const;
+    QGraphicsRectItem *fieldBounds() const;
+    QGraphicsRectItem *goalLeft() const;
+    QGraphicsRectItem *goalRight() const;
+    QGraphicsPolygonItem *fullField() const;
+    QGraphicsLineItem *middleLine() const;
+    QGraphicsEllipseItem *middleCircle() const;
+    QGraphicsEllipseItem *middleDot() const;
+
+private:
+    void generateField();
+    void generatePolygon(int penWidth);
 
 private:
     QVector<PlayerNode*> m_players;
@@ -26,6 +37,7 @@ private:
     QGraphicsEllipseItem* m_middleCircle;
     QGraphicsRectItem* m_goalLeft;
     QGraphicsRectItem* m_goalRight;
+    QGraphicsPolygonItem* m_fullField;
 
 
 

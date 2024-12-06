@@ -11,20 +11,31 @@ class PlayerNode : public QObject, public QGraphicsEllipseItem
 public:
     PlayerNode(QGraphicsItem * parent = nullptr, Player* player = nullptr, QColor color = QColor(0,0,0), int scene_width=1250);
     ~PlayerNode();
+
+    void setAllowedArea(QGraphicsPolygonItem *newAllowedArea);
+
+    void setDissalowedCircle(QGraphicsEllipseItem *newDissalowedCircle);
+
+    void setDissalowedLine(QGraphicsLineItem *newDissalowedLine);
+
+private:
     void keyPressEvent(QKeyEvent* event) override;
     void keyReleaseEvent(QKeyEvent* event) override;
     void setOldPos();
+    void checkCollisions();
 
-    void checkPlayerCollision();
 private slots:
     void timerOutEvent();
 
 
 private:
-    QSet<int> pressedKeys;
-    QTimer* timer;
+    QGraphicsPolygonItem* m_allowedArea;
+    QGraphicsEllipseItem* m_dissalowedCircle;
+    QGraphicsLineItem* m_dissalowedLine;
+    QSet<int> m_pressedKeys;
+    QTimer* m_timer;
     Player* m_player;
-    QPointF oldPos;
+    QPointF m_oldPos;
 };
 
 #endif // PLAYERNODE_H
