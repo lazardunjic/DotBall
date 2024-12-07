@@ -1,2 +1,5 @@
 #include "mode.h"
-#include <iostream>
+
+Mode::Mode(){}
+Mode::~Mode(){}
+

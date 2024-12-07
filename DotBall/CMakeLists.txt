@@ -18,6 +18,8 @@ set(PROJECT_SOURCES
         src/mainwindow.cpp
         src/mainwindow.h
         src/mainwindow.ui
+        src/gameSettings.ui
+
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
@@ -25,14 +27,44 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
         resources.qrc
-        images/background.jpeg
-        resources.qrc
+
         src/player.h src/player.cpp
         src/ball.h src/ball.cpp
         src/team.h src/team.cpp
         src/gameSettings.h src/gameSettings.cpp
         src/mode.h src/mode.cpp
+        src/gameSettings.ui
 
+
+
+
+        images/dot.png
+        images/DtBall.gif
+        images/image1.jpeg
+        images/background.jpeg
+        images/image3.jpeg
+        images/button.png
+        images/settings.png
+        images/lobby1.png
+        images/lobby2.png
+        images/help.png
+
+        src/bestPlayers.h
+        src/bestPlayers.cpp
+        src/bestPlayers.ui
+
+
+        src/help.h
+        src/help.cpp
+        src/help.ui
+
+
+
+        src/game.h src/game.cpp
+        src/host.h src/host.cpp
+        src/newGameSettings.h src/newGameSettings.cpp
+        src/timer.h src/timer.cpp
+        src/goalLimit.h src/goalLimit.cpp
         src/server.h src/server.cpp
         src/client.h src/client.cpp
         src/controller.h src/controller.cpp
