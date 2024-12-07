@@ -4,7 +4,9 @@
 #include <QMainWindow>
 #include <QWidget>
 #include <QListWidget>
+#include "client.h"
 #include "newGameSettings.h"
+#include "server.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -46,5 +48,8 @@ private:
     Ui::MainWindow *ui;
     NewGameSettings m_settings;
 
+    Server *server;
+    Client *client;
+    bool isHost;
 };
 #endif // MAINWINDOW_H
