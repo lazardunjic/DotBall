@@ -4,6 +4,7 @@
 #include <QMainWindow>
 #include <QWidget>
 #include <QListWidget>
+#include <QMediaPlayer>
 #include "newGameSettings.h"
 
 QT_BEGIN_NAMESPACE
@@ -41,10 +42,13 @@ private slots:
     void on_pushButton_blue_lobby_clicked();
     void on_pushButton_createCode_cg_clicked();
     bool containsString(QListWidget* listWidget, const QString& searchString);
+    void handleMusicToggle(bool musicOn);
+    void adjustSoundVolume(int intensity);
 
 private:
     Ui::MainWindow *ui;
     NewGameSettings m_settings;
-
+    QMediaPlayer *player;
+    QAudioOutput *audioOutput;
 };
 #endif // MAINWINDOW_H

@@ -8,12 +8,21 @@
 #include <QRandomGenerator>
 #include <QChar>
 #include <QDebug>
+#include <QMediaPlayer>
+#include <QAudioOutput>
+
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
-    , ui(new Ui::MainWindow)
+    , ui(new Ui::MainWindow),player(new QMediaPlayer(this)), audioOutput(new QAudioOutput(this))
 {
     ui->setupUi(this);
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
+
+    player->setAudioOutput(audioOutput);
+    player->setSource(QUrl("qrc:/sounds/AylexEnergizer.mp3"));
+    audioOutput->setVolume(10);
+    player->play();
+
 
     connect(ui->pushButton_settings_mw,&QPushButton::clicked,this,&MainWindow::openGameSettings);
     connect(ui->pushButton_bestPlayers_mw, &QPushButton::clicked, this, &MainWindow::openBestPlayers);
@@ -55,7 +64,7 @@ void MainWindow::paintEvent(QPaintEvent *event)
 
     // Provera trenutne stranice u stackedWidget-u
     if (ui->stackedWidget->currentWidget() == ui->joinpage) {
-        // Randomizovana pozadina za "joinpage"
+        //  Randomizovana pozadina za "joinpage"
         int randomNum = QRandomGenerator::global()->bounded(2) + 1;
         QPixmap backgroundJoinPage(":/images/lobby" + QString::number(randomNum) + ".png");
         painter.drawPixmap(ui->joinpage->geometry(), backgroundJoinPage);
@@ -70,20 +79,32 @@ void MainWindow::paintEvent(QPaintEvent *event)
     }
 
 }
+void MainWindow::handleMusicToggle(bool musicOn) {
+    if (musicOn) {
+        player->play(); // Pokreće muziku
+    } else {
+        player->pause(); // Gasi muziku
+    }
+}
+void MainWindow::adjustSoundVolume(int intensity) {
+    // Pretvaranje vrednosti klizača (npr. 0-100) u vrednost između 0.0 i 1.0
+    qreal volume = static_cast<qreal>(intensity) / 100.0;
+    audioOutput->setVolume(volume); // Podešava jačinu zvuka
+}
 
 void MainWindow::openGameSettings() {
     GameSett dialog(this);
 
+    // Povezivanje signala i slota
+    connect(&dialog, &GameSett::musicToggled, this, &MainWindow::handleMusicToggle);
+    // Povezivanje signala za promenu intenziteta zvuka
+    connect(&dialog, &GameSett::soundIntensityChanged, this, &MainWindow::adjustSoundVolume);
 
     if (dialog.exec() == QDialog::Accepted) {
         int intensity = dialog.getSoundIntensity();
-        bool music = dialog.isMusicOn();
-
-        // Iskoristi ove vrednosti u aplikaciji
-        qDebug() << "Sound Intensity:" << intensity;
-        qDebug() << "Music On:" << music;
     }
 }
+
 void MainWindow::openJoinGame() {
 
     ui->stackedWidget->setCurrentWidget(ui->joinpage); // Prikazuje stranicu "joinpage"
