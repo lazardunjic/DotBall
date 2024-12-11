@@ -12,28 +12,33 @@
 #include <QAudioOutput>
 
 MainWindow::MainWindow(QWidget *parent)
-    : QMainWindow(parent)
-    , ui(new Ui::MainWindow),player(new QMediaPlayer(this)), audioOutput(new QAudioOutput(this))
+    : QMainWindow(parent), ui(new Ui::MainWindow),player(new QMediaPlayer(this)), audioOutput(new QAudioOutput(this))
 {
     ui->setupUi(this);
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
 
-    player->setAudioOutput(audioOutput);
-    player->setSource(QUrl("qrc:/sounds/AylexEnergizer.mp3"));
-    audioOutput->setVolume(10);
-    player->play();
-
-
-    connect(ui->pushButton_settings_mw,&QPushButton::clicked,this,&MainWindow::openGameSettings);
-    connect(ui->pushButton_bestPlayers_mw, &QPushButton::clicked, this, &MainWindow::openBestPlayers);
-    connect(ui->pushButton_help_mw,&QPushButton::clicked,this,&MainWindow::openHelpWindow);
-    connect(ui->pushButton_newGame_mw, &QPushButton::clicked, this, &MainWindow::openNewGameWindow);
-    connect(ui->pushButton_joinGame_mw, &QPushButton::clicked, this, &MainWindow::openJoinGame);
+    setUpAudio();
+    setUpConnections();
 }
 
 MainWindow::~MainWindow()
 {
     delete ui;
+}
+
+void MainWindow::setUpAudio() {
+    player->setAudioOutput(audioOutput);
+    player->setSource(QUrl("qrc:/sounds/AylexEnergizer.mp3"));
+    audioOutput->setVolume(0.3); // 30% jačina zvuka
+    player->play();
+}
+
+void MainWindow::setUpConnections() {
+    connect(ui->pushButton_settings_mw,&QPushButton::clicked,this,&MainWindow::openGameSettings);
+    connect(ui->pushButton_bestPlayers_mw, &QPushButton::clicked, this, &MainWindow::openBestPlayers);
+    connect(ui->pushButton_help_mw,&QPushButton::clicked,this,&MainWindow::openHelpWindow);
+    connect(ui->pushButton_newGame_mw, &QPushButton::clicked, this, &MainWindow::openNewGameWindow);
+    connect(ui->pushButton_joinGame_mw, &QPushButton::clicked, this, &MainWindow::openJoinGame);
 }
 
 void MainWindow::openHelpWindow(){
@@ -80,29 +85,19 @@ void MainWindow::paintEvent(QPaintEvent *event)
 
 }
 void MainWindow::handleMusicToggle(bool musicOn) {
-    if (musicOn) {
-        player->play(); // Pokreće muziku
-    } else {
-        player->pause(); // Gasi muziku
-    }
+    musicOn ? player->play() : player->pause();
+
 }
 void MainWindow::adjustSoundVolume(int intensity) {
-    // Pretvaranje vrednosti klizača (npr. 0-100) u vrednost između 0.0 i 1.0
-    qreal volume = static_cast<qreal>(intensity) / 100.0;
-    audioOutput->setVolume(volume); // Podešava jačinu zvuka
+    audioOutput->setVolume(static_cast<qreal>(intensity) / 100.0);
 }
-
 void MainWindow::openGameSettings() {
     GameSett dialog(this);
 
-    // Povezivanje signala i slota
     connect(&dialog, &GameSett::musicToggled, this, &MainWindow::handleMusicToggle);
-    // Povezivanje signala za promenu intenziteta zvuka
     connect(&dialog, &GameSett::soundIntensityChanged, this, &MainWindow::adjustSoundVolume);
 
-    if (dialog.exec() == QDialog::Accepted) {
-        int intensity = dialog.getSoundIntensity();
-    }
+    dialog.exec();
 }
 
 void MainWindow::openJoinGame() {

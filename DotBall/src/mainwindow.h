@@ -27,6 +27,7 @@ public:
 protected:
     void paintEvent(QPaintEvent *event) override; // Deklaracija paintEvent funkcije
 private slots:
+
     void openGameSettings();
     void openJoinGame();
     void openBestPlayers();
@@ -50,5 +51,9 @@ private:
     NewGameSettings m_settings;
     QMediaPlayer *player;
     QAudioOutput *audioOutput;
+
+    void setUpAudio();
+    void setUpConnections();
+
 };
 #endif // MAINWINDOW_H
