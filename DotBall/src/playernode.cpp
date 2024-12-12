@@ -10,7 +10,7 @@
 PlayerNode::PlayerNode(QGraphicsItem *parent, Player* player, QColor color, int scene_width):QObject(),QGraphicsEllipseItem(parent),m_player(player)
 {
 
-    setRect(0,0,scene_width/25,scene_width/25);
+    setRect(0,0,scene_width/20,scene_width/20);
     QBrush brush(color);
     setBrush(brush);
     QPen pen(Qt::black);

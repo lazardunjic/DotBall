@@ -3,10 +3,11 @@
 
 #include <QGraphicsItem>
 
-class BallNode : public QGraphicsItem
+class BallNode : public QObject, public QGraphicsEllipseItem
 {
+    Q_OBJECT
 public:
-    BallNode();
+    BallNode(QGraphicsItem *parent, int scene_width);
 };
 
 #endif // BALLNODE_H

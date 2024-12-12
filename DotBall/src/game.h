@@ -3,7 +3,6 @@
 
 #include <QGraphicsView>
 #include "field.h"
-#include "ball.h"
 #include "team.h"
 
 class Game : public QGraphicsView
@@ -25,7 +24,7 @@ public:
 private:
     //available players mislim da ne treba ovde da bude kao ni chooseTeam(), takodje i addPlayer()
     Field* m_field;
-    Ball* m_ball;
+    BallNode* m_ball;
     std::pair<Team*, Team*> m_teams;
     Team* m_ballHolder;
     //NewGameSettings m_settings; to implement
