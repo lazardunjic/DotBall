@@ -6,6 +6,8 @@
 #include <QListWidget>
 #include <QMediaPlayer>
 #include "newGameSettings.h"
+#include "timer.h"
+#include "goalLimit.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -23,6 +25,7 @@ public:
     QString getHostUsername() const;
     QString getPlayerUsername() const;
     QString getGameCode() const;
+    void startGame();
 
 protected:
     void paintEvent(QPaintEvent *event) override; // Deklaracija paintEvent funkcije
@@ -45,12 +48,16 @@ private slots:
     bool containsString(QListWidget* listWidget, const QString& searchString);
     void handleMusicToggle(bool musicOn);
     void adjustSoundVolume(int intensity);
+    void handleGameOver();
+    void updateTimerDisplay(QString time);
 
 private:
     Ui::MainWindow *ui;
     NewGameSettings m_settings;
     QMediaPlayer *player;
     QAudioOutput *audioOutput;
+    Timer *m_timer;
+    Mode *m_currentMode;
 
     void setUpAudio();
     void setUpConnections();

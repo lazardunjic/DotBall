@@ -10,9 +10,10 @@
 #include <QDebug>
 #include <QMediaPlayer>
 #include <QAudioOutput>
+#include <QMessageBox>
 
 MainWindow::MainWindow(QWidget *parent)
-    : QMainWindow(parent), ui(new Ui::MainWindow),player(new QMediaPlayer(this)), audioOutput(new QAudioOutput(this))
+    : QMainWindow(parent), ui(new Ui::MainWindow), player(new QMediaPlayer(this)), audioOutput(new QAudioOutput(this)), m_currentMode(nullptr), m_timer(new Timer(0,this))
 {
     ui->setupUi(this);
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
@@ -39,7 +40,49 @@ void MainWindow::setUpConnections() {
     connect(ui->pushButton_help_mw,&QPushButton::clicked,this,&MainWindow::openHelpWindow);
     connect(ui->pushButton_newGame_mw, &QPushButton::clicked, this, &MainWindow::openNewGameWindow);
     connect(ui->pushButton_joinGame_mw, &QPushButton::clicked, this, &MainWindow::openJoinGame);
+    connect(m_timer, &Timer::timeUpdated, this, &MainWindow::updateTimerDisplay);
+    connect(m_timer, &Timer::timeOver, this, &MainWindow::handleGameOver);
 }
+
+void MainWindow::startGame()
+{
+    // Oslobodi prethodni mod, ako postoji
+    if (m_currentMode) {
+        delete m_currentMode;
+        m_currentMode = nullptr;
+    }
+
+    // Proveri koji mod je izabran
+    if (ui->radioButton_timer_cg->isChecked()) {
+        // Kreiraj Timer mod
+        int time = ui->spinBox_time_cg->value(); // Uzmi vreme iz spinbox-a
+        m_currentMode = new Timer(time,this);
+    } else if (ui->radioButton_goals_cg->isChecked()) {
+        // Kreiraj GoalLimit mod
+        int goals = ui->spinBox_goals_cg->value(); // Uzmi broj golova iz spinbox-a
+        m_currentMode = new GoalLimit(goals,this);
+    }
+
+    // Debug informacije
+    if (m_currentMode) {
+        qDebug() << "Game started in mode:" << m_currentMode->getModeInfo();
+    }
+}
+
+
+void MainWindow::updateTimerDisplay(QString time)
+{
+    // ui->label_timer->setText(time);
+    //ovo na terenu da se postavi
+}
+
+void MainWindow::handleGameOver()
+{
+    QMessageBox::information(this, "Game Over", "Time is up!");
+    ui->stackedWidget->setCurrentWidget(ui->firstpage); // Vraća korisnika na glavni meni
+}
+
+
 
 void MainWindow::openHelpWindow(){
     Help helpWindow(this);
