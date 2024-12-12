@@ -7,16 +7,15 @@
 #include <QDebug>
 #include <QGraphicsRectItem>
 
-PlayerNode::PlayerNode(QGraphicsItem *parent, Player* player, QColor color, int scene_width):QObject(),QGraphicsEllipseItem(parent),m_player(player)
+PlayerNode::PlayerNode(QGraphicsItem *parent, Player* player, QColor color, QGraphicsScene* field):QObject(),QGraphicsEllipseItem(parent),m_player(player)
 {
 
-    setRect(0,0,scene_width/20,scene_width/20);
+    setRect(0,0,field->width()/20, field->width()/20);
     QBrush brush(color);
     setBrush(brush);
     QPen pen(Qt::black);
     pen.setWidth(1);
     setPen(pen);
-
 
     m_timer = new QTimer();
     m_timer->setInterval(12);
@@ -49,6 +48,9 @@ void PlayerNode::keyPressEvent(QKeyEvent *event)
 
 void PlayerNode::keyReleaseEvent(QKeyEvent *event)
 {
+    // if(event->key() == Qt::Key_Space){
+
+    // }
     if(event->type()==QEvent::KeyRelease) {
         m_pressedKeys.remove(((QKeyEvent*)event)->key());
     }
@@ -58,6 +60,7 @@ void PlayerNode::checkCollisions(){
     m_moved = true;
     if (!collidesWithItem(m_allowedArea, Qt::ContainsItemShape)) {
         setPos(m_oldPos);
+        moveShotCircle();
         m_moved = false;
         return;
     }
@@ -65,6 +68,7 @@ void PlayerNode::checkCollisions(){
     for (QGraphicsItem* item : scene()->collidingItems(this)) {
         if (item == m_dissalowedCircle or item == m_dissalowedLine){
             setPos(m_oldPos);
+            moveShotCircle();
             m_moved = false;
             return;
 
@@ -73,16 +77,31 @@ void PlayerNode::checkCollisions(){
         if (item != this and (typeid(*item)==typeid(PlayerNode))) {
 
             setPos(m_oldPos);
+            moveShotCircle();
             m_moved = false;
             return;
         }
     }
 }
 
+void PlayerNode::setShotCircle(QGraphicsScene* field)
+{
+    m_shotCirclePen = new QPen(Qt::white);
+    m_shotCircle = new QGraphicsEllipseItem();
+    m_shotCircle->setRect(0,0,field->width()/15, field->width()/15);
+    m_shotCirclePen->setWidth(2);
+    m_shotCirclePen->setStyle(Qt::DotLine);
+    m_shotCircle->setPen(*m_shotCirclePen);
+
+    m_shotCircle->setPos(pos().x() + rect().width()/2 - m_shotCircle->rect().width() / 2, pos().y() + rect().height()/2 - m_shotCircle->rect().height() / 2);
+    field->addItem(m_shotCircle);
+}
+
 void PlayerNode::moveUp()
 {
     setOldPos();
     setPos(x(),y()-2);
+    moveShotCircle();
     checkCollisions();
 }
 
@@ -90,6 +109,7 @@ void PlayerNode::moveDown()
 {
     setOldPos();
     setPos(x(),y()+2);
+    moveShotCircle();
     checkCollisions();
 }
 
@@ -97,6 +117,7 @@ void PlayerNode::moveLeft()
 {
     setOldPos();
     setPos(x()-2,y());
+    moveShotCircle();
     checkCollisions();
 }
 
@@ -104,20 +125,42 @@ void PlayerNode::moveRight()
 {
     setOldPos();
     setPos(x()+2,y());
+    moveShotCircle();
     checkCollisions();
 }
+
+void PlayerNode::moveDiagonally(float vertical, float horizontal){
+    setOldPos();
+    setPos(x() + vertical, y() + horizontal);
+    moveShotCircle();
+    checkCollisions();
+}
+
+void PlayerNode::moveShotCircle()
+{
+    m_shotCircle->setPos(pos().x() + rect().width()/2 - m_shotCircle->rect().width() / 2, pos().y() + rect().height()/2 - m_shotCircle->rect().height() / 2);
+}
+
+
+
+
 
 
 
 void PlayerNode::timerOutEvent()
 {
-
+    if(m_pressedKeys.contains(Qt::Key_Space)){
+        m_shotCirclePen->setWidth(4);
+        m_shotCircle->setPen(*m_shotCirclePen);
+    }else if(!m_pressedKeys.contains(Qt::Key_Space)){
+        m_shotCirclePen->setWidth(2);
+        m_shotCircle->setPen(*m_shotCirclePen);
+    }
 
     if(m_pressedKeys.contains(Qt::Key_Up) and m_pressedKeys.contains(Qt::Key_Left))
     {
-        setOldPos();
-        setPos(x()-sqrt(2),y()-sqrt(2));
-        checkCollisions();
+        moveDiagonally(-sqrt(2), -sqrt(2));
+
         if(!m_moved){
             moveUp();
         }
@@ -125,10 +168,10 @@ void PlayerNode::timerOutEvent()
             moveLeft();
         }
     }
-    else if(m_pressedKeys.contains(Qt::Key_Up) and m_pressedKeys.contains(Qt::Key_Right)){
-        setOldPos();
-        setPos(x()+sqrt(2),y()-sqrt(2));
-        checkCollisions();
+    else if(m_pressedKeys.contains(Qt::Key_Up) and m_pressedKeys.contains(Qt::Key_Right))
+    {
+        moveDiagonally(sqrt(2), -sqrt(2));
+
         if(!m_moved){
             moveUp();
         }
@@ -136,10 +179,10 @@ void PlayerNode::timerOutEvent()
             moveRight();
         }
     }
-    else if(m_pressedKeys.contains(Qt::Key_Down) and m_pressedKeys.contains(Qt::Key_Right)){
-        setOldPos();
-        setPos(x()+sqrt(2),y()+sqrt(2));
-        checkCollisions();
+    else if(m_pressedKeys.contains(Qt::Key_Down) and m_pressedKeys.contains(Qt::Key_Right))
+    {
+        moveDiagonally(sqrt(2), sqrt(2));
+
         if(!m_moved){
             moveDown();
         }
@@ -149,9 +192,8 @@ void PlayerNode::timerOutEvent()
     }
     else if(m_pressedKeys.contains(Qt::Key_Down) and m_pressedKeys.contains(Qt::Key_Left))
     {
-        setOldPos();
-        setPos(x()-sqrt(2),y()+sqrt(2));
-        checkCollisions();
+        moveDiagonally(-sqrt(2), sqrt(2));
+
         if(!m_moved){
             moveDown();
         }
@@ -159,7 +201,8 @@ void PlayerNode::timerOutEvent()
             moveLeft();
         }
     }
-    else if(m_pressedKeys.contains(Qt::Key_Up)){
+    else if(m_pressedKeys.contains(Qt::Key_Up))
+    {
         moveUp();
     }
     else if(m_pressedKeys.contains(Qt::Key_Down))

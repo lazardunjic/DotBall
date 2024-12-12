@@ -3,13 +3,14 @@
 
 #include <QGraphicsItem>
 #include <QKeyEvent>
+#include <QPen>
 #include "player.h"
 
 class PlayerNode : public QObject, public QGraphicsEllipseItem
 {
     Q_OBJECT
 public:
-    PlayerNode(QGraphicsItem * parent = nullptr, Player* player = nullptr, QColor color = QColor(0,0,0), int scene_width=1250);
+    PlayerNode(QGraphicsItem * parent = nullptr, Player* player = nullptr, QColor color = QColor(0,0,0), QGraphicsScene* field=nullptr);
     ~PlayerNode();
 
     void setAllowedArea(QGraphicsPolygonItem *newAllowedArea);
@@ -17,6 +18,8 @@ public:
     void setDissalowedCircle(QGraphicsEllipseItem *newDissalowedCircle);
 
     void setDissalowedLine(QGraphicsLineItem *newDissalowedLine);
+    void setShotCircle(QGraphicsScene* field);
+
 
 private:
     void keyPressEvent(QKeyEvent* event) override;
@@ -27,12 +30,17 @@ private:
     void moveDown();
     void moveLeft();
     void moveRight();
+    void moveShotCircle();
+    void moveDiagonally(float x, float y);
+
+
 
 private slots:
     void timerOutEvent();
 
 
 private:
+    QGraphicsEllipseItem* m_shotCircle;
     QGraphicsPolygonItem* m_allowedArea;
     QGraphicsEllipseItem* m_dissalowedCircle;
     QGraphicsLineItem* m_dissalowedLine;
@@ -40,6 +48,8 @@ private:
     QTimer* m_timer;
     Player* m_player;
     QPointF m_oldPos;
+    QPen* m_shotCirclePen;
+
     bool m_moved;
 };
 

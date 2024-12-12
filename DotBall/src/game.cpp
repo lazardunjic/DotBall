@@ -13,22 +13,24 @@ Game::Game(): QGraphicsView(){
 
     // Vestacki primer za proveru
     Player* player1 = new Player();
-    PlayerNode* playerNode1 = new PlayerNode(nullptr, player1, QColor(71, 156, 252), m_field->width());
+    PlayerNode* playerNode1 = new PlayerNode(nullptr, player1, QColor(71, 156, 252), m_field);
 
     playerNode1->setPos(m_field->width()/4 + playerNode1->rect().width()/2, m_field->height()/2 - playerNode1->rect().height()/2);
 
     playerNode1->setAllowedArea(m_field->fullField());
     // playerNode1->setDissalowedLine(m_field->middleLine());
     // playerNode1->setDissalowedCircle(m_field->middleCircle());
+    playerNode1->setShotCircle(m_field);
 
     Player* player2 = new Player();
-    PlayerNode* playerNode2 = new PlayerNode(nullptr, player2, QColor(255, 78, 78), m_field->width());
+    PlayerNode* playerNode2 = new PlayerNode(nullptr, player2, QColor(255, 78, 78), m_field);
 
     playerNode2->setPos(3*m_field->width()/4 - 1.5 * playerNode2->rect().width(), m_field->height()/2 - playerNode2->rect().height()/2);
 
     playerNode2->setAllowedArea(m_field->fullField());
     playerNode2->setDissalowedLine(m_field->middleLine());
     playerNode2->setDissalowedCircle(m_field->middleCircle());
+    playerNode2->setShotCircle(m_field);
 
     m_field->addPlayer(playerNode1);
     m_field->addPlayer(playerNode2);
