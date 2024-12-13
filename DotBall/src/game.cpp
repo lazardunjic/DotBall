@@ -18,7 +18,7 @@ Game::Game(): QGraphicsView(){
     playerNode1->setPos(m_field->width()/4 + playerNode1->rect().width()/2, m_field->height()/2 - playerNode1->rect().height()/2);
 
     playerNode1->setAllowedArea(m_field->fullField());
-    // playerNode1->setDissalowedLine(m_field->middleLine());
+    //playerNode1->setDissalowedLine(m_field->middleLine());
     // playerNode1->setDissalowedCircle(m_field->middleCircle());
     playerNode1->setShotCircle(m_field);
 
@@ -45,6 +45,8 @@ Game::Game(): QGraphicsView(){
     m_ball = new BallNode(nullptr, m_field->width());
     m_ball->setPos(m_field->width()/2 - m_ball->rect().width()/2, m_field->height()/2 - m_ball->rect().height()/2);
     m_field->addItem(m_ball);
+
+    playerNode1->setBall(m_ball);
 }
 
 Game::~Game()

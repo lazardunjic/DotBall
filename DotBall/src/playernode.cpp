@@ -7,7 +7,8 @@
 #include <QDebug>
 #include <QGraphicsRectItem>
 
-PlayerNode::PlayerNode(QGraphicsItem *parent, Player* player, QColor color, QGraphicsScene* field):QObject(),QGraphicsEllipseItem(parent),m_player(player)
+
+PlayerNode::PlayerNode(QGraphicsItem *parent, Player* player, QColor color, QGraphicsScene* field, BallNode* ball):QObject(),QGraphicsEllipseItem(parent),m_player(player), m_ball(ball)
 {
 
     setRect(0,0,field->width()/20, field->width()/20);
@@ -73,6 +74,12 @@ void PlayerNode::checkCollisions(){
             return;
 
         }
+        if(item == m_ball){
+            setPos(m_oldPos);
+            m_ball->collideWithPlayer(center());
+            m_moved = false;
+            return;
+        }
 
         if (item != this and (typeid(*item)==typeid(PlayerNode))) {
 
@@ -95,6 +102,12 @@ void PlayerNode::setShotCircle(QGraphicsScene* field)
 
     m_shotCircle->setPos(pos().x() + rect().width()/2 - m_shotCircle->rect().width() / 2, pos().y() + rect().height()/2 - m_shotCircle->rect().height() / 2);
     field->addItem(m_shotCircle);
+}
+
+QPointF PlayerNode::center()
+{
+    QPointF center(pos().x() + rect().width()/2, pos().y() + rect().height()/2);
+    return center;
 }
 
 void PlayerNode::moveUp()
@@ -218,6 +231,11 @@ void PlayerNode::timerOutEvent()
         moveRight();
     }
 
+}
+
+void PlayerNode::setBall(BallNode *newBall)
+{
+    m_ball = newBall;
 }
 
 void PlayerNode::setDissalowedLine(QGraphicsLineItem *newDissalowedLine)

@@ -5,12 +5,13 @@
 #include <QKeyEvent>
 #include <QPen>
 #include "player.h"
+#include "ballnode.h"
 
 class PlayerNode : public QObject, public QGraphicsEllipseItem
 {
     Q_OBJECT
 public:
-    PlayerNode(QGraphicsItem * parent = nullptr, Player* player = nullptr, QColor color = QColor(0,0,0), QGraphicsScene* field=nullptr);
+    PlayerNode(QGraphicsItem * parent = nullptr, Player* player = nullptr, QColor color = QColor(0,0,0), QGraphicsScene* field=nullptr, BallNode* ball = nullptr);
     ~PlayerNode();
 
     void setAllowedArea(QGraphicsPolygonItem *newAllowedArea);
@@ -19,7 +20,10 @@ public:
 
     void setDissalowedLine(QGraphicsLineItem *newDissalowedLine);
     void setShotCircle(QGraphicsScene* field);
+    QPointF center();
 
+
+    void setBall(BallNode *newBall);
 
 private:
     void keyPressEvent(QKeyEvent* event) override;
@@ -47,6 +51,7 @@ private:
     QSet<int> m_pressedKeys;
     QTimer* m_timer;
     Player* m_player;
+    BallNode* m_ball;
     QPointF m_oldPos;
     QPen* m_shotCirclePen;
 
