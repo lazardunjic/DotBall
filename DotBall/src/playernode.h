@@ -15,15 +15,16 @@ public:
     ~PlayerNode();
 
     void setAllowedArea(QGraphicsPolygonItem *newAllowedArea);
-
     void setDissalowedCircle(QGraphicsEllipseItem *newDissalowedCircle);
-
     void setDissalowedLine(QGraphicsLineItem *newDissalowedLine);
     void setShotCircle(QGraphicsScene* field);
-    QPointF center();
-
-
     void setBall(BallNode *newBall);
+    QVector2D center();
+
+
+    float shotFactor() const;
+
+    QGraphicsEllipseItem *shotCircle() const;
 
 private:
     void keyPressEvent(QKeyEvent* event) override;
@@ -54,8 +55,9 @@ private:
     BallNode* m_ball;
     QPointF m_oldPos;
     QPen* m_shotCirclePen;
-
+    bool m_shotPossible = true;
     bool m_moved;
+    float m_shotFactor = 0.0;
 };
 
 #endif // PLAYERNODE_H

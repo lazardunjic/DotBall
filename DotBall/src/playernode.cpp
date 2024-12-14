@@ -19,7 +19,7 @@ PlayerNode::PlayerNode(QGraphicsItem *parent, Player* player, QColor color, QGra
     setPen(pen);
 
     m_timer = new QTimer();
-    m_timer->setInterval(12);
+    m_timer->setInterval(15);
     m_timer->start();
 
     connect(m_timer, &QTimer::timeout, this, &PlayerNode::timerOutEvent);
@@ -27,6 +27,11 @@ PlayerNode::PlayerNode(QGraphicsItem *parent, Player* player, QColor color, QGra
 }
 
 
+PlayerNode::~PlayerNode(){
+    delete m_player;
+    delete m_timer;
+    delete m_shotCirclePen;
+}
 
 void PlayerNode::setOldPos()
 {
@@ -35,10 +40,7 @@ void PlayerNode::setOldPos()
 }
 
 
-PlayerNode::~PlayerNode(){
-    delete m_player;
-    delete m_timer;
-}
+
 
 void PlayerNode::keyPressEvent(QKeyEvent *event)
 {
@@ -49,9 +51,6 @@ void PlayerNode::keyPressEvent(QKeyEvent *event)
 
 void PlayerNode::keyReleaseEvent(QKeyEvent *event)
 {
-    // if(event->key() == Qt::Key_Space){
-
-    // }
     if(event->type()==QEvent::KeyRelease) {
         m_pressedKeys.remove(((QKeyEvent*)event)->key());
     }
@@ -74,12 +73,6 @@ void PlayerNode::checkCollisions(){
             return;
 
         }
-        if(item == m_ball){
-            setPos(m_oldPos);
-            m_ball->collideWithPlayer(center());
-            m_moved = false;
-            return;
-        }
 
         if (item != this and (typeid(*item)==typeid(PlayerNode))) {
 
@@ -95,7 +88,7 @@ void PlayerNode::setShotCircle(QGraphicsScene* field)
 {
     m_shotCirclePen = new QPen(Qt::white);
     m_shotCircle = new QGraphicsEllipseItem();
-    m_shotCircle->setRect(0,0,field->width()/15, field->width()/15);
+    m_shotCircle->setRect(0,0,field->width()/14, field->width()/14);
     m_shotCirclePen->setWidth(2);
     m_shotCirclePen->setStyle(Qt::DotLine);
     m_shotCircle->setPen(*m_shotCirclePen);
@@ -104,10 +97,9 @@ void PlayerNode::setShotCircle(QGraphicsScene* field)
     field->addItem(m_shotCircle);
 }
 
-QPointF PlayerNode::center()
+QVector2D PlayerNode::center()
 {
-    QPointF center(pos().x() + rect().width()/2, pos().y() + rect().height()/2);
-    return center;
+    return QVector2D(pos().x() + rect().width()/2, pos().y() + rect().height()/2);
 }
 
 void PlayerNode::moveUp()
@@ -162,13 +154,7 @@ void PlayerNode::moveShotCircle()
 
 void PlayerNode::timerOutEvent()
 {
-    if(m_pressedKeys.contains(Qt::Key_Space)){
-        m_shotCirclePen->setWidth(4);
-        m_shotCircle->setPen(*m_shotCirclePen);
-    }else if(!m_pressedKeys.contains(Qt::Key_Space)){
-        m_shotCirclePen->setWidth(2);
-        m_shotCircle->setPen(*m_shotCirclePen);
-    }
+
 
     if(m_pressedKeys.contains(Qt::Key_Up) and m_pressedKeys.contains(Qt::Key_Left))
     {
@@ -231,7 +217,38 @@ void PlayerNode::timerOutEvent()
         moveRight();
     }
 
+    if(m_pressedKeys.contains(Qt::Key_Space)){
+        if(m_shotPossible){
+            m_shotCirclePen->setWidth(4);
+            m_shotCircle->setPen(*m_shotCirclePen);
+            if(m_ball->collidesWithItem(m_shotCircle)){
+                m_ball->setSpeed(m_ball->speed()*=3);
+                m_pressedKeys.remove(Qt::Key_Space);
+                m_shotPossible = false;
+                QTimer::singleShot(500, this, [this](){m_shotPossible = true;});
+                m_shotFactor = 5.0;
+            }
+        }
+    }else if(!m_pressedKeys.contains(Qt::Key_Space)){
+        m_shotFactor = 0.0;
+        m_shotCirclePen->setWidth(2);
+        m_shotCircle->setPen(*m_shotCirclePen);
+    }
+
 }
+
+QGraphicsEllipseItem *PlayerNode::shotCircle() const
+{
+    return m_shotCircle;
+}
+
+float PlayerNode::shotFactor() const
+{
+    return m_shotFactor;
+}
+
+
+
 
 void PlayerNode::setBall(BallNode *newBall)
 {

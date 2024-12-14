@@ -18,13 +18,17 @@ public:
     void keyCallback();
     std::pair<int,int> getCurrentResult();
     bool isGoal();
-    //void updateBestPlayers(BestPlayers bp); to implement;
+    void handleBallPlayerCollision(BallNode *ball, PlayerNode *player);
+    void handlePlayerShot(BallNode *ball, PlayerNode *player);
 
 
+private slots:
+    void updateBallPosition();
 private:
-    //available players mislim da ne treba ovde da bude kao ni chooseTeam(), takodje i addPlayer()
+
     Field* m_field;
     BallNode* m_ball;
+    QList<PlayerNode*> m_players;
     std::pair<Team*, Team*> m_teams;
     Team* m_ballHolder;
     //NewGameSettings m_settings; to implement

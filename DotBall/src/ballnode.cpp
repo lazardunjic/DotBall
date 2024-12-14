@@ -12,44 +12,39 @@ BallNode::BallNode(QGraphicsItem *parent, int scene_width):QObject()
     pen.setWidth(2);
     setPen(pen);
 
-    m_timer1 = new QTimer();
-    m_timer1->setInterval(12);
-    m_timer1->start();
-    m_timer2 = new QTimer();
-    m_timer2->setInterval(100);
-    m_timer2->start();
+    m_timer = new QTimer();
+    m_timer->setInterval(15);
+    m_timer->start();
 
-    connect(m_timer1, &QTimer::timeout, this, &BallNode::move);
-    connect(m_timer2, &QTimer::timeout, this, &BallNode::slowDown);
+
+    connect(m_timer, &QTimer::timeout, this, &BallNode::slowDown);
 
 }
 
-void BallNode::collideWithPlayer(QPointF playerCenter)
-{
-    QLineF line = QLineF(playerCenter, center());
-    setRotation(line.angle());
-    m_speed = 3;
-}
 
-QPointF BallNode::center()
+QVector2D BallNode::center()
 {
-    return QPointF(pos().x() + rect().width()/2, pos().y() + rect().height()/2);
+    return QVector2D(pos().x() + rect().width()/2, pos().y() + rect().height()/2);
 }
 
 void BallNode::move()
 {
 
-    // to fix
-    double angle = rotation();
+    setPos(pos().x() + m_speed.x(), pos().y() + m_speed.y());
 
-    double dy = m_speed * qSin(qDegreesToRadians(angle));
-    double dx = m_speed * qCos(qDegreesToRadians(angle));
-    setPos(pos().x() + dx, pos().y() + dy);
+}
+
+void BallNode::setSpeed(const QVector2D &newSpeed)
+{
+    m_speed = newSpeed;
 }
 
 void BallNode::slowDown()
 {
-    if(m_speed > 0){
-        --m_speed;
-    }
+    m_speed *= 0.98;
+}
+
+QVector2D BallNode::speed() const
+{
+    return m_speed;
 }
