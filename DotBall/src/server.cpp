@@ -1,72 +1,123 @@
 #include "server.h"
+#include "controller.h"
+#include "newGameSettings.h"
 
 #include <QJsonDocument>
+#include <QJsonObject>
+#include <QJsonValue>
+#include <QTimer>
 
-Server::Server(QObject *parent) : QTcpServer(parent) {
-    m_server = new QTcpServer(this);
+Server::Server(QObject *parent)
+    : QTcpServer(parent)
+{
+
 }
 
-Server::~Server() {
+Server::~Server()
+{
     stopServer();
-    delete m_server;
 }
 
-bool Server::startServer(quint16 port) {
+
+void Server::incomingConnection(qintptr socketDescriptor) {
+
+    Controller *worker = new Controller(this);
+    if (!worker->setSocketDescriptor(socketDescriptor)) {
+        worker->deleteLater();
+        return;
+    }
+
+    connect(worker, &Controller::clientDisconnected, this, std::bind(&Server::userDisconnected, this, worker));
+    connect(worker, &Controller::error, this, std::bind(&Server::userError, this, worker));
+    connect(worker, &Controller::jsonReceived, this, std::bind(&Server::jsonReceived, this, worker, std::placeholders::_1));
+    connect(worker, &Controller::logMessage, this, &Server::logMessage);
+
+    m_clients.append(worker);
+    emit logMessage(QStringLiteral("New client Connected"));
+}
+
+void Server::sendJson(Controller *destination, const QJsonObject &message) {
+    Q_ASSERT(destination);
+    destination->sendJson(message);
+}
+
+void Server::broadcast(const QJsonObject &message, Controller *exclude) {
+    for (Controller *worker : m_clients) {
+        if (worker == exclude)
+            continue;
+        sendJson(worker, message);
+    }
+}
+
+void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
+    Q_ASSERT(sender);
+
+    QString messageType = json["type"].toString();
+
+    if (messageType == "join") {
+        QString username = json["username"].toString();
+        QString receivedCode = json["code"].toString();
+
+        QString hostCode = m_settings.generatedCode();
+        qDebug() << "Host code:" << hostCode << ", Received code:" << receivedCode;
+
+        // QJsonObject response;
+
+        // if (hostCode == receivedCode) {
+        //     response["type"] = "join_status";
+        //     response["status"] = "accepted";
+        //     response["message"] = "Successfully joined the game!";
+        //     sender->setUsername(username);
+        //     m_clients.append(sender); // Dodaj klijenta u listu aktivnih igrača
+        // } else {
+        //     response["type"] = "join_status";
+        //     response["status"] = "rejected";
+        //     response["message"] = "Invalid game code.";
+        // }
+
+        // sendJson(sender, response); // Odgovori klijentu
+    }
+
+    QJsonObject message = json;
+}
+
+void Server::userDisconnected(Controller *sender) {
+
+    m_clients.removeAll(sender);
+    sender->deleteLater();
+}
+
+void Server::userError(Controller *sender)
+{
+    Q_UNUSED(sender)
+    emit logMessage(QString("Error: "));
+}
+
+bool Server::startServer(quint16 port){
     if (!this->listen(QHostAddress::Any, port)) {
         qDebug() << "Error: Unable to start server on port" << port;
         return false;
     }
     qDebug() << "Server started on port" << port;
     m_isRunning = true;
+
     return true;
 }
 
-void Server::stopServer() {
-    if(!m_isRunning) {
+void Server::stopServer()
+{
+    if (m_isRunning) {
+        for (Controller *worker : qAsConst(m_clients)) {
+            worker->disconnect();
+            worker->deleteLater();
+        }
+        m_clients.clear();
+
+        this->close();
+        m_isRunning = false;
+
+        qDebug() << "Server stopped.";
+    } else {
         return;
     }
-
-    if (this->isListening()) {
-        this->close();
-    }
-
-    for (QTcpSocket *client : clients) {
-        client->disconnectFromHost();
-        if (client->state() != QAbstractSocket::UnconnectedState) {
-            client->waitForDisconnected();
-        }
-        client->deleteLater();
-    }
-    clients.clear();
-
-    m_isRunning = false;
-    qDebug() << "Server stopped.";
-}
-
-void Server::incomingConnection(qintptr socketDescriptor) {
-    QTcpSocket *clientSocket = new QTcpSocket(this);
-    if (clientSocket->setSocketDescriptor(socketDescriptor)) {
-        connect(clientSocket, &QTcpSocket::disconnected, this, &Server::onClientDisconnected);
-        clients.append(clientSocket);
-        qDebug() << "New client connected!";
-    } else {
-        delete clientSocket;
-    }
-}
-
-void Server::onClientDisconnected() {
-    QTcpSocket *client = qobject_cast<QTcpSocket*>(sender());
-    if (client) {
-        clients.removeAll(client);
-        client->deleteLater();
-        qDebug() << "Client disconnected!";
-    }
-}
-
-void Server::receiveData() {
-
-}
-
-void Server::sendData(QTcpSocket* client, const QJsonObject &data) {
-
 }

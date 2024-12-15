@@ -27,6 +27,10 @@ public:
 
 protected:
     void paintEvent(QPaintEvent *event) override; // Deklaracija paintEvent funkcije
+
+public slots:
+    void start_server(quint16 port);
+
 private slots:
     void openGameSettings();
     void openJoinGame();
@@ -44,12 +48,24 @@ private slots:
     void on_pushButton_createCode_cg_clicked();
     bool containsString(QListWidget* listWidget, const QString& searchString);
 
+    //server client deo
+    void attemptConnection();
+    void connectedToServer();
+    bool attemptJoin(const QString &username, const QString &code);
+    void joinedIn(const QString &username);
+    void joinFailed(const QString &reason);
+    void messageReceived(const QString &sender, const QString &text);
+    void sendMessage();
+    void disconnectedFromServer();
+    void playerLeft(const QString &username);
+
 private:
     Ui::MainWindow *ui;
     NewGameSettings m_settings;
 
-    Server *server;
-    Client *client;
-    bool isHost;
+    Server *m_server;
+    Client *m_client;
+    bool m_isHost;
+    bool m_isClient;
 };
 #endif // MAINWINDOW_H

@@ -8,18 +8,19 @@ Client::Client(QObject *parent) : QObject(parent) {
 
     connect(m_socket, &QTcpSocket::connected, this, &Client::connectedToServer);
     connect(m_socket, &QTcpSocket::disconnected, this, &Client::disconnectedFromServer);
-    connect(m_socket, &QTcpSocket::disconnected, this, [this]()->void{m_joined = false;});
     connect(m_socket, &QTcpSocket::readyRead, this, &Client::onReadyRead);
+    connect(m_socket, &QAbstractSocket::errorOccurred, this, &Client::error);
+    connect(m_socket, &QTcpSocket::disconnected, this, [this]()->void{m_joined = false;});
 }
 
 Client::~Client() {
     disconnectFromServer();
 }
 
-void Client::connectToServer(const QString &ipAddress, int port) {
-    m_socket->connectToHost(ipAddress, port);
+void Client::connectToServer(const QHostAddress &address, int port) {
+    m_socket->connectToHost(address, port);
     if (!m_socket->waitForConnected(3000)) {
-        emit errorMessage("Unable to connect to server. Server might not be running.");
+        emit joinError("Unable to connect to server. Server might not be running.");
         return;
     }
 
@@ -29,40 +30,26 @@ void Client::connectToServer(const QString &ipAddress, int port) {
 
 void Client::disconnectFromServer() {
     if (m_socket->isOpen()) {
+        QByteArray disconnectMessage = "Disconnecting...";
+        m_socket->write(disconnectMessage);
+        m_socket->flush();
+
+        m_socket->disconnectFromHost();
+
+        if (m_socket->state() != QAbstractSocket::UnconnectedState) {
+            m_socket->waitForDisconnected();
+        }
+
         m_socket->close();
         qDebug() << "Disconnected from server.";
     }
 }
 
-bool Client::decode(const QString &code, QString &ipAddress, quint16 &port) {
-    QByteArray data = QByteArray::fromHex(code.toUtf8());
-    if (data.size() != 6) {
-        qDebug() << "Invalid code format." << data.size();
-        return false;
-    }
-
-    QDataStream stream(data);
-    stream.setByteOrder(QDataStream::BigEndian);
-
-    quint32 ip;
-    stream >> ip >> port;
-    qDebug() << port;
-    QHostAddress address(ip);
-    ipAddress = address.toString();
-    qDebug() << ipAddress;
-    return true;
+void Client::error(QAbstractSocket::SocketError socketError) {
+    qDebug() << "Socket error occurred:" << socketError;
 }
 
 void Client::joinGame(const QString &username, const QString &code){
-    QString ipAddress;
-    quint16 port;
-
-    if(!decode(code, ipAddress, port)) {
-        emit errorMessage("Invalid code format. Please check and try again.");
-        return;
-    }
-
-    connectToServer(ipAddress, port);
 
     if (m_socket->state() == QAbstractSocket::ConnectedState) {
         QDataStream clientStream(m_socket);
@@ -70,20 +57,39 @@ void Client::joinGame(const QString &username, const QString &code){
         QJsonObject message;
         message[QStringLiteral("type")] = QStringLiteral("join");
         message[QStringLiteral("username")] = username;
+        message[QStringLiteral("code")] = code;
         clientStream << QJsonDocument(message).toJson(QJsonDocument::Compact);
     }
 }
 
+void Client::sendData(const QJsonObject &data){
+    //TODO: salje podatke na server
+}
+
+void Client::jsonReceived(const QJsonObject &doc){
+    //TODO: parsiranje json datoteke
+}
+
 void Client::onReadyRead(){
-    QByteArray data = m_socket->readAll();
-    qDebug() << "Data received:" << data;
+    QByteArray jsonData;
+    QDataStream socketStream(m_socket);
+    socketStream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
+    for (;;) {
+        socketStream.startTransaction();
+        socketStream >> jsonData;
+        if (socketStream.commitTransaction()) {
+            QJsonParseError parseError;
+            const QJsonDocument jsonDoc = QJsonDocument::fromJson(jsonData, &parseError);
+            if (parseError.error == QJsonParseError::NoError) {
+                if (jsonDoc.isObject())
+                    jsonReceived(jsonDoc.object());
+            }
+            // citaj jos datoteka ako ima
+        } else {
+            //neuspelo citanje
+            break;
+        }
+    }
 }
 
 
-void Client::sendData(const QJsonObject &data) {
-    //todo
-}
-
-void Client::receiveData() {
-    //todo
-}

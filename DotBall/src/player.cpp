@@ -1,4 +1,5 @@
 #include "player.h"
+#include "client.h"
 #include <cmath>
 
 Player::Player()

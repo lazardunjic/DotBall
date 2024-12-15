@@ -1,19 +1,24 @@
 #include "mainwindow.h"
+#include "server.h"
+#include "client.h"
+#include "help.h"
 #include "./ui_mainwindow.h"
 #include "gameSettings.h"
 #include "bestPlayers.h"
+
 #include <QPainter>
 #include <QDialog>
-#include "help.h"
 #include <QRandomGenerator>
 #include <QChar>
 #include <QDebug>
+
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
-    , server(new Server(this))
-    , isHost(false)
-    , client(new Client(this))
+    , m_server(new Server(this))
+    , m_isHost(false)
+    , m_client(new Client(this))
+    , m_isClient(false)
 {
     ui->setupUi(this);
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
@@ -23,6 +28,18 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->pushButton_help_mw,&QPushButton::clicked,this,&MainWindow::openHelpWindow);
     connect(ui->pushButton_newGame_mw, &QPushButton::clicked, this, &MainWindow::openNewGameWindow);
     connect(ui->pushButton_joinGame_mw, &QPushButton::clicked, this, &MainWindow::openJoinGame);
+
+    //server
+    connect(m_client, &Client::connectedToServer, this, &MainWindow::connectedToServer);
+    //connect(m_client, &Client::joined, this, &MainWindow::joinedIn);
+    connect(m_client, &Client::joinError, this, &MainWindow::joinFailed);
+    //connect(m_client, &Client::dataReceived, this, &MainWindow::messageReceived);
+    connect(m_client, &Client::disconnectedFromServer, this, &MainWindow::disconnectedFromServer);
+    //connect(m_client, &Client::error, this, &MainWindow::error);
+    connect(m_client, &Client::playerJoined, this, &MainWindow::joinedIn);
+    connect(m_client, &Client::playerLeft, this, &MainWindow::playerLeft);
+    //connect(ui->pushButton_join_jr, &QPushButton::clicked, this, &MainWindow::attemptJoin);
+
 }
 
 MainWindow::~MainWindow()
@@ -96,7 +113,8 @@ void MainWindow::openJoinGame() {
 void MainWindow::on_pushButton_join_jr_clicked()
 {
     if(!ui->line_username_jr->text().isEmpty() && !ui->line_code_jr->text().isEmpty()){
-        ui->stackedWidget->setCurrentWidget(ui->lobby);
+        attemptConnection();
+        qDebug() << m_settings.generatedCode();
     }else{
         if(ui->line_username_jr->text().isEmpty()){
             ui->line_username_jr->setPlaceholderText("Korisnicko ime nije uneto!");
@@ -114,6 +132,8 @@ void MainWindow::on_pushButton_join_jr_clicked()
             ui->stackedWidget->setCurrentWidget(ui->joinpage);
         }
     }
+
+
 }
 
 void MainWindow::on_pushButton_host_cg_clicked()
@@ -123,6 +143,7 @@ void MainWindow::on_pushButton_host_cg_clicked()
      //validacija podataka
      if(!ui->line_username_cg->text().isEmpty() && !ui->line_code_cg->text().isEmpty()){
         m_settings.setUsername(ui->line_username_cg->text());
+        m_settings.setGeneratedKey(ui->line_code_cg->text());
 
         //num of players
         if(ui->radioButton_1v1_cg->isChecked()){
@@ -140,15 +161,10 @@ void MainWindow::on_pushButton_host_cg_clicked()
         }
 
         //startuje server u pozadini
-        quint16 port = 2049;
-        if (server->startServer(port)) {
-            qDebug() << "Server started successfully!";
-        } else {
-            qDebug() << "Failed to start server.";
-        }
+        start_server(2049);
 
         //host indikator
-        isHost = true;
+        m_isHost = true;
 
         ui->stackedWidget->setCurrentWidget(ui->lobby);
 
@@ -169,16 +185,14 @@ void MainWindow::on_pushButton_host_cg_clicked()
              ui->stackedWidget->setCurrentWidget(ui->createpage);
          }
      }
-
-
 }
 
 void MainWindow::on_pushButton_leave_lobby_clicked(){
 
-    if(isHost && server){
+    if(m_isHost && m_server){
         qDebug() << "Host left the game.";
-        server->stopServer();
-        isHost = false;
+        m_server->stopServer();
+        m_isHost = false;
     }
 
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
@@ -253,6 +267,7 @@ void MainWindow::on_pushButton_createCode_cg_clicked()
 
     m_settings.setGeneratedKey(code);
     ui->line_code_cg->setText(code);
+    qDebug() << code;
 }
 
 void MainWindow::on_pushButton_back_cg_clicked()
@@ -279,8 +294,80 @@ QString MainWindow::getGameCode() const {
     return ui->line_code_cg->text();
 }
 
+void MainWindow::start_server(quint16 port){
+
+    if (m_server->startServer(port)) {
+        qDebug() << "Server started successfully!";
+    } else {
+        qDebug() << "Failed to start server.";
+    }
+}
 
 
+//server - TODO: razmotriti izmestanje u drugu klasu
+
+void MainWindow::attemptConnection(){
+    //const QString username = ui->label_username_jr->text();
+    //const QString code = ui->label_code_jr->text();
+    m_client->connectToServer(QHostAddress::LocalHost, 2049);
+
+    //validacija
+    // if(attemptJoin(username, code)){
+    //     m_client->joinGame(username, code);
+    //     joinedIn(username);
+    //     //dodavanje na listu igraca dodati u ovoj liniji, potom se prelazi u lobby
+    //     ui->stackedWidget->setCurrentWidget(ui->lobby);
+    // }else{ ako validacija ne uspe, prekini konekciju
+    //     m_client->disconnectFromServer();
+    //     return;
+    // }
+}
+
+bool MainWindow::attemptJoin(const QString &username, const QString &code) {
+    //m_client->joinGame(username, code);
+
+    //if(code != m_settings.generatedCode()){
+    //    joinFailed("Invalid code!");
+    //    return false;
+    //}else if(isUsernameTaken(m_players, username)){
+    //    joinFailed("Username is taken, try another one!");
+    //    return false;
+    //}else{
+    //    return true;
+    //}
+    return false; //privremeno dok se ne odrad ostalo
+}
+
+void MainWindow::joinedIn(const QString &username) {
+    qDebug() << "Player " << username << " joined game.";
+}
+
+void MainWindow::joinFailed(const QString &reason) {
+    qDebug() << "Join failed! Reason: " << reason;
+}
+
+void MainWindow::connectedToServer() {
+}
+
+void MainWindow::disconnectedFromServer() {
+}
+
+void MainWindow::playerLeft(const QString &username){
+    m_client->disconnectFromServer();
+    qDebug() << "Player " << username << " left the game.";
+}
+
+//bool isUsernameTaken(const QList<Player>& players, const QString& username) {
+    // Pretraga po QList koristeći std::find_if i lambda funkciju
+    //auto it = std::find_if(players.begin(), players.end(), [&username](const Player& player) {
+    //    return player.username == username;
+    //});
+
+    //return it != players.end(); // Ako je našao, vraća true, inače false
+//}
+
+void MainWindow::messageReceived(const QString &sender, const QString &text){} //izvrsava se saki put kada se primi nova poruka od servera
+void MainWindow::sendMessage(){} //salje poruku na server
 
 
 
