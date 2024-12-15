@@ -9,5 +9,7 @@
 	<file>images/lobby1.png</file>
 	<file>images/lobby2.png</file>
 	<file>images/help.png</file>
+        <file>sounds/AylexEnergizer.mp3</file>
+
          </qresource>
 </RCC>

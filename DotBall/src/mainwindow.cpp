@@ -11,17 +11,26 @@
 #include <QRandomGenerator>
 #include <QChar>
 #include <QDebug>
+#include <QMediaPlayer>
+#include <QAudioOutput>
+#include <QMessageBox>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
+    , player(new QMediaPlayer(this))
+    , audioOutput(new QAudioOutput(this))
+    , m_currentMode(nullptr)
+    , m_timer(new Timer(0,this))
     , ui(new Ui::MainWindow)
     , m_server(new Server(this))
     , m_isHost(false)
     , m_client(new Client(this))
     , m_isClient(false)
+
 {
     ui->setupUi(this);
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
+
 
     connect(ui->pushButton_settings_mw,&QPushButton::clicked,this,&MainWindow::openGameSettings);
     connect(ui->pushButton_bestPlayers_mw, &QPushButton::clicked, this, &MainWindow::openBestPlayers);
@@ -40,12 +49,72 @@ MainWindow::MainWindow(QWidget *parent)
     connect(m_client, &Client::playerLeft, this, &MainWindow::playerLeft);
     //connect(ui->pushButton_join_jr, &QPushButton::clicked, this, &MainWindow::attemptJoin);
 
+
+    setUpAudio();
+    setUpConnections();
 }
 
 MainWindow::~MainWindow()
 {
     delete ui;
 }
+
+void MainWindow::setUpAudio() {
+    player->setAudioOutput(audioOutput);
+    player->setSource(QUrl("qrc:/sounds/AylexEnergizer.mp3"));
+    audioOutput->setVolume(0.3); // 30% jačina zvuka
+    player->play();
+}
+
+void MainWindow::setUpConnections() {
+    connect(ui->pushButton_settings_mw,&QPushButton::clicked,this,&MainWindow::openGameSettings);
+    connect(ui->pushButton_bestPlayers_mw, &QPushButton::clicked, this, &MainWindow::openBestPlayers);
+    connect(ui->pushButton_help_mw,&QPushButton::clicked,this,&MainWindow::openHelpWindow);
+    connect(ui->pushButton_newGame_mw, &QPushButton::clicked, this, &MainWindow::openNewGameWindow);
+    connect(ui->pushButton_joinGame_mw, &QPushButton::clicked, this, &MainWindow::openJoinGame);
+    connect(m_timer, &Timer::timeUpdated, this, &MainWindow::updateTimerDisplay);
+    connect(m_timer, &Timer::timeOver, this, &MainWindow::handleGameOver);
+}
+
+void MainWindow::startGame()
+{
+    // Oslobodi prethodni mod, ako postoji
+    if (m_currentMode) {
+        delete m_currentMode;
+        m_currentMode = nullptr;
+    }
+
+    // Proveri koji mod je izabran
+    if (ui->radioButton_timer_cg->isChecked()) {
+        // Kreiraj Timer mod
+        int time = ui->spinBox_time_cg->value(); // Uzmi vreme iz spinbox-a
+        m_currentMode = new Timer(time,this);
+    } else if (ui->radioButton_goals_cg->isChecked()) {
+        // Kreiraj GoalLimit mod
+        int goals = ui->spinBox_goals_cg->value(); // Uzmi broj golova iz spinbox-a
+        m_currentMode = new GoalLimit(goals,this);
+    }
+
+    // Debug informacije
+    if (m_currentMode) {
+        qDebug() << "Game started in mode:" << m_currentMode->getModeInfo();
+    }
+}
+
+
+void MainWindow::updateTimerDisplay(QString time)
+{
+    // ui->label_timer->setText(time);
+    //ovo na terenu da se postavi
+}
+
+void MainWindow::handleGameOver()
+{
+    QMessageBox::information(this, "Game Over", "Time is up!");
+    ui->stackedWidget->setCurrentWidget(ui->firstpage); // Vraća korisnika na glavni meni
+}
+
+
 
 void MainWindow::openHelpWindow(){
     Help helpWindow(this);
@@ -75,7 +144,7 @@ void MainWindow::paintEvent(QPaintEvent *event)
 
     // Provera trenutne stranice u stackedWidget-u
     if (ui->stackedWidget->currentWidget() == ui->joinpage) {
-        // Randomizovana pozadina za "joinpage"
+        //  Randomizovana pozadina za "joinpage"
         int randomNum = QRandomGenerator::global()->bounded(2) + 1;
         QPixmap backgroundJoinPage(":/images/lobby" + QString::number(randomNum) + ".png");
         painter.drawPixmap(ui->joinpage->geometry(), backgroundJoinPage);
@@ -90,20 +159,22 @@ void MainWindow::paintEvent(QPaintEvent *event)
     }
 
 }
+void MainWindow::handleMusicToggle(bool musicOn) {
+    musicOn ? player->play() : player->pause();
 
+}
+void MainWindow::adjustSoundVolume(int intensity) {
+    audioOutput->setVolume(static_cast<qreal>(intensity) / 100.0);
+}
 void MainWindow::openGameSettings() {
     GameSett dialog(this);
 
+    connect(&dialog, &GameSett::musicToggled, this, &MainWindow::handleMusicToggle);
+    connect(&dialog, &GameSett::soundIntensityChanged, this, &MainWindow::adjustSoundVolume);
 
-    if (dialog.exec() == QDialog::Accepted) {
-        int intensity = dialog.getSoundIntensity();
-        bool music = dialog.isMusicOn();
-
-        // Iskoristi ove vrednosti u aplikaciji
-        qDebug() << "Sound Intensity:" << intensity;
-        qDebug() << "Music On:" << music;
-    }
+    dialog.exec();
 }
+
 void MainWindow::openJoinGame() {
 
     ui->stackedWidget->setCurrentWidget(ui->joinpage); // Prikazuje stranicu "joinpage"

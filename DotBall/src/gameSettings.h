@@ -19,9 +19,13 @@ public:
 private slots:
     void toggleMusic();
 
+signals:
+    void musicToggled(bool musicOn);
+    void soundIntensityChanged(int intensity);
+
 private:
     Ui::GameSett *ui;
-    bool musicOn;
+    bool musicOn=true;
 
 };
 
