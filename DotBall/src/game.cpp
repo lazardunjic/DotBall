@@ -49,13 +49,8 @@ Game::Game(): QGraphicsView(){
     m_players.append(playerNode2);
     //ovde se zavrsava primer
 
+    playerNode1->setBall(m_ball);
 
-    m_timer = new QTimer();
-    m_timer->setInterval(8);
-    m_timer->start();
-
-
-    connect(m_timer, &QTimer::timeout, this, &Game::updateBallPosition);
 }
 
 Game::~Game()
@@ -67,33 +62,6 @@ Game::~Game()
 }
 
 
-void Game::handlePlayerShot(BallNode* ball, PlayerNode* player)
-{
-
-    if(player->isShooting())
-    {
-
-        QVector2D BallPlayerVector = ball->center() - player->center();
-
-        float distance = BallPlayerVector.length();
-        float minShotBallDistance = ball->rect().width()/2 + player->shotCircle()->rect().width()/2;
-
-        if (distance <= minShotBallDistance)
-        {
-
-            ball->setScaledSpeed(ball->speed() + BallPlayerVector * QVector2D{1,1}, player->shotFactor());
-        }
-    }
-}
-
-void Game::updateBallPosition()
-{
-    m_ball->move();
-    for (PlayerNode* player : m_players)
-    {
-        handlePlayerShot(m_ball, player);
-    }
-}
 
 void Game::beginGame()
 {

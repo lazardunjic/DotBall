@@ -17,8 +17,7 @@ public:
     void kickOff();
     std::pair<int,int> getCurrentResult();
     bool isGoal();
-    void handleBallPlayerCollision(BallNode *ball, PlayerNode *player);
-    void handlePlayerShot(BallNode *ball, PlayerNode *player);
+
 
 
 private slots:
@@ -30,7 +29,6 @@ private:
     QList<PlayerNode*> m_players;
     std::pair<Team*, Team*> m_teams;
     Team* m_ballHolder;
-    QTimer* m_timer;
     //NewGameSettings m_settings; to implement
 
 };

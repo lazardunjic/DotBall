@@ -249,9 +249,19 @@ void PlayerNode::timerOutEvent()
 
             if(m_ball->collidesWithItem(m_shotCircle))
             {
+                QVector2D BallPlayerVector = m_ball->center() - center();
+
+                float distance = BallPlayerVector.length();
+                float minShotBallDistance = m_ball->rect().width()/2 + shotCircle()->rect().width()/2;
+
+                if (distance <= minShotBallDistance)
+                {
+
+                    m_ball->setScaledSpeed(m_ball->speed() + BallPlayerVector * QVector2D{1,1}, shotFactor());
+                }
 
                 m_pressedKeys.remove(Qt::Key_Space);
-                m_shotPossible = false;
+
                 QTimer::singleShot(500, this, [this](){m_shotPossible = true;});
                 m_isShooting = true;
             }

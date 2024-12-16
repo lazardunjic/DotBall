@@ -17,11 +17,13 @@ BallNode::BallNode(QGraphicsItem *parent, int scene_width):QObject()
     setPen(pen);
 
     m_timer = new QTimer();
-    m_timer->setInterval(15);
+    m_timer->setInterval(8);
     m_timer->start();
 
 
     connect(m_timer, &QTimer::timeout, this, &BallNode::slowDown);
+    connect(m_timer, &QTimer::timeout, this, &BallNode::move);
+
 
 }
 
@@ -75,7 +77,7 @@ void BallNode::setSpeed(const QVector2D &newSpeed)
 
 void BallNode::slowDown()
 {
-    m_speed *= 0.98;
+    m_speed *= 0.99;
 }
 
 float BallNode::getMoveFactor() const
