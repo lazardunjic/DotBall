@@ -27,7 +27,8 @@ PlayerNode::PlayerNode(QGraphicsItem *parent, Player* player, QColor color, QGra
 }
 
 
-PlayerNode::~PlayerNode(){
+PlayerNode::~PlayerNode()
+{
     delete m_player;
     delete m_timer;
     delete m_shotCirclePen;
@@ -44,37 +45,59 @@ void PlayerNode::setOldPos()
 
 void PlayerNode::keyPressEvent(QKeyEvent *event)
 {
-    if(event->type()==QEvent::KeyPress) {
-        m_pressedKeys += ((QKeyEvent*)event)->key();
+    if(event->type()==QEvent::KeyPress)
+    {
+        m_pressedKeys.insert(((QKeyEvent*)event)->key());
     }
 }
 
 void PlayerNode::keyReleaseEvent(QKeyEvent *event)
 {
-    if(event->type()==QEvent::KeyRelease) {
+    if(event->type()==QEvent::KeyRelease)
+    {
         m_pressedKeys.remove(((QKeyEvent*)event)->key());
     }
 }
 
-void PlayerNode::checkCollisions(){
+void PlayerNode::checkCollisions()
+{
     m_moved = true;
-    if (!collidesWithItem(m_allowedArea, Qt::ContainsItemShape)) {
+    if (!collidesWithItem(m_allowedArea, Qt::ContainsItemShape))
+    {
         setPos(m_oldPos);
         moveShotCircle();
         m_moved = false;
         return;
     }
 
-    for (QGraphicsItem* item : scene()->collidingItems(this)) {
-        if (item == m_dissalowedCircle or item == m_dissalowedLine){
+    for (QGraphicsItem* item : scene()->collidingItems(this))
+    {
+        if (item == m_dissalowedCircle or item == m_dissalowedLine)
+        {
             setPos(m_oldPos);
             moveShotCircle();
             m_moved = false;
             return;
 
         }
+        if (typeid(*item)==typeid(BallNode))
+        {
 
-        if (item != this and (typeid(*item)==typeid(PlayerNode))) {
+            BallNode * ball = (BallNode*) item;
+
+            QVector2D BallPlayerVector = ball->center() - center();
+
+
+            ball->setScaledSpeed(ball->speed() + BallPlayerVector * QVector2D{1,1},
+                                 std::max(ball->speedDistancePerFrame(ball->speed()), ball->getMoveFactor()));
+
+
+            m_moved = false;
+            setPos(m_oldPos);
+        }
+
+        if (item != this and (typeid(*item)==typeid(PlayerNode)))
+        {
 
             setPos(m_oldPos);
             moveShotCircle();
@@ -134,7 +157,8 @@ void PlayerNode::moveRight()
     checkCollisions();
 }
 
-void PlayerNode::moveDiagonally(float vertical, float horizontal){
+void PlayerNode::moveDiagonally(float vertical, float horizontal)
+{
     setOldPos();
     setPos(x() + vertical, y() + horizontal);
     moveShotCircle();
@@ -148,14 +172,10 @@ void PlayerNode::moveShotCircle()
 
 
 
-
-
-
-
 void PlayerNode::timerOutEvent()
 {
 
-
+    m_moving = true;
     if(m_pressedKeys.contains(Qt::Key_Up) and m_pressedKeys.contains(Qt::Key_Left))
     {
         moveDiagonally(-sqrt(2), -sqrt(2));
@@ -215,40 +235,59 @@ void PlayerNode::timerOutEvent()
     else if(m_pressedKeys.contains(Qt::Key_Right))
     {
         moveRight();
+    }else{
+        m_moving = false;
     }
 
-    if(m_pressedKeys.contains(Qt::Key_Space)){
-        if(m_shotPossible){
+    if(m_pressedKeys.contains(Qt::Key_Space))
+    {
+        if(m_shotPossible)
+        {
+
             m_shotCirclePen->setWidth(4);
             m_shotCircle->setPen(*m_shotCirclePen);
-            if(m_ball->collidesWithItem(m_shotCircle)){
-                m_ball->setSpeed(m_ball->speed()*=3);
+
+            if(m_ball->collidesWithItem(m_shotCircle))
+            {
+
                 m_pressedKeys.remove(Qt::Key_Space);
                 m_shotPossible = false;
                 QTimer::singleShot(500, this, [this](){m_shotPossible = true;});
-                m_shotFactor = 5.0;
+                m_isShooting = true;
             }
         }
-    }else if(!m_pressedKeys.contains(Qt::Key_Space)){
-        m_shotFactor = 0.0;
+    }else if(!m_pressedKeys.contains(Qt::Key_Space))
+    {
+        m_isShooting = false;
         m_shotCirclePen->setWidth(2);
         m_shotCircle->setPen(*m_shotCirclePen);
     }
 
 }
 
-QGraphicsEllipseItem *PlayerNode::shotCircle() const
+
+
+bool PlayerNode::isShooting() const
 {
-    return m_shotCircle;
+    return m_isShooting;
 }
 
 float PlayerNode::shotFactor() const
 {
-    return m_shotFactor;
+    return m_ShotFactor;
+}
+
+bool PlayerNode::moving() const
+{
+    return m_moving;
 }
 
 
 
+QGraphicsEllipseItem *PlayerNode::shotCircle() const
+{
+    return m_shotCircle;
+}
 
 void PlayerNode::setBall(BallNode *newBall)
 {

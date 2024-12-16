@@ -20,11 +20,12 @@ public:
     void setShotCircle(QGraphicsScene* field);
     void setBall(BallNode *newBall);
     QVector2D center();
-
-
+    QGraphicsEllipseItem *shotCircle() const;
+    bool moved() const;
+    bool moving() const;
+    bool isShooting() const;
     float shotFactor() const;
 
-    QGraphicsEllipseItem *shotCircle() const;
 
 private:
     void keyPressEvent(QKeyEvent* event) override;
@@ -55,9 +56,11 @@ private:
     BallNode* m_ball;
     QPointF m_oldPos;
     QPen* m_shotCirclePen;
+    float m_ShotFactor = 5.0;
     bool m_shotPossible = true;
-    bool m_moved;
-    float m_shotFactor = 0.0;
+    bool m_moved = false;
+    bool m_moving = false;
+    bool m_isShooting = false;
 };
 
 #endif // PLAYERNODE_H

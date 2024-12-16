@@ -10,6 +10,10 @@ Game::Game(): QGraphicsView(){
     setScene(m_field);
     setRenderHint(QPainter::Antialiasing);
 
+    m_ball = new BallNode(nullptr, m_field->width());
+    m_ball->setPos(m_field->width()/2 - m_ball->rect().width()/2, m_field->height()/2 - m_ball->rect().height()/2);
+    m_field->addItem(m_ball);
+
     // Vestacki primer za proveru
     Player* player1 = new Player();
     PlayerNode* playerNode1 = new PlayerNode(nullptr, player1, QColor(71, 156, 252), m_field);
@@ -18,7 +22,7 @@ Game::Game(): QGraphicsView(){
 
     playerNode1->setAllowedArea(m_field->fullField());
     //playerNode1->setDissalowedLine(m_field->middleLine());
-    // playerNode1->setDissalowedCircle(m_field->middleCircle());
+    //playerNode1->setDissalowedCircle(m_field->middleCircle());
     playerNode1->setShotCircle(m_field);
 
     Player* player2 = new Player();
@@ -41,21 +45,17 @@ Game::Game(): QGraphicsView(){
     setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
 
-    m_ball = new BallNode(nullptr, m_field->width());
-    m_ball->setPos(m_field->width()/2 - m_ball->rect().width()/2, m_field->height()/2 - m_ball->rect().height()/2);
-    m_field->addItem(m_ball);
-
-    playerNode1->setBall(m_ball);
-
     m_players.append(playerNode1);
     m_players.append(playerNode2);
-
-    QTimer* m_timer1 = new QTimer();
-    m_timer1->setInterval(15);
-    m_timer1->start();
+    //ovde se zavrsava primer
 
 
-    connect(m_timer1, &QTimer::timeout, this, &Game::updateBallPosition);
+    m_timer = new QTimer();
+    m_timer->setInterval(8);
+    m_timer->start();
+
+
+    connect(m_timer, &QTimer::timeout, this, &Game::updateBallPosition);
 }
 
 Game::~Game()
@@ -66,39 +66,31 @@ Game::~Game()
     delete m_teams.second;
 }
 
-void Game::handleBallPlayerCollision(BallNode* ball, PlayerNode* player) {
 
+void Game::handlePlayerShot(BallNode* ball, PlayerNode* player)
+{
 
-    QVector2D BallPlayerVector = ball->center() - player->center();
-    float distance = BallPlayerVector.length();
-    float minCentersDistance = ball->rect().width()/2 + player->rect().width()/2;
+    if(player->isShooting())
+    {
 
-    if (distance <= minCentersDistance) {
+        QVector2D BallPlayerVector = ball->center() - player->center();
 
-        QVector2D BallPlayerVectorNormal = BallPlayerVector.normalized();
-        ball->setSpeed(ball->speed() += BallPlayerVectorNormal * QVector2D{1,1} * 1.2);
+        float distance = BallPlayerVector.length();
+        float minShotBallDistance = ball->rect().width()/2 + player->shotCircle()->rect().width()/2;
+
+        if (distance <= minShotBallDistance)
+        {
+
+            ball->setScaledSpeed(ball->speed() + BallPlayerVector * QVector2D{1,1}, player->shotFactor());
+        }
     }
 }
 
-void Game::handlePlayerShot(BallNode* ball, PlayerNode* player) {
-
-
-    QVector2D BallPlayerVector = ball->center() - player->center();
-    float distance = BallPlayerVector.length();
-    float minShotBallDistance = ball->rect().width()/2 + player->shotCircle()->rect().width()/2;
-
-    if (distance <= minShotBallDistance) {
-
-        QVector2D BallPlayerVectorNormal = BallPlayerVector.normalized();
-        ball->setSpeed(ball->speed() += BallPlayerVectorNormal * QVector2D{1,1} * 1.2 * player->shotFactor());
-    }
-}
-
-void Game::updateBallPosition(){
+void Game::updateBallPosition()
+{
     m_ball->move();
-    for (PlayerNode* player : m_players) {
-
-        handleBallPlayerCollision(m_ball, player);
+    for (PlayerNode* player : m_players)
+    {
         handlePlayerShot(m_ball, player);
     }
 }
@@ -123,10 +115,6 @@ void Game::kickOff()
 
 }
 
-void Game::keyCallback()
-{
-
-}
 
 std::pair<int, int> Game::getCurrentResult()
 {

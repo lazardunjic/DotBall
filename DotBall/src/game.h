@@ -15,7 +15,6 @@ public:
     void endGame();
     void setBallHolder(Team *newBallHolder);
     void kickOff();
-    void keyCallback();
     std::pair<int,int> getCurrentResult();
     bool isGoal();
     void handleBallPlayerCollision(BallNode *ball, PlayerNode *player);
@@ -31,6 +30,7 @@ private:
     QList<PlayerNode*> m_players;
     std::pair<Team*, Team*> m_teams;
     Team* m_ballHolder;
+    QTimer* m_timer;
     //NewGameSettings m_settings; to implement
 
 };
