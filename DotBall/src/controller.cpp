@@ -33,7 +33,29 @@ void Controller::setUsername(const QString &username) {
 }
 
 void Controller::receiveJson() {
-    //TODO
+    QByteArray jsonData;
+    QDataStream socketStream(m_serverSocket);
+    socketStream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
+    for (;;) {
+        socketStream.startTransaction();
+        socketStream >> jsonData;
+
+        if (socketStream.commitTransaction()) {
+            QJsonParseError parseError;
+            const QJsonDocument jsonDoc = QJsonDocument::fromJson(jsonData, &parseError);
+            if (parseError.error == QJsonParseError::NoError) {
+                if (jsonDoc.isObject())
+                    emit jsonReceived(jsonDoc.object());
+                else
+                    emit logMessage(QString("Invalid message: ") + QString::fromUtf8(jsonData));
+            } else {
+                emit logMessage(QString("Invalid message: ") + QString::fromUtf8(jsonData));
+            }
+        } else {
+            break;
+        }
+    }
+
 }
 
 void Controller::errorHandle(QAbstractSocket::SocketError socketError) {
@@ -44,8 +66,8 @@ void Controller::errorHandle(QAbstractSocket::SocketError socketError) {
     qDebug() << "Socket error occurred:" << socketError;
 }
 
-void Controller::sendJson(const QJsonObject &json)
-{
+void Controller::sendJson(const QJsonObject &json) {
+
     const QByteArray jsonData = QJsonDocument(json).toJson(QJsonDocument::Compact);
     emit logMessage("Sending to " + username() + " - " + QString::fromUtf8(jsonData));
     QDataStream socketStream(m_serverSocket);

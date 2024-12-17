@@ -181,11 +181,10 @@ void MainWindow::openJoinGame() {
 
 }
 
-void MainWindow::on_pushButton_join_jr_clicked()
-{
+void MainWindow::on_pushButton_join_jr_clicked() {
+
     if(!ui->line_username_jr->text().isEmpty() && !ui->line_code_jr->text().isEmpty()){
         attemptConnection();
-        qDebug() << m_settings.generatedCode();
     }else{
         if(ui->line_username_jr->text().isEmpty()){
             ui->line_username_jr->setPlaceholderText("Korisnicko ime nije uneto!");
@@ -204,15 +203,11 @@ void MainWindow::on_pushButton_join_jr_clicked()
         }
     }
 
-
 }
 
-void MainWindow::on_pushButton_host_cg_clicked()
-{
-    //ui->stackedWidget->setCurrentWidget(ui->lobby);
-
-     //validacija podataka
-     if(!ui->line_username_cg->text().isEmpty() && !ui->line_code_cg->text().isEmpty()){
+void MainWindow::on_pushButton_host_cg_clicked(){
+    //validacija podataka
+    if(!ui->line_username_cg->text().isEmpty() && !ui->line_code_cg->text().isEmpty()){
         m_settings.setUsername(ui->line_username_cg->text());
         m_settings.setGeneratedKey(ui->line_code_cg->text());
 
@@ -227,6 +222,7 @@ void MainWindow::on_pushButton_host_cg_clicked()
         if(ui->radioButton_goals_cg->isChecked()){
             m_settings.setGoalLimitMode(ui->spinBox_goals_cg->value());
         }
+
         if(ui->radioButton_timer_cg->isChecked()){
             m_settings.setTimerMode(ui->spinBox_time_cg->value());
         }
@@ -238,23 +234,24 @@ void MainWindow::on_pushButton_host_cg_clicked()
         m_isHost = true;
 
         ui->stackedWidget->setCurrentWidget(ui->lobby);
+        m_server->sendCode(m_settings.generatedCode());
 
-     }else{
-         if(ui->line_username_cg->text().isEmpty()){
+    }else{
+        if(ui->line_username_cg->text().isEmpty()){
              ui->line_username_cg->setPlaceholderText("Korisnicko ime nije uneto!");
              QPalette palette = ui->line_username_cg->palette();
              palette.setColor(QPalette::PlaceholderText, Qt::red);
              ui->line_username_cg->setPalette(palette);
              ui->stackedWidget->setCurrentWidget(ui->createpage);
-         }
+        }
 
-         if(ui->line_code_cg->text().isEmpty()){
+        if(ui->line_code_cg->text().isEmpty()){
              ui->line_code_cg->setPlaceholderText("Kod za pristup nije generisan!");
              QPalette palette = ui->line_code_cg->palette();
              palette.setColor(QPalette::PlaceholderText, Qt::red);
              ui->line_code_cg->setPalette(palette);
              ui->stackedWidget->setCurrentWidget(ui->createpage);
-         }
+        }
      }
 }
 
@@ -338,7 +335,8 @@ void MainWindow::on_pushButton_createCode_cg_clicked()
 
     m_settings.setGeneratedKey(code);
     ui->line_code_cg->setText(code);
-    qDebug() << code;
+    //qDebug() << code;
+    //qDebug() << m_settings.generatedCode();
 }
 
 void MainWindow::on_pushButton_back_cg_clicked()
@@ -378,35 +376,37 @@ void MainWindow::start_server(quint16 port){
 //server - TODO: razmotriti izmestanje u drugu klasu
 
 void MainWindow::attemptConnection(){
-    //const QString username = ui->label_username_jr->text();
-    //const QString code = ui->label_code_jr->text();
+    const QString username = ui->line_username_jr->text();
+    const QString code = ui->line_code_jr->text();
+
     m_client->connectToServer(QHostAddress::LocalHost, 2049);
 
-    //validacija
-    // if(attemptJoin(username, code)){
-    //     m_client->joinGame(username, code);
-    //     joinedIn(username);
-    //     //dodavanje na listu igraca dodati u ovoj liniji, potom se prelazi u lobby
-    //     ui->stackedWidget->setCurrentWidget(ui->lobby);
-    // }else{ ako validacija ne uspe, prekini konekciju
-    //     m_client->disconnectFromServer();
-    //     return;
-    // }
+    if(attemptJoin(username, code)){
+        joinedIn(username);
+        //dodavanje na listu igraca dodati u ovoj liniji, potom se prelazi u lobby
+        ui->stackedWidget->setCurrentWidget(ui->lobby);
+
+    }else{ //ako validacija ne uspe, prekini konekciju
+        m_client->disconnectFromServer();
+        return;
+    }
 }
 
 bool MainWindow::attemptJoin(const QString &username, const QString &code) {
-    //m_client->joinGame(username, code);
+    m_client->joinGame(username, code);
 
-    //if(code != m_settings.generatedCode()){
-    //    joinFailed("Invalid code!");
-    //    return false;
-    //}else if(isUsernameTaken(m_players, username)){
-    //    joinFailed("Username is taken, try another one!");
-    //    return false;
-    //}else{
-    //    return true;
+    if(code != m_settings.generatedCode()){
+       joinFailed("Invalid code!");
+       return false;
+    }
+
+    //if(isUsernameTaken(m_players, username)){
+    //   joinFailed("Username is taken, try another one!");
+    //   return false;
     //}
-    return false; //privremeno dok se ne odrad ostalo
+
+    m_client->joinGame(username, code);
+    return true;
 }
 
 void MainWindow::joinedIn(const QString &username) {

@@ -18,7 +18,6 @@ Server::~Server()
     stopServer();
 }
 
-
 void Server::incomingConnection(qintptr socketDescriptor) {
 
     Controller *worker = new Controller(this);
@@ -61,25 +60,23 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
         QString hostCode = m_settings.generatedCode();
         qDebug() << "Host code:" << hostCode << ", Received code:" << receivedCode;
 
-        // QJsonObject response;
+        QJsonObject response;
 
-        // if (hostCode == receivedCode) {
-        //     response["type"] = "join_status";
-        //     response["status"] = "accepted";
-        //     response["message"] = "Successfully joined the game!";
-        //     sender->setUsername(username);
-        //     m_clients.append(sender); // Dodaj klijenta u listu aktivnih igrača
-        // } else {
-        //     response["type"] = "join_status";
-        //     response["status"] = "rejected";
-        //     response["message"] = "Invalid game code.";
-        // }
+        if (hostCode == receivedCode) {
+            response["type"] = "join_status";
+            response["status"] = "accepted";
+            response["message"] = "Successfully joined the game!";
+            sender->setUsername(username);
+        } else {
+            response["type"] = "join_status";
+            response["status"] = "rejected";
+            response["message"] = "Invalid game code.";
+        }
 
-        // sendJson(sender, response); // Odgovori klijentu
+        sendJson(sender, response);
     }
-
-    QJsonObject message = json;
 }
+
 
 void Server::userDisconnected(Controller *sender) {
 
@@ -104,8 +101,7 @@ bool Server::startServer(quint16 port){
     return true;
 }
 
-void Server::stopServer()
-{
+void Server::stopServer(){
     if (m_isRunning) {
         for (Controller *worker : qAsConst(m_clients)) {
             worker->disconnect();
@@ -120,4 +116,13 @@ void Server::stopServer()
     } else {
         return;
     }
+}
+
+void Server::sendCode(const QString &code){
+    m_settings.setGeneratedKey(code);
+
+    QJsonObject msg;
+    msg["type"] = "code_update";
+    msg["code"] = code;
+    broadcast(msg, nullptr);
 }

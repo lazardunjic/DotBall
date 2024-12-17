@@ -66,9 +66,22 @@ void Client::sendData(const QJsonObject &data){
     //TODO: salje podatke na server
 }
 
-void Client::jsonReceived(const QJsonObject &doc){
-    //TODO: parsiranje json datoteke
+void Client::jsonReceived(const QJsonObject &doc) {
+    QString messageType = doc["type"].toString();
+
+    if (messageType == "join_status") {
+        QString status = doc["status"].toString();
+        QString message = doc["message"].toString();
+
+        if (status == "accepted") {
+            qDebug() << "Join successful:" << message;
+            m_joined = true;
+        } else if (status == "rejected") {
+            qDebug() << "Join failed:" << message;
+        }
+    }
 }
+
 
 void Client::onReadyRead(){
     QByteArray jsonData;
