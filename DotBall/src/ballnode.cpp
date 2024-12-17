@@ -5,9 +5,11 @@
 #include <QPen>
 
 
-BallNode::BallNode(QGraphicsItem *parent, int scene_width):QObject()
+BallNode::BallNode(QGraphicsItem *parent, int scene_width, QGraphicsPolygonItem* allowedArea):QObject(), m_allowedArea(allowedArea)
 {
     setRect(0,0,scene_width/27,scene_width/27);
+
+    calculateEdges();
 
     QBrush brush(Qt::white);
     setBrush(brush);
@@ -17,7 +19,7 @@ BallNode::BallNode(QGraphicsItem *parent, int scene_width):QObject()
     setPen(pen);
 
     m_timer = new QTimer();
-    m_timer->setInterval(8);
+    m_timer->setInterval(10);
     m_timer->start();
 
 
@@ -46,8 +48,6 @@ void BallNode::move()
 }
 
 void BallNode::checkCollisions(){
-
-
     for (QGraphicsItem* item : scene()->collidingItems(this))
     {
 
@@ -68,6 +68,21 @@ void BallNode::checkCollisions(){
 
         }
     }
+
+    if(!collidesWithItem(m_allowedArea, Qt::ContainsItemShape)){
+
+        Direction direction = closestEdgeDirection();
+
+        if(direction == VERTICAL){
+            m_speed = {-m_speed.x(), m_speed.y()};
+        }else if(direction == HORIZONTAL){
+            m_speed = {m_speed.x(), -m_speed.y()};
+        }
+
+        setPos(m_oldPos);
+    }
+
+
 }
 
 void BallNode::setSpeed(const QVector2D &newSpeed)
@@ -83,6 +98,81 @@ void BallNode::slowDown()
 float BallNode::getMoveFactor() const
 {
     return moveFactor;
+}
+
+
+
+void BallNode::calculateEdges()
+{
+    QPolygonF polygon = m_allowedArea->polygon();
+    int n = std::size(polygon);
+
+    for(int i = 0;i<n;i++)
+    {
+        int k = i, m;
+
+        if(i == n-1){
+            m = 0;
+        }else{
+            m = i+1;
+        }
+
+        Edge edge;
+        edge.A = polygon[k];
+        edge.B = polygon[m];
+
+        if(edge.A.x() == edge.B.x())
+        {
+            edge.dir = VERTICAL;
+        }
+        else
+        {
+            edge.dir = HORIZONTAL;
+        }
+        m_areaEdges.append(edge);
+    }
+}
+
+Direction BallNode::closestEdgeDirection()
+{
+    float minDistance = distanceToEdge(m_areaEdges[0], 0);
+    Direction direction = m_areaEdges[0].dir;
+
+    for(int i = 1; i < std::size(m_areaEdges); i++){
+        float dist = distanceToEdge(m_areaEdges[i], i);
+        if(dist < minDistance){
+            minDistance = dist;
+            direction = m_areaEdges[i].dir;
+        }
+    }
+    return direction;
+}
+
+float BallNode::distanceToEdge(Edge edge, int i)
+{
+
+    QVector2D vectorAB = QVector2D(edge.B - edge.A);
+    QVector2D vectorCenterA = center() - QVector2D(edge.A);
+
+    float t = (QVector2D::dotProduct(vectorAB, vectorCenterA) / (pow(edge.B.x() - edge.A.x(),2) + pow(edge.B.y() - edge.A.y(),2)));
+
+    if(t < 0)
+    {
+
+        return sqrt(pow(center().x() - edge.A.x(),2) + pow(center().y() - edge.A.y(),2));
+    }
+    else if(t>1)
+    {
+
+        return sqrt(pow(center().x() - edge.B.x(),2) + pow(center().y() - edge.B.y(),2));
+    }
+    else
+    {
+        float numerator = abs((edge.B.x() - edge.A.x()) * (edge.A.y() - center().y()) + (edge.A.x() - center().x()) * (edge.B.y() - edge.A.y()));
+        float denominator = sqrt(pow(edge.B.x() - edge.A.x(),2) + pow(edge.B.y() - edge.A.y(),2));
+
+        return numerator/denominator;
+    }
 }
 
 void BallNode::setOldPos(QPointF newOldPos)

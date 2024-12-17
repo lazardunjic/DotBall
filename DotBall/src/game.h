@@ -19,9 +19,6 @@ public:
     bool isGoal();
 
 
-
-private slots:
-    void updateBallPosition();
 private:
 
     Field* m_field;

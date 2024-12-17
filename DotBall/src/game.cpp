@@ -10,7 +10,7 @@ Game::Game(): QGraphicsView(){
     setScene(m_field);
     setRenderHint(QPainter::Antialiasing);
 
-    m_ball = new BallNode(nullptr, m_field->width());
+    m_ball = new BallNode(nullptr, m_field->width(), m_field->fullField());
     m_ball->setPos(m_field->width()/2 - m_ball->rect().width()/2, m_field->height()/2 - m_ball->rect().height()/2);
     m_field->addItem(m_ball);
 

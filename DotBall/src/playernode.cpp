@@ -251,14 +251,8 @@ void PlayerNode::timerOutEvent()
             {
                 QVector2D BallPlayerVector = m_ball->center() - center();
 
-                float distance = BallPlayerVector.length();
-                float minShotBallDistance = m_ball->rect().width()/2 + shotCircle()->rect().width()/2;
-
-                if (distance <= minShotBallDistance)
-                {
-
-                    m_ball->setScaledSpeed(m_ball->speed() + BallPlayerVector * QVector2D{1,1}, shotFactor());
-                }
+                m_ball->setScaledSpeed(m_ball->speed() + BallPlayerVector * QVector2D{1,1}, shotFactor());
+                m_shotPossible = false;
 
                 m_pressedKeys.remove(Qt::Key_Space);
 

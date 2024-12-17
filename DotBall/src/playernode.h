@@ -56,7 +56,7 @@ private:
     BallNode* m_ball;
     QPointF m_oldPos;
     QPen* m_shotCirclePen;
-    float m_ShotFactor = 5.0;
+    float m_ShotFactor = 6.0;
     bool m_shotPossible = true;
     bool m_moved = false;
     bool m_moving = false;
