@@ -8,6 +8,7 @@
 #include "newGameSettings.h"
 #include "timer.h"
 #include "goalLimit.h"
+#include "lobbywindow.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -58,6 +59,7 @@ private:
     QAudioOutput *audioOutput;
     Timer *m_timer;
     Mode *m_currentMode;
+    LobbyWindow* m_lobbyWindow;
 
     void setUpAudio();
     void setUpConnections();
