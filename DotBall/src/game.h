@@ -18,6 +18,9 @@ public:
     std::pair<int,int> getCurrentResult();
     bool isGoal();
 
+protected:
+    void closeEvent(QCloseEvent *event) override;
+
 
 private:
 

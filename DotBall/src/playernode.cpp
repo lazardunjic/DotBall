@@ -8,7 +8,8 @@
 #include <QGraphicsRectItem>
 
 
-PlayerNode::PlayerNode(QGraphicsItem *parent, Player* player, QColor color, QGraphicsScene* field, BallNode* ball):QObject(),QGraphicsEllipseItem(parent),m_player(player), m_ball(ball)
+PlayerNode::PlayerNode(QGraphicsItem *parent, Player* player, QColor color, QGraphicsScene* field, QGraphicsPolygonItem* allowedArea, BallNode* ball)
+    :QObject(),QGraphicsEllipseItem(parent), m_player(player), m_allowedArea(allowedArea), m_ball(ball)
 {
 
     setRect(0,0,field->width()/20, field->width()/20);
@@ -261,18 +262,16 @@ void PlayerNode::timerOutEvent()
             {
                 QVector2D BallPlayerVector = m_ball->center() - center();
 
-                m_ball->setScaledSpeed(m_ball->speed() + BallPlayerVector * QVector2D{1,1}, shotFactor());
+                m_ball->setScaledSpeed(m_ball->speed() + BallPlayerVector * QVector2D{1,1}, m_ShotFactor);
                 m_shotPossible = false;
 
                 m_pressedKeys.remove(Qt::Key_Space);
 
                 QTimer::singleShot(500, this, [this](){m_shotPossible = true;});
-                m_isShooting = true;
             }
         }
     }else if(!m_pressedKeys.contains(Qt::Key_Space))
     {
-        m_isShooting = false;
         m_shotCirclePen->setWidth(2);
         m_shotCircle->setPen(*m_shotCirclePen);
     }
@@ -281,15 +280,6 @@ void PlayerNode::timerOutEvent()
 
 
 
-bool PlayerNode::isShooting() const
-{
-    return m_isShooting;
-}
-
-float PlayerNode::shotFactor() const
-{
-    return m_ShotFactor;
-}
 
 bool PlayerNode::moving() const
 {

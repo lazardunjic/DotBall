@@ -18,7 +18,7 @@ Game::Game(): QGraphicsView(){
     Player* player1 = new Player();
     PlayerNode* playerNode1 = new PlayerNode(nullptr, player1, QColor(71, 156, 252), m_field);
 
-    playerNode1->setPos(m_field->width()/4 + playerNode1->rect().width()/2, m_field->height()/2 - playerNode1->rect().height()/2);
+    playerNode1->setPos(m_field->width()/4 - playerNode1->rect().width()/2, m_field->height()/2 - playerNode1->rect().height()/2);
 
     playerNode1->setAllowedArea(m_field->fullField());
     //playerNode1->setDissalowedLine(m_field->middleLine());
@@ -57,8 +57,8 @@ Game::~Game()
 {
     delete m_ball;
     delete m_field;
-    // delete m_teams.first;
-    // delete m_teams.second;
+    delete m_teams.first;
+    delete m_teams.second;
 }
 
 
@@ -87,6 +87,13 @@ void Game::kickOff()
 std::pair<int, int> Game::getCurrentResult()
 {
     return std::make_pair(m_teams.first->goalNum(), m_teams.second->goalNum());
+}
+
+void Game::closeEvent(QCloseEvent *event)
+{
+    delete this;
+
+    event->accept();
 }
 
 // bool Game::isGoal()

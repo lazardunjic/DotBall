@@ -21,20 +21,7 @@ Field::Field(QObject* parent) : QGraphicsScene(parent)
 
 Field::~Field()
 {
-    for(auto point : m_goalPosts){
-        delete point;
-    }
-    for(auto player : m_players){
-        delete player;
-    }
-    delete m_ball;
-    delete m_fieldBounds;
-    delete m_middleCircle;
-    delete m_middleDot;
-    delete m_middleLine;
-    delete m_goalLeft;
-    delete m_goalRight;
-    delete m_fullField;
+
 }
 
 void Field::generateField()
@@ -97,16 +84,16 @@ void Field::generatePolygon(int penWidth)
             << QPointF(leftGoal.bottomRight().x(), leftGoal.bottomRight().y() - penWidth)               //leftGoal.bottomRight
             << QPointF(leftGoal.bottomLeft().x() + penWidth, leftGoal.bottomRight().y() - penWidth);    //leftGoal.bottomLeft
 
-    m_goalPosts.append(new QPointF(leftGoal.topRight().x(), leftGoal.topRight().y() + penWidth));
-    m_goalPosts.append(new QPointF(rightGoal.topLeft().x(), rightGoal.topLeft().y() + penWidth));
-    m_goalPosts.append(new QPointF(rightGoal.bottomLeft().x(), rightGoal.bottomLeft().y() - penWidth));
-    m_goalPosts.append(new QPointF(leftGoal.bottomRight().x(), leftGoal.bottomRight().y() - penWidth));
+    m_goalPosts.append(QPointF(leftGoal.topRight().x(), leftGoal.topRight().y() + penWidth));
+    m_goalPosts.append(QPointF(rightGoal.topLeft().x(), rightGoal.topLeft().y() + penWidth));
+    m_goalPosts.append(QPointF(rightGoal.bottomLeft().x(), rightGoal.bottomLeft().y() - penWidth));
+    m_goalPosts.append(QPointF(leftGoal.bottomRight().x(), leftGoal.bottomRight().y() - penWidth));
 
     m_fullField = new QGraphicsPolygonItem(polygon);
     m_fullField->setOpacity(0);
 }
 
-QList<QPointF*> Field::goalPosts() const
+QList<QPointF> Field::goalPosts() const
 {
     return m_goalPosts;
 }

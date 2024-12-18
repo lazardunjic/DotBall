@@ -5,7 +5,7 @@
 #include <QPen>
 
 
-BallNode::BallNode(QGraphicsItem *parent, int scene_width, QGraphicsPolygonItem* allowedArea, QList<QPointF*> goalPosts):QObject(),
+BallNode::BallNode(QGraphicsItem *parent, int scene_width, QGraphicsPolygonItem* allowedArea, QList<QPointF> goalPosts):QObject(),
     m_allowedArea(allowedArea), m_goalPosts(goalPosts)
 {
     setRect(0,0,scene_width/27,scene_width/27);
@@ -189,8 +189,8 @@ float BallNode::distanceToEdge(Edge edge, int i)
 bool BallNode::hitThePost()
 {
 
-    if(center().x() >= m_goalPosts[0]->x() and center().x() <= m_goalPosts[1]->x()
-        and center().y() >= m_goalPosts[0]->y() and center().y() <= m_goalPosts[2]->y()){
+    if(center().x() >= m_goalPosts[0].x() and center().x() <= m_goalPosts[1].x()
+        and center().y() >= m_goalPosts[0].y() and center().y() <= m_goalPosts[2].y()){
 
         return true;
     }
@@ -199,13 +199,13 @@ bool BallNode::hitThePost()
 
 QVector2D BallNode::closestPost()
 {
-    QPointF closest = *m_goalPosts[0];
-    float minDistance = sqrt(pow(center().x() - m_goalPosts[0]->x(),2) + pow(center().y() - m_goalPosts[0]->y(),2));
+    QPointF closest = m_goalPosts[0];
+    float minDistance = sqrt(pow(center().x() - m_goalPosts[0].x(),2) + pow(center().y() - m_goalPosts[0].y(),2));
     for(int i = 1; i < std::size(m_goalPosts); i++){
-        float distance = sqrt(pow(center().x() - m_goalPosts[i]->x(),2) + pow(center().y() - m_goalPosts[i]->y(),2));
+        float distance = sqrt(pow(center().x() - m_goalPosts[i].x(),2) + pow(center().y() - m_goalPosts[i].y(),2));
         if(distance < minDistance){
             minDistance = distance;
-            closest = *m_goalPosts[i];
+            closest = m_goalPosts[i];
         }
     }
 

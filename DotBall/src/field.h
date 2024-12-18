@@ -23,8 +23,7 @@ public:
     QGraphicsLineItem *middleLine() const;
     QGraphicsEllipseItem *middleCircle() const;
     QGraphicsEllipseItem *middleDot() const;
-
-    QList<QPointF*> goalPosts() const;
+    QList<QPointF> goalPosts() const;
 
 private:
     void generateField();
@@ -40,7 +39,7 @@ private:
     QGraphicsRectItem* m_goalLeft;
     QGraphicsRectItem* m_goalRight;
     QGraphicsPolygonItem* m_fullField;
-    QList<QPointF*> m_goalPosts;
+    QList<QPointF> m_goalPosts;
 
 
 

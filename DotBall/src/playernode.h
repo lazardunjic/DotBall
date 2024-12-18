@@ -11,7 +11,8 @@ class PlayerNode : public QObject, public QGraphicsEllipseItem
 {
     Q_OBJECT
 public:
-    PlayerNode(QGraphicsItem * parent = nullptr, Player* player = nullptr, QColor color = QColor(0,0,0), QGraphicsScene* field=nullptr, BallNode* ball = nullptr);
+    PlayerNode(QGraphicsItem * parent = nullptr, Player* player = nullptr, QColor color = QColor(0,0,0), QGraphicsScene* field=nullptr,
+               QGraphicsPolygonItem* allowedArea = nullptr, BallNode* ball = nullptr);
     ~PlayerNode();
 
     void setAllowedArea(QGraphicsPolygonItem *newAllowedArea);
@@ -21,10 +22,7 @@ public:
     void setBall(BallNode *newBall);
     QVector2D center();
     QGraphicsEllipseItem *shotCircle() const;
-    bool moved() const;
     bool moving() const;
-    bool isShooting() const;
-    float shotFactor() const;
 
 
 private:
@@ -46,21 +44,20 @@ private slots:
 
 
 private:
-    QGraphicsEllipseItem* m_shotCircle;
+    QGraphicsEllipseItem* m_shotCircle = nullptr;
     QGraphicsPolygonItem* m_allowedArea;
-    QGraphicsEllipseItem* m_dissalowedCircle;
-    QGraphicsLineItem* m_dissalowedLine;
+    QGraphicsEllipseItem* m_dissalowedCircle = nullptr;
+    QGraphicsLineItem* m_dissalowedLine = nullptr;
     QSet<int> m_pressedKeys;
-    QTimer* m_timer;
+    QTimer* m_timer = nullptr;
     Player* m_player;
     BallNode* m_ball;
     QPointF m_oldPos;
-    QPen* m_shotCirclePen;
+    QPen* m_shotCirclePen = nullptr;
     float m_ShotFactor = 6.0;
     bool m_shotPossible = true;
     bool m_moved = false;
     bool m_moving = false;
-    bool m_isShooting = false;
 };
 
 #endif // PLAYERNODE_H
