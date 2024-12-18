@@ -1,5 +1,10 @@
 #include "timer.h"
 
+int Timer::getTime() const
+{
+    return m_time;
+}
+
 Timer::Timer(int t, QObject* parent)
     : Mode(), m_time(t > 0 ? t : 0), m_timer(new QTimer(this)) {
     // Povezujemo signal tajmera sa metodom za odbrojavanje

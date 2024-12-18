@@ -3,6 +3,7 @@
 
 #include "ball.h"
 #include <QString>
+#include "gameSettings.h"
 
 class Player
 {
@@ -19,12 +20,17 @@ public:
     std::pair<float, float> position() const;
     void setPosition(const std::pair<float, float> &newPosition);
 
+
+    void setGameSett(const GameSett &newGameSett);
+
 protected: //changed to protected because of class Host
     QString m_username;
     std::pair<float, float> m_position;
     float m_radius;
     float m_shotRadius;
     float m_speed;
+    GameSett m_gameSett;
+
 
 
 };

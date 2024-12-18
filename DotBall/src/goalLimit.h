@@ -17,6 +17,7 @@ public:
     QString getModeInfo() const override;
     void setParameters(int param) override; // Postavljanje broja golova
     void incrementGoals();                 // Povećava trenutni broj golova
+    int getGoalLimit();
 };
 
 #endif // GOALLIMIT_H
