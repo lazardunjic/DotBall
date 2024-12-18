@@ -9,18 +9,20 @@ class LobbyWindow : public QWidget
     Q_OBJECT
 
 public:
-    explicit LobbyWindow(QWidget *parent = nullptr);
+    LobbyWindow(QWidget *parent = nullptr);
 
     // Javne metode za manipulaciju lobby-jem
-    void addPlayerToRedTeam(const QString& playerName);
-    void addPlayerToBlueTeam(const QString& playerName);
+    bool addPlayerToRedTeam(const QString& playerName);
+    bool addPlayerToBlueTeam(const QString& playerName);
     void clearLobby();
     bool containsString(QListWidget* listWidget, const QString& searchString);
 
+    const QList<QString>& getRedTeam() const;
+    const QList<QString>& getBlueTeam() const;
+
 private:
-    // UI elementi specifični za lobby
-    QListWidget* m_redTeamList;
-    QListWidget* m_blueTeamList;
+    QList<QString> m_redTeamList; // Lista za crveni tim
+    QList<QString> m_blueTeamList; // Lista za plavi tim
 
 };
 

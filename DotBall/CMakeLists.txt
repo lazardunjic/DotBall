@@ -12,6 +12,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Network Multimedia)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Network Multimedia)
 
+include_directories("${CMAKE_CURRENT_SOURCE_DIR}/src")
+
 set(PROJECT_SOURCES
         src/main.cpp
         src/mainwindow.cpp
@@ -20,24 +22,12 @@ set(PROJECT_SOURCES
         src/gameSettings.ui
         src/lobbywindow.cpp
         src/lobbywindow.h
-
-)
-
-if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
-    qt_add_executable(DotBall
-        MANUAL_FINALIZATION
-        ${PROJECT_SOURCES}
-        resources.qrc
-
         src/player.h src/player.cpp
         src/ball.h src/ball.cpp
         src/team.h src/team.cpp
         src/gameSettings.h src/gameSettings.cpp
         src/mode.h src/mode.cpp
         src/gameSettings.ui
-
-
-
 
         images/dot.png
         images/DtBall.gif
@@ -71,6 +61,15 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         src/server.h src/server.cpp
         src/client.h src/client.cpp
         src/lobbywindow.cpp
+
+)
+
+if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
+    qt_add_executable(DotBall
+        MANUAL_FINALIZATION
+        ${PROJECT_SOURCES}
+        resources.qrc
+
     )
 # Define target properties for Android with Qt 6 as:
 #    set_property(TARGET DotBall APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR

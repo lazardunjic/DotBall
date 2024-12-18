@@ -22,7 +22,8 @@ MainWindow::MainWindow(QWidget *parent)
     setUpConnections();
 
 
-    m_lobbyWindow = qobject_cast<LobbyWindow*>(ui->stackedWidget->widget(1));
+    m_lobbyWindow = qobject_cast<LobbyWindow*>(ui->lobby);
+
     if (!m_lobbyWindow) {
         qDebug() << "Failed to cast QWidget to LobbyWindow";
     }
@@ -238,39 +239,44 @@ void MainWindow::on_pushButton_leave_lobby_clicked(){
 
 void MainWindow::on_pushButton_back_jr_clicked()
 {
-    ui->stackedWidget->setCurrentWidget(ui->firstpage);
     ui->line_code_jr->clear();
     ui->line_username_jr->clear();
+    ui->stackedWidget->setCurrentWidget(ui->firstpage);
+
 }
 
 void MainWindow::on_pushButton_red_lobby_clicked()
 {
+    QString hostName=getHostUsername();
     QString playerName = getPlayerUsername();
     if (!playerName.isEmpty()) {
-        m_lobbyWindow->addPlayerToRedTeam(playerName);
-    }
+        if(m_lobbyWindow->addPlayerToRedTeam(playerName))
+            ui->list_redTeam_lobby->addItem(playerName);
 
+    }
+    else{//onda je host
+        if(m_lobbyWindow->addPlayerToRedTeam(hostName)) //ako je dodat u listu, dodaj ga u listvidzet u lobiju
+            ui->list_redTeam_lobby->addItem(playerName);
+    }
 }
 
 void MainWindow::on_pushButton_blue_lobby_clicked()
 {
+    QString hostName=getHostUsername();
     QString playerName = getPlayerUsername();
     qDebug() << playerName;
 
     if (!playerName.isEmpty()) {
-        m_lobbyWindow->addPlayerToBlueTeam(playerName);
+        if(m_lobbyWindow->addPlayerToBlueTeam(playerName))
+            ui->list_blueTeam_lobby->addItem(playerName);
+
+    }
+    else{//onda je host
+        if(m_lobbyWindow->addPlayerToBlueTeam(hostName)) //ako je dodat u listu, dodaj ga u listvidzet u lobiju
+            ui->list_blueTeam_lobby->addItem(playerName);
     }
 }
 
-bool MainWindow::containsString(QListWidget* listWidget, const QString& searchString) {
-    for (int i = 0; i < listWidget->count(); ++i) {
-        QListWidgetItem* item = listWidget->item(i);
-        if (item->text() == searchString) {
-            return true; // Pronađen string
-        }
-    }
-    return false; // String nije pronađen
-}
 
 void MainWindow::on_pushButton_createCode_cg_clicked()
 {

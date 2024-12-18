@@ -4,30 +4,37 @@
 #include <QPushButton>
 
 LobbyWindow::LobbyWindow(QWidget *parent)
-    : QWidget(parent),
-    m_redTeamList(new QListWidget(this)),
-    m_blueTeamList(new QListWidget(this))
+    : QWidget(parent)
 {
 }
 
-void LobbyWindow::addPlayerToRedTeam(const QString& playerName)
+bool LobbyWindow::addPlayerToRedTeam(const QString& playerName)
 {
-    if (!containsString(m_redTeamList, playerName) && !containsString(m_blueTeamList, playerName)) {
-         m_redTeamList->addItem(playerName);
+    if (!m_redTeamList.contains(playerName) && !m_blueTeamList.contains(playerName)) {
+        m_redTeamList.append(playerName); // Dodaj u crveni tim
+            return true;
+
     }
+    return false;
+
 }
 
-void LobbyWindow::addPlayerToBlueTeam(const QString& playerName)
+bool LobbyWindow::addPlayerToBlueTeam(const QString& playerName)
 {
-    if (!containsString(m_redTeamList, playerName) && !containsString(m_blueTeamList, playerName)) {
-        m_blueTeamList->addItem(playerName);
+    if (!m_redTeamList.contains(playerName) && !m_blueTeamList.contains(playerName)) {
+        m_blueTeamList.append(playerName); // Dodaj u plavi tim
+        return true;
+
     }
+    return false;
 }
 
 void LobbyWindow::clearLobby()
 {
-    m_redTeamList->clear();
-    m_blueTeamList->clear();
+    m_redTeamList.clear();
+    m_blueTeamList.clear();
+
+
 }
 
 bool LobbyWindow::containsString(QListWidget* listWidget, const QString& searchString)
@@ -39,3 +46,15 @@ bool LobbyWindow::containsString(QListWidget* listWidget, const QString& searchS
     }
     return false;
 }
+
+const QList<QString>& LobbyWindow::getRedTeam() const
+{
+    return m_redTeamList;
+}
+
+const QList<QString>& LobbyWindow::getBlueTeam() const
+{
+    return m_blueTeamList;
+}
+
+
