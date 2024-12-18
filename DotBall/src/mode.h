@@ -14,6 +14,9 @@ public:
     virtual QString getModeInfo() const = 0;
     virtual void setParameters(int param) = 0; // Apstraktna metoda za podešavanje parametara
     virtual ~Mode();
+
+protected:
+        Mode& operator=(const Mode& other);
 };
 
 #endif // MODE_HPP
