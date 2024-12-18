@@ -58,3 +58,4 @@ const QList<QString>& LobbyWindow::getBlueTeam() const
 }
 
 
+

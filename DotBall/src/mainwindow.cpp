@@ -232,6 +232,8 @@ void MainWindow::on_pushButton_leave_lobby_clicked(){
     m_lobbyWindow->clearLobby();
     ui->line_code_jr->clear();
     ui->line_username_jr->clear();
+    ui->line_code_cg->clear();
+    ui->line_username_cg->clear();
 
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
 
@@ -245,9 +247,18 @@ void MainWindow::on_pushButton_back_jr_clicked()
 
 }
 
+void MainWindow::on_pushButton_back_cg_clicked()
+{
+    ui->line_code_cg->clear();
+    ui->line_username_cg->clear();
+    ui->stackedWidget->setCurrentWidget(ui->firstpage);
+
+}
+
+
 void MainWindow::on_pushButton_red_lobby_clicked()
 {
-    QString hostName=getHostUsername();
+    QString hostName=m_settings.username();
     QString playerName = getPlayerUsername();
     if (!playerName.isEmpty()) {
         if(m_lobbyWindow->addPlayerToRedTeam(playerName))
@@ -256,15 +267,14 @@ void MainWindow::on_pushButton_red_lobby_clicked()
     }
     else{//onda je host
         if(m_lobbyWindow->addPlayerToRedTeam(hostName)) //ako je dodat u listu, dodaj ga u listvidzet u lobiju
-            ui->list_redTeam_lobby->addItem(playerName);
+            ui->list_redTeam_lobby->addItem(hostName);
     }
 }
 
 void MainWindow::on_pushButton_blue_lobby_clicked()
 {
-    QString hostName=getHostUsername();
+    QString hostName=m_settings.username();
     QString playerName = getPlayerUsername();
-    qDebug() << playerName;
 
     if (!playerName.isEmpty()) {
         if(m_lobbyWindow->addPlayerToBlueTeam(playerName))
@@ -273,7 +283,7 @@ void MainWindow::on_pushButton_blue_lobby_clicked()
     }
     else{//onda je host
         if(m_lobbyWindow->addPlayerToBlueTeam(hostName)) //ako je dodat u listu, dodaj ga u listvidzet u lobiju
-            ui->list_blueTeam_lobby->addItem(playerName);
+            ui->list_blueTeam_lobby->addItem(hostName);
     }
 }
 
@@ -294,13 +304,6 @@ void MainWindow::on_pushButton_createCode_cg_clicked()
     m_settings.setGeneratedKey(code);
     ui->line_code_cg->setText(code);
 
-}
-
-void MainWindow::on_pushButton_back_cg_clicked()
-{
-    ui->stackedWidget->setCurrentWidget(ui->firstpage);
-    ui->line_code_cg->clear();
-    ui->line_username_cg->clear();
 }
 
 void MainWindow::openBestPlayers()
