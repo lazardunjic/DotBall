@@ -59,7 +59,7 @@ void PlayerNode::keyReleaseEvent(QKeyEvent *event)
     }
 }
 
-void PlayerNode::checkCollisions()
+void PlayerNode::handleCollisions()
 {
     m_moved = true;
     if (!collidesWithItem(m_allowedArea, Qt::ContainsItemShape))
@@ -67,19 +67,12 @@ void PlayerNode::checkCollisions()
         setPos(m_oldPos);
         moveShotCircle();
         m_moved = false;
+        m_moving = false;
         return;
     }
 
     for (QGraphicsItem* item : scene()->collidingItems(this))
     {
-        if (item == m_dissalowedCircle or item == m_dissalowedLine)
-        {
-            setPos(m_oldPos);
-            moveShotCircle();
-            m_moved = false;
-            return;
-
-        }
         if (typeid(*item)==typeid(BallNode))
         {
 
@@ -94,14 +87,26 @@ void PlayerNode::checkCollisions()
 
             m_moved = false;
             setPos(m_oldPos);
+            return;
         }
+        if (item == m_dissalowedCircle or item == m_dissalowedLine)
+        {
+            setPos(m_oldPos);
+            moveShotCircle();
+            m_moved = false;
+            m_moving = false;
 
+            return;
+
+        }
         if (item != this and (typeid(*item)==typeid(PlayerNode)))
         {
 
             setPos(m_oldPos);
             moveShotCircle();
             m_moved = false;
+            m_moving = false;
+
             return;
         }
     }
@@ -130,7 +135,8 @@ void PlayerNode::moveUp()
     setOldPos();
     setPos(x(),y()-2);
     moveShotCircle();
-    checkCollisions();
+    handleCollisions();
+
 }
 
 void PlayerNode::moveDown()
@@ -138,7 +144,8 @@ void PlayerNode::moveDown()
     setOldPos();
     setPos(x(),y()+2);
     moveShotCircle();
-    checkCollisions();
+    handleCollisions();
+
 }
 
 void PlayerNode::moveLeft()
@@ -146,7 +153,8 @@ void PlayerNode::moveLeft()
     setOldPos();
     setPos(x()-2,y());
     moveShotCircle();
-    checkCollisions();
+    handleCollisions();
+
 }
 
 void PlayerNode::moveRight()
@@ -154,7 +162,8 @@ void PlayerNode::moveRight()
     setOldPos();
     setPos(x()+2,y());
     moveShotCircle();
-    checkCollisions();
+    handleCollisions();
+
 }
 
 void PlayerNode::moveDiagonally(float vertical, float horizontal)
@@ -162,7 +171,9 @@ void PlayerNode::moveDiagonally(float vertical, float horizontal)
     setOldPos();
     setPos(x() + vertical, y() + horizontal);
     moveShotCircle();
-    checkCollisions();
+    handleCollisions();
+    m_moving = m_moved;
+
 }
 
 void PlayerNode::moveShotCircle()

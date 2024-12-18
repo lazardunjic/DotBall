@@ -20,12 +20,12 @@ class BallNode : public QObject, public QGraphicsEllipseItem
 {
     Q_OBJECT
 public:
-    BallNode(QGraphicsItem *parent, int scene_width, QGraphicsPolygonItem* allowedArea);
+    BallNode(QGraphicsItem *parent, int scene_width, QGraphicsPolygonItem* allowedArea, QList<QPointF*> goalPosts);
     ~BallNode();
     QVector2D speed() const;
     void setSpeed(const QVector2D &newSpeed);
     QVector2D center();
-    void checkCollisions();
+    void handleCollisions();
     void setOldPos(QPointF newOldPos);
     void setScaledSpeed(QVector2D newSpeed, float factor);
     float speedDistancePerFrame(QVector2D speed);
@@ -35,6 +35,8 @@ public:
 
 private:
     float distanceToEdge(Edge edge, int i);
+    bool hitThePost();
+    QVector2D closestPost();
 
 private slots:
     void move();
@@ -47,6 +49,7 @@ private:
     float moveFactor = 1.8;
     QGraphicsPolygonItem* m_allowedArea;
     QList<Edge> m_areaEdges;
+    QList<QPointF*> m_goalPosts;
 };
 
 #endif // BALLNODE_H

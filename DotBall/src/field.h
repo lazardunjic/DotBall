@@ -24,6 +24,8 @@ public:
     QGraphicsEllipseItem *middleCircle() const;
     QGraphicsEllipseItem *middleDot() const;
 
+    QList<QPointF*> goalPosts() const;
+
 private:
     void generateField();
     void generatePolygon(int penWidth);
@@ -38,6 +40,7 @@ private:
     QGraphicsRectItem* m_goalLeft;
     QGraphicsRectItem* m_goalRight;
     QGraphicsPolygonItem* m_fullField;
+    QList<QPointF*> m_goalPosts;
 
 
 

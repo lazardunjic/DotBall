@@ -5,9 +5,11 @@
 #include <QPen>
 
 
-BallNode::BallNode(QGraphicsItem *parent, int scene_width, QGraphicsPolygonItem* allowedArea):QObject(), m_allowedArea(allowedArea)
+BallNode::BallNode(QGraphicsItem *parent, int scene_width, QGraphicsPolygonItem* allowedArea, QList<QPointF*> goalPosts):QObject(),
+    m_allowedArea(allowedArea), m_goalPosts(goalPosts)
 {
     setRect(0,0,scene_width/27,scene_width/27);
+
 
     calculateEdges();
 
@@ -44,10 +46,10 @@ void BallNode::move()
 {
     setOldPos(pos());
     setPos(pos().x() + m_speed.x(), pos().y() + m_speed.y());
-    checkCollisions();
+    handleCollisions();
 }
 
-void BallNode::checkCollisions(){
+void BallNode::handleCollisions(){
     for (QGraphicsItem* item : scene()->collidingItems(this))
     {
 
@@ -71,14 +73,23 @@ void BallNode::checkCollisions(){
 
     if(!collidesWithItem(m_allowedArea, Qt::ContainsItemShape)){
 
-        Direction direction = closestEdgeDirection();
+        if(hitThePost()){
+            QVector2D closest = closestPost();
+            QVector2D BallPlayerVector = center() - closest;
 
-        if(direction == VERTICAL){
-            m_speed = {-m_speed.x(), m_speed.y()};
-        }else if(direction == HORIZONTAL){
-            m_speed = {m_speed.x(), -m_speed.y()};
+
+            float currentSpeedDistance = speedDistancePerFrame(m_speed);
+            setScaledSpeed(speed() + BallPlayerVector * QVector2D{1,1}*10, currentSpeedDistance);
         }
+        else{
+            Direction direction = closestEdgeDirection();
 
+            if(direction == VERTICAL){
+                m_speed = {-m_speed.x(), m_speed.y()};
+            }else if(direction == HORIZONTAL){
+                m_speed = {m_speed.x(), -m_speed.y()};
+            }
+        }
         setPos(m_oldPos);
     }
 
@@ -173,6 +184,32 @@ float BallNode::distanceToEdge(Edge edge, int i)
 
         return numerator/denominator;
     }
+}
+
+bool BallNode::hitThePost()
+{
+
+    if(center().x() >= m_goalPosts[0]->x() and center().x() <= m_goalPosts[1]->x()
+        and center().y() >= m_goalPosts[0]->y() and center().y() <= m_goalPosts[2]->y()){
+
+        return true;
+    }
+    return false;
+}
+
+QVector2D BallNode::closestPost()
+{
+    QPointF closest = *m_goalPosts[0];
+    float minDistance = sqrt(pow(center().x() - m_goalPosts[0]->x(),2) + pow(center().y() - m_goalPosts[0]->y(),2));
+    for(int i = 1; i < std::size(m_goalPosts); i++){
+        float distance = sqrt(pow(center().x() - m_goalPosts[i]->x(),2) + pow(center().y() - m_goalPosts[i]->y(),2));
+        if(distance < minDistance){
+            minDistance = distance;
+            closest = *m_goalPosts[i];
+        }
+    }
+
+    return QVector2D(closest);
 }
 
 void BallNode::setOldPos(QPointF newOldPos)

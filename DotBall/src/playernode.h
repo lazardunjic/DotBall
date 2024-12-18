@@ -31,7 +31,7 @@ private:
     void keyPressEvent(QKeyEvent* event) override;
     void keyReleaseEvent(QKeyEvent* event) override;
     void setOldPos();
-    void checkCollisions();
+    void handleCollisions();
     void moveUp();
     void moveDown();
     void moveLeft();
