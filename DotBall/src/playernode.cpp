@@ -172,7 +172,6 @@ void PlayerNode::moveDiagonally(float vertical, float horizontal)
     setPos(x() + vertical, y() + horizontal);
     moveShotCircle();
     handleCollisions();
-    m_moving = m_moved;
 
 }
 
