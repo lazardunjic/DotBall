@@ -34,7 +34,6 @@ MainWindow::~MainWindow()
 {
     delete ui;
 }
-
 void MainWindow::setUpAudio() {
     player->setAudioOutput(audioOutput);
     player->setSource(QUrl("qrc:/sounds/AylexEnergizer.mp3"));
@@ -50,7 +49,19 @@ void MainWindow::setUpConnections() {
     connect(ui->pushButton_joinGame_mw, &QPushButton::clicked, this, &MainWindow::openJoinGame);
     connect(m_timer, &Timer::timeUpdated, this, &MainWindow::updateTimerDisplay);
     connect(m_timer, &Timer::timeOver, this, &MainWindow::handleGameOver);
+    connect(m_lobbyWindow, &LobbyWindow::gameReady, this, &MainWindow::onGameReady);
+
 }
+
+void MainWindow::onGameReady()
+{
+    qDebug() << "Igra je spremna!";
+
+    //cisto za sad neka ostane ovako
+
+   // ui->stackedWidget->setCurrentWidget(ui->gamePage); // Prikazivanje stranice sa igrom
+}
+
 
 void MainWindow::startGame()
 {
@@ -76,7 +87,6 @@ void MainWindow::startGame()
         qDebug() << "Game started in mode:" << m_currentMode->getModeInfo();
     }
 }
-
 
 void MainWindow::updateTimerDisplay(QString time)
 {
@@ -192,9 +202,11 @@ void MainWindow::on_pushButton_host_cg_clicked()
 
         //num of players
         if(ui->radioButton_1v1_cg->isChecked()){
-            m_settings.setNumOfPlayers(2);
+            m_settings.setNumOfPlayers(1);
+            m_lobbyWindow->setMaxPlayersPerTeam(1);
         }else if(ui->radioButton_2v2_cg->isChecked()){
-            m_settings.setNumOfPlayers(4);
+            m_settings.setNumOfPlayers(2);
+            m_lobbyWindow->setMaxPlayersPerTeam(2);
         }
 
         //mode
@@ -312,9 +324,7 @@ void MainWindow::openBestPlayers()
     dialog.exec();
 }
 
-QString MainWindow::getHostUsername() const {
-    return ui->line_username_cg->text();
-}
+
 QString MainWindow::getPlayerUsername() const {
     return ui->line_username_jr->text();
 }

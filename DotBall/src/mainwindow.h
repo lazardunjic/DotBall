@@ -23,7 +23,6 @@ class MainWindow : public QMainWindow
 public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
-    QString getHostUsername() const;
     QString getPlayerUsername() const;
     QString getGameCode() const;
     void startGame();
@@ -50,6 +49,8 @@ private slots:
     void adjustSoundVolume(int intensity);
     void handleGameOver();
     void updateTimerDisplay(QString time);
+    void onGameReady();
+
 
 private:
     Ui::MainWindow *ui;
