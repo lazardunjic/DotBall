@@ -67,7 +67,6 @@ void Controller::errorHandle(QAbstractSocket::SocketError socketError) {
 }
 
 void Controller::sendJson(const QJsonObject &json) {
-
     const QByteArray jsonData = QJsonDocument(json).toJson(QJsonDocument::Compact);
     emit logMessage("Sending to " + username() + " - " + QString::fromUtf8(jsonData));
     QDataStream socketStream(m_serverSocket);

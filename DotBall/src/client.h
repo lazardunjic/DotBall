@@ -12,6 +12,7 @@ class Client : public QObject {
 public:
     explicit Client(QObject *parent = nullptr);
     ~Client();
+    bool getJoinedStatus();
 
 public slots:
     void connectToServer(const QHostAddress &address, int port);
@@ -31,6 +32,7 @@ signals:
     void dataReceived(const QString &sender); //client prima podatke, izvuci podatke iz jsona i proslediti client-u da azurira, nije potpun potpis, TODO: DORADITI
     void playerJoined(const QString &username);
     void playerLeft(const QString &username);
+    void joinedStatusChanged(bool joined);
 
 private:
     QTcpSocket *m_socket;

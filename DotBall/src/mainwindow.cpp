@@ -395,18 +395,15 @@ void MainWindow::attemptConnection(){
 bool MainWindow::attemptJoin(const QString &username, const QString &code) {
     m_client->joinGame(username, code);
 
-    if(code != m_settings.generatedCode()){
-       joinFailed("Invalid code!");
-       return false;
+    QEventLoop loop;
+    connect(m_client, &Client::joinedStatusChanged, &loop, &QEventLoop::quit);
+    loop.exec();
+
+    if (m_client->getJoinedStatus()) {
+        return true;
+    } else {
+        return false;
     }
-
-    //if(isUsernameTaken(m_players, username)){
-    //   joinFailed("Username is taken, try another one!");
-    //   return false;
-    //}
-
-    m_client->joinGame(username, code);
-    return true;
 }
 
 void MainWindow::joinedIn(const QString &username) {

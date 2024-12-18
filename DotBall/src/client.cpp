@@ -50,7 +50,6 @@ void Client::error(QAbstractSocket::SocketError socketError) {
 }
 
 void Client::joinGame(const QString &username, const QString &code){
-
     if (m_socket->state() == QAbstractSocket::ConnectedState) {
         QDataStream clientStream(m_socket);
         clientStream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
@@ -68,20 +67,22 @@ void Client::sendData(const QJsonObject &data){
 
 void Client::jsonReceived(const QJsonObject &doc) {
     QString messageType = doc["type"].toString();
-
     if (messageType == "join_status") {
         QString status = doc["status"].toString();
         QString message = doc["message"].toString();
 
         if (status == "accepted") {
-            qDebug() << "Join successful:" << message;
             m_joined = true;
+            emit joinedStatusChanged(m_joined);
+            qDebug() << "Join successful:" << message;
+
         } else if (status == "rejected") {
+            m_joined = false;
+            emit joinedStatusChanged(m_joined);
             qDebug() << "Join failed:" << message;
         }
     }
 }
-
 
 void Client::onReadyRead(){
     QByteArray jsonData;
@@ -90,6 +91,7 @@ void Client::onReadyRead(){
     for (;;) {
         socketStream.startTransaction();
         socketStream >> jsonData;
+
         if (socketStream.commitTransaction()) {
             QJsonParseError parseError;
             const QJsonDocument jsonDoc = QJsonDocument::fromJson(jsonData, &parseError);
@@ -103,6 +105,10 @@ void Client::onReadyRead(){
             break;
         }
     }
+}
+
+bool Client::getJoinedStatus(){
+    return m_joined;
 }
 
 

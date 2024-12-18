@@ -77,7 +77,6 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
     }
 }
 
-
 void Server::userDisconnected(Controller *sender) {
 
     m_clients.removeAll(sender);
@@ -126,3 +125,4 @@ void Server::sendCode(const QString &code){
     msg["code"] = code;
     broadcast(msg, nullptr);
 }
+
