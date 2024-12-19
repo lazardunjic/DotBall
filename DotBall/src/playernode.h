@@ -25,17 +25,17 @@ public:
     bool moving() const;
 
 
+    void setSpeed(const QVector2D &newSpeed);
+
 private:
     void keyPressEvent(QKeyEvent* event) override;
     void keyReleaseEvent(QKeyEvent* event) override;
     void setOldPos();
     void handleCollisions();
-    void moveUp();
-    void moveDown();
-    void moveLeft();
-    void moveRight();
     void moveShotCircle();
-    void moveDiagonally(float x, float y);
+    void addSpeed(float x, float y);
+    void scaleSpeed();
+    void move();
 
 
 
@@ -52,12 +52,13 @@ private:
     QTimer* m_timer = nullptr;
     Player* m_player;
     BallNode* m_ball;
+    QVector2D m_speed = {0,0};
     QPointF m_oldPos;
     QPen* m_shotCirclePen = nullptr;
     float m_ShotFactor = 6.0;
     bool m_shotPossible = true;
-    bool m_moved = false;
     bool m_moving = false;
+    bool m_hitBounds = false;
 };
 
 #endif // PLAYERNODE_H

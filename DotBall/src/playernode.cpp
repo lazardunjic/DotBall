@@ -62,12 +62,12 @@ void PlayerNode::keyReleaseEvent(QKeyEvent *event)
 
 void PlayerNode::handleCollisions()
 {
-    m_moved = true;
+    m_hitBounds = false;
     if (!collidesWithItem(m_allowedArea, Qt::ContainsItemShape))
     {
         setPos(m_oldPos);
         moveShotCircle();
-        m_moved = false;
+        m_hitBounds = true;
         m_moving = false;
         return;
     }
@@ -86,7 +86,6 @@ void PlayerNode::handleCollisions()
                                  std::max(ball->speedDistancePerFrame(ball->speed()), ball->getMoveFactor()));
 
 
-            m_moved = false;
             setPos(m_oldPos);
             return;
         }
@@ -94,7 +93,6 @@ void PlayerNode::handleCollisions()
         {
             setPos(m_oldPos);
             moveShotCircle();
-            m_moved = false;
             m_moving = false;
 
             return;
@@ -103,9 +101,18 @@ void PlayerNode::handleCollisions()
         if (item != this and (typeid(*item)==typeid(PlayerNode)))
         {
 
+            PlayerNode* player = (PlayerNode*)item;
             setPos(m_oldPos);
+            QVector2D thisPlayerVector = center() - player->center();
+            thisPlayerVector.normalize();
+
+            addSpeed(thisPlayerVector.x()*0.5, thisPlayerVector.y()*0.5);
+            if(!player->moving()){
+                player->addSpeed(thisPlayerVector.x()*(-0.5), thisPlayerVector.y()*(-0.5));
+            }
+
+
             moveShotCircle();
-            m_moved = false;
             m_moving = false;
 
             return;
@@ -131,56 +138,60 @@ QVector2D PlayerNode::center()
     return QVector2D(pos().x() + rect().width()/2, pos().y() + rect().height()/2);
 }
 
-void PlayerNode::moveUp()
-{
-    setOldPos();
-    setPos(x(),y()-2);
-    moveShotCircle();
-    handleCollisions();
 
-}
-
-void PlayerNode::moveDown()
-{
-    setOldPos();
-    setPos(x(),y()+2);
-    moveShotCircle();
-    handleCollisions();
-
-}
-
-void PlayerNode::moveLeft()
-{
-    setOldPos();
-    setPos(x()-2,y());
-    moveShotCircle();
-    handleCollisions();
-
-}
-
-void PlayerNode::moveRight()
-{
-    setOldPos();
-    setPos(x()+2,y());
-    moveShotCircle();
-    handleCollisions();
-
-}
-
-void PlayerNode::moveDiagonally(float vertical, float horizontal)
-{
-    setOldPos();
-    setPos(x() + vertical, y() + horizontal);
-    moveShotCircle();
-    handleCollisions();
-
-}
 
 void PlayerNode::moveShotCircle()
 {
     m_shotCircle->setPos(pos().x() + rect().width()/2 - m_shotCircle->rect().width() / 2, pos().y() + rect().height()/2 - m_shotCircle->rect().height() / 2);
 }
 
+void PlayerNode::addSpeed(float x, float y)
+{
+    m_speed = {m_speed.x() + x, m_speed.y() + y};
+    qDebug() << m_speed;
+    scaleSpeed();
+}
+
+void PlayerNode::scaleSpeed(){
+    float dist = sqrt(pow(m_speed.x(),2) + pow(m_speed.y(),2));
+    qDebug() << dist;
+    float scale = 1.0;
+    if(dist > 2.0){
+        scale = 2.0/dist;
+    }
+    m_speed *= scale;
+    qDebug() << m_speed;
+}
+
+void PlayerNode::move()
+{
+
+    setOldPos();
+
+    setPos(pos().x()+m_speed.x(), pos().y()+m_speed.y());
+    moveShotCircle();
+    handleCollisions();
+
+    float x = m_speed.x();
+    float y = m_speed.y();
+
+    if(m_hitBounds){
+        setPos(pos().x(), pos().y() + 2*m_speed.y());
+        setSpeed({x,0});
+        scaleSpeed();
+        moveShotCircle();
+        handleCollisions();
+    }
+    if(m_hitBounds){
+        setPos(pos().x() + 2*m_speed.x(), pos().y());
+        setSpeed({0,y});
+        scaleSpeed();
+        moveShotCircle();
+        handleCollisions();
+    }
+
+
+}
 
 
 void PlayerNode::timerOutEvent()
@@ -189,63 +200,36 @@ void PlayerNode::timerOutEvent()
     m_moving = true;
     if(m_pressedKeys.contains(Qt::Key_Up) and m_pressedKeys.contains(Qt::Key_Left))
     {
-        moveDiagonally(-sqrt(2), -sqrt(2));
-
-        if(!m_moved){
-            moveUp();
-        }
-        if(!m_moved){
-            moveLeft();
-        }
+        addSpeed(-1.0, -1.0);
     }
     else if(m_pressedKeys.contains(Qt::Key_Up) and m_pressedKeys.contains(Qt::Key_Right))
     {
-        moveDiagonally(sqrt(2), -sqrt(2));
-
-        if(!m_moved){
-            moveUp();
-        }
-        if(!m_moved){
-            moveRight();
-        }
+        addSpeed(1.0, -1.0);
     }
     else if(m_pressedKeys.contains(Qt::Key_Down) and m_pressedKeys.contains(Qt::Key_Right))
     {
-        moveDiagonally(sqrt(2), sqrt(2));
-
-        if(!m_moved){
-            moveDown();
-        }
-        if(!m_moved){
-            moveRight();
-        }
+        addSpeed(1.0, 1.0);
     }
     else if(m_pressedKeys.contains(Qt::Key_Down) and m_pressedKeys.contains(Qt::Key_Left))
     {
-        moveDiagonally(-sqrt(2), sqrt(2));
+        addSpeed(-1.0, 1.0);
 
-        if(!m_moved){
-            moveDown();
-        }
-        if(!m_moved){
-            moveLeft();
-        }
     }
     else if(m_pressedKeys.contains(Qt::Key_Up))
     {
-        moveUp();
+        addSpeed(0, -1.0);
     }
     else if(m_pressedKeys.contains(Qt::Key_Down))
     {
-        moveDown();
+        addSpeed(0, 1.0);
     }
     else if(m_pressedKeys.contains(Qt::Key_Left))
     {
-        moveLeft();
+        addSpeed(-1.0, 0);
     }
     else if(m_pressedKeys.contains(Qt::Key_Right))
     {
-        moveRight();
+        addSpeed(1.0, 0);
     }else{
         m_moving = false;
     }
@@ -275,7 +259,14 @@ void PlayerNode::timerOutEvent()
         m_shotCirclePen->setWidth(2);
         m_shotCircle->setPen(*m_shotCirclePen);
     }
+    move();
+    m_speed *= 0.95;
 
+}
+
+void PlayerNode::setSpeed(const QVector2D &newSpeed)
+{
+    m_speed = newSpeed;
 }
 
 
