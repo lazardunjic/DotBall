@@ -14,11 +14,11 @@ public:
     Team(const std::list<Player> &players, int goalNum = 0);
     ~Team();
 
-    void addPlayer(Player player);;
-    void scoreChange();;
-    void chooseTeam();;
+    void addPlayer(Player player);
+    void increaseScore();
+    void chooseTeam();
 
-    int goalNum() const;
+    int getGoalNum() const;
 };
 
 #endif
