@@ -100,9 +100,18 @@ void Game::setBallHolder(Team *newBallHolder)
     m_ballHolder = newBallHolder;
 }
 
-int Game::isGoal()//vraca -1 ako je gol postigao 1 tim, 1 ako je gol postigao tim 2 a 0 inace
+Goal Game::isGoal()//vraca -1 ako je gol postigao 1 tim, 1 ako je gol postigao tim 2 a 0 inace
 {
+    if(m_ball->collidesWithItem(m_field->goalLeft(), Qt::ContainsItemShape)){
+        return SECOND_TEAM_SCORED;
+    }
+    else if(m_ball->collidesWithItem(m_field->goalRight(), Qt::ContainsItemShape)){
+        return FIRST_TEAM_SCORED;
+    }else{
+        return NO_GOAL;
+    }
 }
+
 std::pair<int, int> Game::getCurrentResult()
 {
     return std::make_pair(m_teams.first->getGoalNum(), m_teams.second->getGoalNum());

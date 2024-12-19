@@ -6,6 +6,12 @@
 #include "team.h"
 #include "newGameSettings.h"
 
+enum Goal{
+    FIRST_TEAM_SCORED,
+    SECOND_TEAM_SCORED,
+    NO_GOAL
+};
+
 class Game : public QGraphicsView
 {
 public:
@@ -24,7 +30,7 @@ protected:
     bool gameEnded();
     void setBallHolder(const Team &newBallHolder);
     std::pair<int,int> getCurrentResult();
-    int isGoal();
+    Goal isGoal();
     //void updateBestPlayers(BestPlayers bp); to implement;
 
 
