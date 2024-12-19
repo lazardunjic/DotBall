@@ -2,19 +2,22 @@
 #define GOALLIMIT_H
 
 #include "mode.h"
-#include <iostream>
 
 class GoalLimit : public Mode
 {
+    Q_OBJECT
 
 private:
-    int m_maxGoals;
+    int m_goalLimit;
     int m_currentGoals;
 
 public:
-    GoalLimit(int max);
+    explicit GoalLimit(int g,QObject* parent = nullptr);
     bool isGameOver() const override;
-    void scoreGoal();
+    QString getModeInfo() const override;
+    void setParameters(int param) override; // Postavljanje broja golova
+    void incrementGoals();                 // Povećava trenutni broj golova
+    int getGoalLimit();
 };
 
 #endif // GOALLIMIT_H

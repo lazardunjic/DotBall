@@ -9,9 +9,10 @@ set(CMAKE_AUTORCC ON)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
-find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
-find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Network)
+find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Network Multimedia)
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Network Multimedia)
+
+include_directories("${CMAKE_CURRENT_SOURCE_DIR}/src")
 
 set(PROJECT_SOURCES
         src/main.cpp
@@ -19,24 +20,14 @@ set(PROJECT_SOURCES
         src/mainwindow.h
         src/mainwindow.ui
         src/gameSettings.ui
-
-)
-
-if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
-    qt_add_executable(DotBall
-        MANUAL_FINALIZATION
-        ${PROJECT_SOURCES}
-        resources.qrc
-
+        src/lobbywindow.cpp
+        src/lobbywindow.h
         src/player.h src/player.cpp
         src/ball.h src/ball.cpp
         src/team.h src/team.cpp
         src/gameSettings.h src/gameSettings.cpp
         src/mode.h src/mode.cpp
         src/gameSettings.ui
-
-
-
 
         images/dot.png
         images/DtBall.gif
@@ -50,6 +41,8 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         images/help.png
         images/pitch.png
 
+        sounds/AylexEnergizer.mp3
+
         src/bestPlayers.h
         src/bestPlayers.cpp
         src/bestPlayers.ui
@@ -58,18 +51,32 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         src/help.h
         src/help.cpp
         src/help.ui
-        src/newGame.cpp
-        src/newGame.h
-        src/newGame.ui
+
+
+
         src/game.h src/game.cpp
         src/host.h src/host.cpp
         src/newGameSettings.h src/newGameSettings.cpp
         src/timer.h src/timer.cpp
         src/goalLimit.h src/goalLimit.cpp
+<<<<<<< .merge_file_2ehL5O
         src/field.h src/field.cpp
         src/playernode.h src/playernode.cpp
         src/ballnode.h src/ballnode.cpp
 
+=======
+        src/server.h src/server.cpp
+        src/client.h src/client.cpp
+        src/lobbywindow.cpp
+
+)
+
+if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
+    qt_add_executable(DotBall
+        MANUAL_FINALIZATION
+        ${PROJECT_SOURCES}
+        resources.qrc
+>>>>>>> .merge_file_nryujC
 
     )
 # Define target properties for Android with Qt 6 as:
@@ -91,8 +98,12 @@ else()
     endif()
 endif()
 
-target_link_libraries(DotBall PRIVATE Qt${QT_VERSION_MAJOR}::Widgets PRIVATE Qt${QT_VERSION_MAJOR}::Network)
 
+target_link_libraries(DotBall
+    PRIVATE Qt${QT_VERSION_MAJOR}::Widgets
+    PRIVATE Qt${QT_VERSION_MAJOR}::Network
+    PRIVATE Qt${QT_VERSION_MAJOR}::Multimedia
+)
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
 # If you are developing for iOS or macOS you should consider setting an
 # explicit, fixed bundle identifier manually though.

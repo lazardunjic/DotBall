@@ -17,7 +17,7 @@
    <string notr="true">background-image: url(:/images/lobby1.png);
 background-position:center</string>
   </property>
-  <widget class="QTableWidget" name="tableWidget">
+  <widget class="QTableWidget" name="tableWidget_tabela">
    <property name="geometry">
     <rect>
      <x>60</x>
@@ -36,7 +36,7 @@ background: transparent;
 </string>
    </property>
   </widget>
-  <widget class="QPushButton" name="pushButton">
+  <widget class="QPushButton" name="button_back">
    <property name="geometry">
     <rect>
      <x>160</x>
@@ -60,7 +60,7 @@ border: none;</string>
  <resources/>
  <connections>
   <connection>
-   <sender>pushButton</sender>
+   <sender>button_back</sender>
    <signal>clicked()</signal>
    <receiver>BestPlayers</receiver>
    <slot>close()</slot>

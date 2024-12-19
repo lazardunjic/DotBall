@@ -62,15 +62,40 @@ Game::~Game()
 }
 
 
+<<<<<<< .merge_file_FSMynv
 
 void Game::beginGame()
+=======
+void Game::playGame()
+>>>>>>> .merge_file_IYbira
 {
+    while(!gameEnded()){
+
+        if(isGoal() == -1){
+            m_teams.first.increaseScore();
+            if(gameEnded()){
+                break;
+            }
+        }
+        else if(isGoal() == 1){
+            m_teams.second.increaseScore();
+            if(gameEnded()){
+                break;
+            }
+        }
+    }
 
 }
 
-void Game::endGame()
+bool Game::gameEnded()
 {
+    Mode* mode = m_settings.getMode();
 
+    if(mode){
+        return mode->isGameOver();
+    }
+
+    return false;
 };
 
 void Game::setBallHolder(Team *newBallHolder)
@@ -78,16 +103,22 @@ void Game::setBallHolder(Team *newBallHolder)
     m_ballHolder = newBallHolder;
 }
 
-void Game::kickOff()
+std::pair<int, int> Game::getCurrentResult()
 {
-
+    return std::make_pair(m_teams.first.getGoalNum(), m_teams.second.getGoalNum());
 }
 
+<<<<<<< .merge_file_FSMynv
+=======
+int Game::isGoal()//vraca -1 ako je gol postigao 1 tim, 1 ako je gol postigao tim 2 a 0 inace
+{
+>>>>>>> .merge_file_IYbira
 
 std::pair<int, int> Game::getCurrentResult()
 {
     return std::make_pair(m_teams.first->goalNum(), m_teams.second->goalNum());
 }
+<<<<<<< .merge_file_FSMynv
 
 void Game::closeEvent(QCloseEvent *event)
 {
@@ -100,3 +131,5 @@ void Game::closeEvent(QCloseEvent *event)
 // {
 
 // }
+=======
+>>>>>>> .merge_file_IYbira

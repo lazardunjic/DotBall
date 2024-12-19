@@ -53,104 +53,459 @@
       <height>800</height>
      </rect>
     </property>
-    <widget class="QWidget" name="createpage"/>
-    <widget class="QWidget" name="joinpage">
-     <property name="styleSheet">
-      <string notr="true">background-color: rgb(98, 160, 234);</string>
-     </property>
-     <widget class="QLabel" name="label">
+    <property name="styleSheet">
+     <string notr="true">font: 500 20pt &quot;Horta&quot;;
+height: 50px;
+background: transparent;</string>
+    </property>
+    <property name="currentIndex">
+     <number>0</number>
+    </property>
+    <widget class="QWidget" name="createpage">
+     <widget class="QLineEdit" name="line_username_cg">
       <property name="geometry">
        <rect>
-        <x>430</x>
-        <y>40</y>
-        <width>281</width>
-        <height>20</height>
+        <x>400</x>
+        <y>110</y>
+        <width>301</width>
+        <height>51</height>
        </rect>
       </property>
       <property name="styleSheet">
-       <string notr="true">font: italic 20pt &quot;Ubuntu&quot;;</string>
-      </property>
-      <property name="text">
-       <string>enter username</string>
+       <string notr="true">background-color: rgb(153, 193, 241);
+
+QLineEdit::placeholder-text { color: red; }
+</string>
       </property>
      </widget>
-     <widget class="QLineEdit" name="usernameLine">
+     <widget class="QLabel" name="label_username_cg">
       <property name="geometry">
        <rect>
-        <x>370</x>
+        <x>480</x>
+        <y>70</y>
+        <width>301</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font: 500 20pt &quot;Horta&quot;;
+height: 50px;
+background: transparent;
+text-align: center;</string>
+      </property>
+      <property name="text">
+       <string>ENTER USERNAME:</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_gameMode_cg">
+      <property name="geometry">
+       <rect>
+        <x>470</x>
+        <y>370</y>
+        <width>301</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font: 500 20pt &quot;Horta&quot;;
+height: 50px;
+background: transparent;
+text-align: center;</string>
+      </property>
+      <property name="text">
+       <string>CHOOSE GAME MODE:</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_numOfPlayers_cg">
+      <property name="geometry">
+       <rect>
+        <x>440</x>
+        <y>190</y>
+        <width>301</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font: 500 20pt &quot;Horta&quot;;
+height: 50px;
+background: transparent;
+text-align: center;</string>
+      </property>
+      <property name="text">
+       <string>CHOOSE NUMBR OF PLAYERS:</string>
+      </property>
+     </widget>
+     <widget class="QWidget" name="formLayoutWidget">
+      <property name="geometry">
+       <rect>
+        <x>500</x>
+        <y>240</y>
+        <width>101</width>
+        <height>113</height>
+       </rect>
+      </property>
+      <layout class="QFormLayout" name="formLayout">
+       <item row="1" column="1">
+        <widget class="QRadioButton" name="radioButton_2v2_cg">
+         <property name="styleSheet">
+          <string notr="true">QRadioButton {
+    color: white;
+	background-color: rgb(153, 193, 241);
+}
+
+QRadioButton::indicator {
+    width: 20px;
+    height: 20px;
+    border: 2px solid black;
+    border-radius: 10px; 
+    background-color: lightgray;  
+}
+
+QRadioButton::indicator:checked {
+    background-color: rgb(26, 95, 180); 
+}
+</string>
+         </property>
+         <property name="text">
+          <string>2v2</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QRadioButton" name="radioButton_1v1_cg">
+         <property name="styleSheet">
+          <string notr="true">QRadioButton {
+    color: white;
+	background-color: rgb(153, 193, 241);
+}
+
+QRadioButton::indicator {
+    width: 20px;
+    height: 20px;
+    border: 2px solid black;
+    border-radius: 10px; 
+    background-color: lightgray;  
+}
+
+QRadioButton::indicator:checked {
+    background-color: rgb(26, 95, 180); 
+}
+</string>
+         </property>
+         <property name="text">
+          <string>1v1</string>
+         </property>
+         <property name="checked">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="formLayoutWidget_2">
+      <property name="geometry">
+       <rect>
+        <x>420</x>
+        <y>410</y>
+        <width>261</width>
+        <height>121</height>
+       </rect>
+      </property>
+      <layout class="QFormLayout" name="formLayout_2">
+       <item row="0" column="0">
+        <widget class="QRadioButton" name="radioButton_timer_cg">
+         <property name="styleSheet">
+          <string notr="true">QRadioButton {
+    color: white;
+	background-color: rgb(153, 193, 241);
+}
+
+QRadioButton::indicator {
+    width: 20px;
+    height: 20px;
+    border: 2px solid black;
+    border-radius: 10px; 
+    background-color: lightgray;  
+}
+
+QRadioButton::indicator:checked {
+    background-color: rgb(26, 95, 180); 
+}
+</string>
+         </property>
+         <property name="text">
+          <string>TIME LIMIT</string>
+         </property>
+         <property name="checked">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QRadioButton" name="radioButton_goals_cg">
+         <property name="styleSheet">
+          <string notr="true">QRadioButton {
+    color: white;
+	background-color: rgb(153, 193, 241);
+	height: 50px;
+}
+
+QRadioButton::indicator {
+    width: 20px;
+    height: 20px;
+    border: 2px solid black;
+    border-radius: 10px; 
+    background-color: lightgray;  
+}
+
+QRadioButton::indicator:checked {
+    background-color: rgb(26, 95, 180); 
+}
+</string>
+         </property>
+         <property name="text">
+          <string>GOAL LIMIT</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QSpinBox" name="spinBox_time_cg">
+         <property name="enabled">
+          <bool>true</bool>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">background-color: rgb(153, 193, 241);</string>
+         </property>
+         <property name="minimum">
+          <number>1</number>
+         </property>
+         <property name="maximum">
+          <number>10</number>
+         </property>
+         <property name="value">
+          <number>3</number>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QSpinBox" name="spinBox_goals_cg">
+         <property name="styleSheet">
+          <string notr="true">background-color: rgb(153, 193, 241);
+height: 50px;</string>
+         </property>
+         <property name="minimum">
+          <number>1</number>
+         </property>
+         <property name="maximum">
+          <number>10</number>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QPushButton" name="pushButton_host_cg">
+      <property name="geometry">
+       <rect>
+        <x>260</x>
+        <y>650</y>
+        <width>281</width>
+        <height>58</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font: 500 20pt &quot;Horta&quot;;
+height: 50px;
+background-image: url(:images/button.png);
+border-radius: 12px;
+border: none;</string>
+      </property>
+      <property name="text">
+       <string>HOST GAME</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pushButton_back_cg">
+      <property name="geometry">
+       <rect>
+        <x>560</x>
+        <y>650</y>
+        <width>281</width>
+        <height>58</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font: 500 20pt &quot;Horta&quot;;
+height: 50px;
+background-image: url(:images/button.png);
+border-radius: 12px;
+border: none;</string>
+      </property>
+      <property name="text">
+       <string>BACK</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pushButton_createCode_cg">
+      <property name="geometry">
+       <rect>
+        <x>300</x>
+        <y>560</y>
+        <width>201</width>
+        <height>50</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font: 500 20pt &quot;Horta&quot;;
+height: 50px;
+background-image: url(:images/button.png);
+border-radius: 12px;
+border: none;</string>
+      </property>
+      <property name="text">
+       <string>GENERATE CODE</string>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="line_code_cg">
+      <property name="geometry">
+       <rect>
+        <x>520</x>
+        <y>560</y>
+        <width>281</width>
+        <height>51</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: rgb(153, 193, 241);
+font: 500 20pt &quot;Horta&quot;;
+</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_error_cg">
+      <property name="geometry">
+       <rect>
+        <x>380</x>
+        <y>740</y>
+        <width>351</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="joinpage">
+     <property name="styleSheet">
+      <string notr="true"/>
+     </property>
+     <widget class="QLabel" name="label_username_jr">
+      <property name="geometry">
+       <rect>
+        <x>470</x>
+        <y>60</y>
+        <width>301</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font: 500 20pt &quot;Horta&quot;;
+height: 50px;
+background: transparent;
+text-align: center;</string>
+      </property>
+      <property name="text">
+       <string>ENTER USERNAME:</string>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="line_username_jr">
+      <property name="geometry">
+       <rect>
+        <x>390</x>
         <y>100</y>
         <width>301</width>
         <height>51</height>
        </rect>
       </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: rgb(153, 193, 241);</string>
+      </property>
      </widget>
-     <widget class="QLabel" name="label_2">
+     <widget class="QLabel" name="label_code_jr">
       <property name="geometry">
        <rect>
-        <x>460</x>
-        <y>220</y>
-        <width>131</width>
-        <height>21</height>
+        <x>490</x>
+        <y>230</y>
+        <width>171</width>
+        <height>41</height>
        </rect>
       </property>
       <property name="styleSheet">
-       <string notr="true">font: italic 20pt &quot;Ubuntu&quot;;</string>
+       <string notr="true">font: 500 20pt &quot;Horta&quot;;
+height: 50px;
+background: transparent;</string>
       </property>
       <property name="text">
-       <string>enter code</string>
+       <string>ENTER CODE:</string>
       </property>
      </widget>
-     <widget class="QLineEdit" name="codeLine">
+     <widget class="QLineEdit" name="line_code_jr">
       <property name="geometry">
        <rect>
-        <x>380</x>
+        <x>390</x>
         <y>270</y>
-        <width>291</width>
+        <width>301</width>
         <height>51</height>
        </rect>
       </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: rgb(153, 193, 241);</string>
+      </property>
      </widget>
-     <widget class="QPushButton" name="pushButton_join">
+     <widget class="QPushButton" name="pushButton_join_jr">
       <property name="geometry">
        <rect>
-        <x>470</x>
-        <y>400</y>
-        <width>121</width>
-        <height>41</height>
+        <x>390</x>
+        <y>460</y>
+        <width>301</width>
+        <height>51</height>
        </rect>
       </property>
       <property name="styleSheet">
-       <string notr="true">color: rgb(61, 56, 70);
-font: 15pt &quot;Ubuntu&quot;;</string>
+       <string notr="true">font: 500 20pt &quot;Horta&quot;;
+height: 50px;
+background-image: url(:images/button.png);
+border-radius: 12px;
+border: none;</string>
       </property>
       <property name="text">
-       <string>join</string>
+       <string>JOIN</string>
       </property>
      </widget>
-     <widget class="QPushButton" name="pushButton_cancel">
+     <widget class="QPushButton" name="pushButton_back_jr">
       <property name="geometry">
        <rect>
-        <x>470</x>
-        <y>480</y>
-        <width>121</width>
-        <height>41</height>
+        <x>390</x>
+        <y>540</y>
+        <width>301</width>
+        <height>51</height>
        </rect>
       </property>
       <property name="styleSheet">
-       <string notr="true">color: rgb(61, 56, 70);
-font: 15pt &quot;Ubuntu&quot;;</string>
+       <string notr="true">font: 500 20pt &quot;Horta&quot;;
+height: 50px;
+background-image: url(:images/button.png);
+border-radius: 12px;
+border: none;</string>
       </property>
       <property name="text">
-       <string>cancel</string>
+       <string>BACK</string>
       </property>
      </widget>
     </widget>
     <widget class="QWidget" name="firstpage">
-     <widget class="QPushButton" name="pushButton_newGame">
+     <widget class="QPushButton" name="pushButton_newGame_mw">
       <property name="geometry">
        <rect>
-        <x>340</x>
-        <y>350</y>
+        <x>370</x>
+        <y>360</y>
         <width>369</width>
         <height>50</height>
        </rect>
@@ -166,10 +521,10 @@ border: none;</string>
        <string>NEW GAME</string>
       </property>
      </widget>
-     <widget class="QPushButton" name="pushButton_joinGame">
+     <widget class="QPushButton" name="pushButton_joinGame_mw">
       <property name="geometry">
        <rect>
-        <x>340</x>
+        <x>370</x>
         <y>420</y>
         <width>369</width>
         <height>50</height>
@@ -186,11 +541,11 @@ border: none;</string>
        <string>JOIN GAME</string>
       </property>
      </widget>
-     <widget class="QPushButton" name="pushButton_bestPlayers">
+     <widget class="QPushButton" name="pushButton_bestPlayers_mw">
       <property name="geometry">
        <rect>
-        <x>340</x>
-        <y>490</y>
+        <x>370</x>
+        <y>480</y>
         <width>369</width>
         <height>50</height>
        </rect>
@@ -206,11 +561,11 @@ border: none;</string>
        <string>BEST PLAYERS</string>
       </property>
      </widget>
-     <widget class="QPushButton" name="pushButton_help">
+     <widget class="QPushButton" name="pushButton_help_mw">
       <property name="geometry">
        <rect>
-        <x>340</x>
-        <y>560</y>
+        <x>370</x>
+        <y>540</y>
         <width>369</width>
         <height>50</height>
        </rect>
@@ -226,11 +581,11 @@ border: none;</string>
        <string>HELP</string>
       </property>
      </widget>
-     <widget class="QPushButton" name="pushButton_settings">
+     <widget class="QPushButton" name="pushButton_settings_mw">
       <property name="geometry">
        <rect>
-        <x>340</x>
-        <y>630</y>
+        <x>370</x>
+        <y>600</y>
         <width>369</width>
         <height>50</height>
        </rect>
@@ -247,41 +602,139 @@ border: none;</string>
       </property>
      </widget>
     </widget>
+    <widget class="LobbyWindow" name="lobby">
+     <property name="styleSheet">
+      <string notr="true">background-image: url(:/images/lobby1.png);</string>
+     </property>
+     <widget class="QListWidget" name="list_redTeam_lobby">
+      <property name="geometry">
+       <rect>
+        <x>100</x>
+        <y>140</y>
+        <width>371</width>
+        <height>461</height>
+       </rect>
+      </property>
+      <property name="layoutDirection">
+       <enum>Qt::LayoutDirection::LeftToRight</enum>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background:transparent;
+font: 20pt &quot;Horta&quot;;</string>
+      </property>
+     </widget>
+     <widget class="QListWidget" name="list_blueTeam_lobby">
+      <property name="geometry">
+       <rect>
+        <x>570</x>
+        <y>140</y>
+        <width>371</width>
+        <height>461</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background:transparent;
+font: 20pt &quot;Horta&quot;;
+</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pushButton_red_lobby">
+      <property name="geometry">
+       <rect>
+        <x>230</x>
+        <y>60</y>
+        <width>121</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: rgb(246, 245, 244);
+color: rgb(192, 28, 40);
+background:transparent;
+background-color: rgb(224, 27, 36);
+</string>
+      </property>
+      <property name="text">
+       <string>RED</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pushButton_blue_lobby">
+      <property name="geometry">
+       <rect>
+        <x>690</x>
+        <y>60</y>
+        <width>121</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: rgb(28, 113, 216);
+background:transparent;
+background-color: rgb(98, 160, 234);
+</string>
+      </property>
+      <property name="text">
+       <string>BLUE</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pushButton_ready_lobby">
+      <property name="geometry">
+       <rect>
+        <x>370</x>
+        <y>660</y>
+        <width>131</width>
+        <height>51</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font: 500 20pt &quot;Horta&quot;;
+height: 50px;
+background-image: url(:images/button.png);
+border-radius: 12px;
+border: none;</string>
+      </property>
+      <property name="text">
+       <string>READY</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pushButton_leave_lobby">
+      <property name="geometry">
+       <rect>
+        <x>540</x>
+        <y>660</y>
+        <width>141</width>
+        <height>51</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font: 500 20pt &quot;Horta&quot;;
+height: 50px;
+background-image: url(:images/button.png);
+border-radius: 12px;
+border: none;</string>
+      </property>
+      <property name="text">
+       <string>LEAVE</string>
+      </property>
+     </widget>
+     <zorder>list_redTeam_lobby</zorder>
+     <zorder>pushButton_red_lobby</zorder>
+     <zorder>pushButton_blue_lobby</zorder>
+     <zorder>pushButton_ready_lobby</zorder>
+     <zorder>pushButton_leave_lobby</zorder>
+     <zorder>list_blueTeam_lobby</zorder>
+    </widget>
    </widget>
   </widget>
-  <widget class="QMenuBar" name="menubar">
-   <property name="enabled">
-    <bool>true</bool>
-   </property>
-   <property name="geometry">
-    <rect>
-     <x>0</x>
-     <y>0</y>
-     <width>1100</width>
-     <height>22</height>
-    </rect>
-   </property>
-  </widget>
-  <widget class="QStatusBar" name="statusbar">
-   <property name="enabled">
-    <bool>true</bool>
-   </property>
-  </widget>
-  <widget class="QToolBar" name="toolBar">
-   <property name="enabled">
-    <bool>false</bool>
-   </property>
-   <property name="windowTitle">
-    <string>toolBar</string>
-   </property>
-   <attribute name="toolBarArea">
-    <enum>TopToolBarArea</enum>
-   </attribute>
-   <attribute name="toolBarBreak">
-    <bool>false</bool>
-   </attribute>
-  </widget>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>LobbyWindow</class>
+   <extends>QWidget</extends>
+   <header location="global">lobbywindow.h</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections/>
 </ui>
