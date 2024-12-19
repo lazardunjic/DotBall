@@ -3,6 +3,7 @@
 #include "player.h"
 #include "ballnode.h"
 #include <QPixmap>
+#include <QTimer>
 
 Game::Game(): QGraphicsView(){
 
@@ -66,21 +67,22 @@ Game::~Game()
 
 void Game::playGame()
 {
-    while(!gameEnded()){
 
-        if(isGoal() == -1){
+
+        if(isGoal() == FIRST_TEAM_SCORED){
             m_teams.first->increaseScore();
-            if(gameEnded()){
-                break;
-            }
+            //if(gameEnded())
+
+            setBallHolder(m_teams.second);
+            QTimer::singleShot(2000, this, [this](){this->setBeginingPositions();});
         }
-        else if(isGoal() == 1){
+        else if(isGoal() == SECOND_TEAM_SCORED){
             m_teams.second->increaseScore();
-            if(gameEnded()){
-                break;
-            }
+            // if(gameEnded())
+            setBallHolder(m_teams.first);
+            QTimer::singleShot(2000, this, [this](){this->setBeginingPositions();});
         }
-    }
+
 
 }
 
@@ -110,6 +112,11 @@ Goal Game::isGoal()//vraca -1 ako je gol postigao 1 tim, 1 ako je gol postigao t
     }else{
         return NO_GOAL;
     }
+}
+
+void Game::setBeginingPositions()
+{
+
 }
 
 std::pair<int, int> Game::getCurrentResult()

@@ -31,6 +31,7 @@ protected:
     void setBallHolder(const Team &newBallHolder);
     std::pair<int,int> getCurrentResult();
     Goal isGoal();
+    void setBeginingPositions();
     //void updateBestPlayers(BestPlayers bp); to implement;
 
 
