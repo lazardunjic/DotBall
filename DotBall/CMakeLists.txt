@@ -59,12 +59,9 @@ set(PROJECT_SOURCES
         src/newGameSettings.h src/newGameSettings.cpp
         src/timer.h src/timer.cpp
         src/goalLimit.h src/goalLimit.cpp
-<<<<<<< .merge_file_2ehL5O
         src/field.h src/field.cpp
         src/playernode.h src/playernode.cpp
         src/ballnode.h src/ballnode.cpp
-
-=======
         src/server.h src/server.cpp
         src/client.h src/client.cpp
         src/lobbywindow.cpp
@@ -76,7 +73,6 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
         resources.qrc
->>>>>>> .merge_file_nryujC
 
     )
 # Define target properties for Android with Qt 6 as:
