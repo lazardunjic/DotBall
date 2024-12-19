@@ -148,19 +148,16 @@ void PlayerNode::moveShotCircle()
 void PlayerNode::addSpeed(float x, float y)
 {
     m_speed = {m_speed.x() + x, m_speed.y() + y};
-    qDebug() << m_speed;
     scaleSpeed();
 }
 
 void PlayerNode::scaleSpeed(){
     float dist = sqrt(pow(m_speed.x(),2) + pow(m_speed.y(),2));
-    qDebug() << dist;
     float scale = 1.0;
     if(dist > 2.0){
         scale = 2.0/dist;
     }
     m_speed *= scale;
-    qDebug() << m_speed;
 }
 
 void PlayerNode::move()
@@ -260,7 +257,7 @@ void PlayerNode::timerOutEvent()
         m_shotCircle->setPen(*m_shotCirclePen);
     }
     move();
-    m_speed *= 0.95;
+    m_speed *= 0.96;
 
 }
 
