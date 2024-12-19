@@ -1,18 +1,18 @@
 #ifndef HOST_H
 #define HOST_H
 #include "player.h"
-#include "gameSettings.h"
+#include "newGameSettings.h"
 
 class Host: public Player
 {
 public:
-    GameSett gameSett;
+    NewGameSettings m_newGameSett;
 
 private:
     Host(QString username, float radius, float shotRadius);
     Host();
 
-    void setGameSett();;
+    void setNewGameSett(const NewGameSettings& sett);
 };
 
 #endif // HOST_H

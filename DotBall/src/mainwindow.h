@@ -11,6 +11,7 @@
 #include "newGameSettings.h"
 #include "timer.h"
 #include "goalLimit.h"
+#include "lobbywindow.h"
 
 
 QT_BEGIN_NAMESPACE
@@ -26,7 +27,6 @@ class MainWindow : public QMainWindow
 public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
-    QString getHostUsername() const;
     QString getPlayerUsername() const;
     QString getGameCode() const;
     void startGame();
@@ -53,11 +53,12 @@ private slots:
     void on_pushButton_red_lobby_clicked();
     void on_pushButton_blue_lobby_clicked();
     void on_pushButton_createCode_cg_clicked();
-    bool containsString(QListWidget* listWidget, const QString& searchString);
     void handleMusicToggle(bool musicOn);
     void adjustSoundVolume(int intensity);
     void handleGameOver();
     void updateTimerDisplay(QString time);
+    void onGameReady();
+
 
     //server client deo
     void attemptConnection();
@@ -77,6 +78,7 @@ private:
     QAudioOutput *audioOutput;
     Timer *m_timer;
     Mode *m_currentMode;
+    LobbyWindow* m_lobbyWindow;
 
     void setUpAudio();
     void setUpConnections();

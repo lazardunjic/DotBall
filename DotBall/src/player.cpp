@@ -58,6 +58,13 @@ void Player::setPosition(const std::pair<float, float> &newPosition)
     m_position = newPosition;
 }
 
+void Player::setGameSett(const GameSett &newGameSett)
+{
+    m_gameSett = newGameSett;
+}
+
+
+
 
 
 

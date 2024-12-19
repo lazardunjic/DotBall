@@ -17,11 +17,12 @@
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
+    , ui(new Ui::MainWindow)
     , player(new QMediaPlayer(this))
     , audioOutput(new QAudioOutput(this))
     , m_currentMode(nullptr)
     , m_timer(new Timer(0,this))
-    , ui(new Ui::MainWindow)
+    , m_lobbyWindow(new LobbyWindow(this))
     , m_server(new Server(this))
     , m_isHost(false)
     , m_client(new Client(this))
@@ -52,13 +53,20 @@ MainWindow::MainWindow(QWidget *parent)
 
     setUpAudio();
     setUpConnections();
+
+
+    m_lobbyWindow = qobject_cast<LobbyWindow*>(ui->lobby);
+
+    if (!m_lobbyWindow) {
+        qDebug() << "Failed to cast QWidget to LobbyWindow";
+    }
+
 }
 
 MainWindow::~MainWindow()
 {
     delete ui;
 }
-
 void MainWindow::setUpAudio() {
     player->setAudioOutput(audioOutput);
     player->setSource(QUrl("qrc:/sounds/AylexEnergizer.mp3"));
@@ -74,7 +82,19 @@ void MainWindow::setUpConnections() {
     connect(ui->pushButton_joinGame_mw, &QPushButton::clicked, this, &MainWindow::openJoinGame);
     connect(m_timer, &Timer::timeUpdated, this, &MainWindow::updateTimerDisplay);
     connect(m_timer, &Timer::timeOver, this, &MainWindow::handleGameOver);
+    connect(m_lobbyWindow, &LobbyWindow::gameReady, this, &MainWindow::onGameReady);
+
 }
+
+void MainWindow::onGameReady()
+{
+    qDebug() << "Igra je spremna!";
+
+    //cisto za sad neka ostane ovako
+
+   // ui->stackedWidget->setCurrentWidget(ui->gamePage); // Prikazivanje stranice sa igrom
+}
+
 
 void MainWindow::startGame()
 {
@@ -100,7 +120,6 @@ void MainWindow::startGame()
         qDebug() << "Game started in mode:" << m_currentMode->getModeInfo();
     }
 }
-
 
 void MainWindow::updateTimerDisplay(QString time)
 {
@@ -213,9 +232,11 @@ void MainWindow::on_pushButton_host_cg_clicked(){
 
         //num of players
         if(ui->radioButton_1v1_cg->isChecked()){
-            m_settings.setNumOfPlayers(2);
+            m_settings.setNumOfPlayers(1);
+            m_lobbyWindow->setMaxPlayersPerTeam(1);
         }else if(ui->radioButton_2v2_cg->isChecked()){
-            m_settings.setNumOfPlayers(4);
+            m_settings.setNumOfPlayers(2);
+            m_lobbyWindow->setMaxPlayersPerTeam(2);
         }
 
         //mode
@@ -263,62 +284,63 @@ void MainWindow::on_pushButton_leave_lobby_clicked(){
         m_isHost = false;
     }
 
-    ui->stackedWidget->setCurrentWidget(ui->firstpage);
-    ui->line_code_cg->clear();
-    ui->line_username_cg->clear();
+    m_lobbyWindow->clearLobby();
     ui->line_code_jr->clear();
     ui->line_username_jr->clear();
-    ui->list_blueTeam_lobby->clear();
-    ui->list_redTeam_lobby->clear();
+    ui->line_code_cg->clear();
+    ui->line_username_cg->clear();
+
+    ui->stackedWidget->setCurrentWidget(ui->firstpage);
 }
 
 void MainWindow::on_pushButton_back_jr_clicked()
 {
-    ui->stackedWidget->setCurrentWidget(ui->firstpage);
     ui->line_code_jr->clear();
     ui->line_username_jr->clear();
+    ui->stackedWidget->setCurrentWidget(ui->firstpage);
+
 }
+
+void MainWindow::on_pushButton_back_cg_clicked()
+{
+    ui->line_code_cg->clear();
+    ui->line_username_cg->clear();
+    ui->stackedWidget->setCurrentWidget(ui->firstpage);
+
+}
+
 
 void MainWindow::on_pushButton_red_lobby_clicked()
 {
-    QString hUsername=getHostUsername();
-    QString username=getPlayerUsername();
-    //ako imamo ime igraca znaci zovemo iz jr
-    if (!username.isEmpty() && !containsString(ui->list_blueTeam_lobby, username) && !containsString(ui->list_redTeam_lobby, username)){
-        ui->list_redTeam_lobby->addItem(username);
-        ui->line_username_jr->clear();
-    }//ako nemamo ime igraca onda imamo hosta
-    else if(username.isEmpty() && !containsString(ui->list_blueTeam_lobby, hUsername) && !containsString(ui->list_redTeam_lobby, hUsername) ){
-        ui->list_redTeam_lobby->addItem(hUsername);
-        ui->line_username_cg->clear();
-    }
+    QString hostName=m_settings.username();
+    QString playerName = getPlayerUsername();
+    if (!playerName.isEmpty()) {
+        if(m_lobbyWindow->addPlayerToRedTeam(playerName))
+            ui->list_redTeam_lobby->addItem(playerName);
 
+    }
+    else{//onda je host
+        if(m_lobbyWindow->addPlayerToRedTeam(hostName)) //ako je dodat u listu, dodaj ga u listvidzet u lobiju
+            ui->list_redTeam_lobby->addItem(hostName);
+    }
 }
 
 void MainWindow::on_pushButton_blue_lobby_clicked()
 {
-    QString hUsername=getHostUsername();
-    QString username=getPlayerUsername();
-    //ako imamo ime igraca znaci zovemo iz jr
-    if (!username.isEmpty() && !containsString(ui->list_blueTeam_lobby, username) && !containsString(ui->list_redTeam_lobby, username)){
-        ui->list_blueTeam_lobby->addItem(username);
-        ui->line_username_jr->clear();
-    }//ako nemamo ime igraca onda imamo hosta
-    else if(username.isEmpty() && !containsString(ui->list_blueTeam_lobby, hUsername) && !containsString(ui->list_redTeam_lobby, hUsername) ){
-        ui->list_blueTeam_lobby->addItem(hUsername);
-        ui->line_username_cg->clear();
+    QString hostName=m_settings.username();
+    QString playerName = getPlayerUsername();
+
+    if (!playerName.isEmpty()) {
+        if(m_lobbyWindow->addPlayerToBlueTeam(playerName))
+            ui->list_blueTeam_lobby->addItem(playerName);
+
+    }
+    else{//onda je host
+        if(m_lobbyWindow->addPlayerToBlueTeam(hostName)) //ako je dodat u listu, dodaj ga u listvidzet u lobiju
+            ui->list_blueTeam_lobby->addItem(hostName);
     }
 }
 
-bool MainWindow::containsString(QListWidget* listWidget, const QString& searchString) {
-    for (int i = 0; i < listWidget->count(); ++i) {
-        QListWidgetItem* item = listWidget->item(i);
-        if (item->text() == searchString) {
-            return true; // Pronađen string
-        }
-    }
-    return false; // String nije pronađen
-}
 
 void MainWindow::on_pushButton_createCode_cg_clicked()
 {
@@ -335,15 +357,6 @@ void MainWindow::on_pushButton_createCode_cg_clicked()
 
     m_settings.setGeneratedKey(code);
     ui->line_code_cg->setText(code);
-    //qDebug() << code;
-    //qDebug() << m_settings.generatedCode();
-}
-
-void MainWindow::on_pushButton_back_cg_clicked()
-{
-    ui->stackedWidget->setCurrentWidget(ui->firstpage);
-    ui->line_code_cg->clear();
-    ui->line_username_cg->clear();
 }
 
 void MainWindow::openBestPlayers()
@@ -352,9 +365,7 @@ void MainWindow::openBestPlayers()
     dialog.exec();
 }
 
-QString MainWindow::getHostUsername() const {
-    return ui->line_username_cg->text();
-}
+
 QString MainWindow::getPlayerUsername() const {
     return ui->line_username_jr->text();
 }

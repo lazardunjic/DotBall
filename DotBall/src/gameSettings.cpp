@@ -12,9 +12,29 @@ GameSett::GameSett(QWidget *parent)
 
 }
 
+GameSett::GameSett(const GameSett &other)
+    : QDialog(other.parentWidget()), ui(new Ui::GameSett), musicOn(other.musicOn)
+{
+    ui->setupUi(this);
+}
 
 GameSett::~GameSett() {
     delete ui;
+}
+
+GameSett &GameSett::operator=(const GameSett &other)
+{
+    if (this == &other) {
+        return *this;
+    }
+
+    delete ui;
+
+    ui = new Ui::GameSett;
+    ui->setupUi(this);
+    musicOn = other.musicOn;
+
+    return *this;
 }
 
 int GameSett::getSoundIntensity() const {

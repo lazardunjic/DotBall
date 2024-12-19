@@ -36,6 +36,9 @@ public:
     QString generatedCode() const;
     int maxGoals() const;
     int timeLimit() const;
+
+    NewGameSettings& operator=(const NewGameSettings &other);
+    Mode* getMode() const;
 };
 
 #endif // NEWGAMESETTINGS_H

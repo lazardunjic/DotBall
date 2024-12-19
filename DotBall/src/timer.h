@@ -24,6 +24,9 @@ public:
     void start();
     QString getFormattedTime() const;
 
+
+    int getTime() const;
+
 private slots:
     void tick();
 

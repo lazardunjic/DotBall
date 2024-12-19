@@ -59,7 +59,7 @@ height: 50px;
 background: transparent;</string>
     </property>
     <property name="currentIndex">
-     <number>3</number>
+     <number>0</number>
     </property>
     <widget class="QWidget" name="createpage">
      <widget class="QLineEdit" name="line_username_cg">
@@ -602,7 +602,7 @@ border: none;</string>
       </property>
      </widget>
     </widget>
-    <widget class="QWidget" name="lobby">
+    <widget class="LobbyWindow" name="lobby">
      <property name="styleSheet">
       <string notr="true">background-image: url(:/images/lobby1.png);</string>
      </property>
@@ -727,6 +727,14 @@ border: none;</string>
    </widget>
   </widget>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>LobbyWindow</class>
+   <extends>QWidget</extends>
+   <header location="global">lobbywindow.h</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections/>
 </ui>
