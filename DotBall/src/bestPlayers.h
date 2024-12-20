@@ -32,5 +32,8 @@ private:
 
     QMultiMap<int, QString> m_players;
     void updateTable();
+    void populateWithTestData();
+    void saveToFile(const QString &filePath);
+    void loadFromFile(const QString &filePath);
 };
 #endif // BESTPLAYERS_H

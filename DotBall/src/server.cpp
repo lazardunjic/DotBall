@@ -125,4 +125,3 @@ void Server::sendCode(const QString &code){
     msg["code"] = code;
     broadcast(msg, nullptr);
 }
-

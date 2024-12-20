@@ -1,6 +1,10 @@
 #include "bestPlayers.h"
 #include "ui_bestPlayers.h"
 #include "QPainter"
+#include <QJsonArray>
+#include <QJsonObject>
+#include <QFile>
+#include <QJsonDocument>
 
 BestPlayers::BestPlayers(QWidget *parent) :
     QDialog(parent),
@@ -9,11 +13,20 @@ BestPlayers::BestPlayers(QWidget *parent) :
     ui->setupUi(this);
     setWindowTitle("Best Players");
 
+    ui->tableWidget_tabela->setColumnCount(3);
+    ui->tableWidget_tabela->setHorizontalHeaderLabels(QStringList() << "Rank"<< "Username" << "Wins");
+
+
     connect(ui->button_back, &QPushButton::clicked, this, &BestPlayers::onBackButtonClicked);
+    loadFromFile(QString("bestPlayers.json"));
+    updateTable();
+   // populateWithTestData();
+
 }
 
 BestPlayers::~BestPlayers()
 {
+    saveToFile(QString("bestPlayers.json"));
     delete ui;
 }
 
@@ -32,12 +45,12 @@ void BestPlayers::addPlayer(const Player &player)
 
     if(playerExists){
         auto currentWins = it.key();
-        m_players.erase(it);
+        m_players.erase(it); //proveriti
 
         m_players.insert(currentWins + 1, username);
     }
     else{
-        m_players.insert(0, username);
+        m_players.insert(1, username);
     }
     updateTable();
 }
@@ -48,14 +61,23 @@ void BestPlayers::updateTable()
 
     auto it = m_players.end(); // proveriti
     int rowCount = 0;
+    int rank=1;
+
+    if(m_players.isEmpty()){
+        return;
+    }
 
     do{
         --it;
         ui->tableWidget_tabela->insertRow(rowCount);
-        ui->tableWidget_tabela->setItem(rowCount, 0, new QTableWidgetItem(it.key()));
-        ui->tableWidget_tabela->setItem(rowCount, 0, new QTableWidgetItem(it.value()));
+        ui->tableWidget_tabela->setItem(rowCount, 0, new QTableWidgetItem(QString :: number(rank)));
+         ui->tableWidget_tabela->setItem(rowCount, 1, new QTableWidgetItem(it.value()));
+        ui->tableWidget_tabela->setItem(rowCount, 2, new QTableWidgetItem(QString :: number(it.key())));
+        ui->tableWidget_tabela->resizeColumnsToContents();
 
-        std::cout << it.key() << std::endl;
+        ++rank;
+
+        std::cout << it.key() << " " <<it.value().toStdString() <<  std::endl;
         ++rowCount;
     }while(it != m_players.begin() && rowCount < 10);
 
@@ -72,4 +94,50 @@ void BestPlayers::onBackButtonClicked()
 {
     close();
 }
+void BestPlayers :: loadFromFile(const QString &filePath)
+{
+    QFile file(filePath);
+    if(!file.exists()){
+        qDebug() << "JSON FILE DOES NOT EXIST, STARTING WITH EMPTY FILE";
+        return;
+    }
+    if(file.open(QIODevice ::ReadOnly)){
+        QByteArray jsonData=file.readAll();
+        file.close();
+
+        QJsonDocument jsonDoc= QJsonDocument:: fromJson(jsonData);
+        QJsonObject jsonObject=jsonDoc.object();
+
+        m_players.clear();
+        for(auto it=jsonObject.begin();it!=jsonObject.end();++it){
+
+            m_players.insert(it.value().toInt(),it.key());
+        }
+    }else{
+        qWarning() << "Could not open file";
+    }
+}
+void BestPlayers :: saveToFile(const QString &filePath){
+    QJsonObject jsonObject;
+    for(auto it=m_players.begin();it!=m_players.end();++it){
+        jsonObject.insert(it.value(),it.key());
+    }
+    QJsonDocument jsonDoc(jsonObject);
+    QFile file(filePath);
+    if(file.open(QIODevice:: WriteOnly)){
+        file.write(jsonDoc.toJson());
+        file.close();
+    }
+}
+//test primer
+void BestPlayers::populateWithTestData()
+{
+
+    addPlayer(Player(QString("Player5"),0,0));
+    addPlayer(Player(QString("Player2"),0,0));
+    addPlayer(Player(QString("Player5"),0,0));
+    addPlayer(Player(QString("Player3"),0,0));
+    updateTable();
+}
+
 

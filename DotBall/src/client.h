@@ -33,6 +33,7 @@ signals:
     void playerJoined(const QString &username);
     void playerLeft(const QString &username);
     void joinedStatusChanged(bool joined);
+    void lobbyUpdated();
 
 private:
     QTcpSocket *m_socket;

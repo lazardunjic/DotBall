@@ -1,4 +1,5 @@
 #include "client.h"
+#include "player.h"
 #include <QJsonDocument>
 #include <QDebug>
 
@@ -81,8 +82,28 @@ void Client::jsonReceived(const QJsonObject &doc) {
             emit joinedStatusChanged(m_joined);
             qDebug() << "Join failed:" << message;
         }
+
+    // }else if (messageType == "lobby_update") {
+    //     QJsonArray playersArray = doc["players"].toArray();
+    //     m_lobbyPlayers.clear();
+
+    //     for(const QJsonValue &value : playersArray) {
+    //         QJsonObject playerObject = value.toObject();
+    //         Player player;
+    //         player.username = playerObject["username"].toString();
+    //         player.team = playerObject["team"].toString();
+    //         m_lobbyPlayers.append(player);
+    //     }
+
+    //     QJsonObject settingsObject = doc["settings"].toObject();
+    //     m_gameSettings.mode = settingsObject["gameMode"].toString();
+    //     m_gameSettings.maxPlayers = settingsObject["maxPlayers"].toInt();
+
+    //     emit lobbyUpdated();
     }
 }
+
+
 
 void Client::onReadyRead(){
     QByteArray jsonData;

@@ -31,7 +31,6 @@ public slots:
     bool startServer(quint16 port);
     void stopServer();
     void sendCode(const QString &code);
-    //void broadcastGameCode(const QString &code);
 
 private slots:
     void broadcast(const QJsonObject &msg, Controller *exclude);

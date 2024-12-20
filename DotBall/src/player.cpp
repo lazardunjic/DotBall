@@ -6,7 +6,11 @@ Player::Player()
 {
 
 }
+Player::Player(QString username):
+    m_username(username)
+{
 
+}
 Player::Player(QString username, float radius, float shotRadius) :
     m_username(username), m_radius(radius), m_shotRadius(shotRadius)
 {
@@ -61,6 +65,10 @@ void Player::setPosition(const std::pair<float, float> &newPosition)
 void Player::setGameSett(const GameSett &newGameSett)
 {
     m_gameSett = newGameSett;
+}
+bool Player::operator==(const Player& other) const
+{
+    return m_username == other.m_username;
 }
 
 
