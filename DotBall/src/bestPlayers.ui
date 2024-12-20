@@ -35,6 +35,69 @@ background: transparent;
 
 </string>
    </property>
+   <column>
+    <property name="text">
+     <string>New Column</string>
+    </property>
+    <property name="background">
+     <color>
+      <red>52</red>
+      <green>101</green>
+      <blue>164</blue>
+     </color>
+    </property>
+    <property name="foreground">
+     <brush brushstyle="NoBrush">
+      <color alpha="255">
+       <red>52</red>
+       <green>101</green>
+       <blue>164</blue>
+      </color>
+     </brush>
+    </property>
+   </column>
+   <column>
+    <property name="text">
+     <string>New Column</string>
+    </property>
+    <property name="background">
+     <color>
+      <red>52</red>
+      <green>101</green>
+      <blue>164</blue>
+     </color>
+    </property>
+    <property name="foreground">
+     <brush brushstyle="NoBrush">
+      <color alpha="255">
+       <red>52</red>
+       <green>101</green>
+       <blue>164</blue>
+      </color>
+     </brush>
+    </property>
+   </column>
+   <column>
+    <property name="text">
+     <string>New Column</string>
+    </property>
+    <property name="background">
+     <color>
+      <red>52</red>
+      <green>101</green>
+      <blue>164</blue>
+     </color>
+    </property>
+    <property name="foreground">
+     <brush brushstyle="NoBrush">
+      <color alpha="255">
+       <red>52</red>
+       <green>101</green>
+       <blue>164</blue>
+      </color>
+     </brush>
+    </property>
+   </column>
   </widget>
   <widget class="QPushButton" name="button_back">
    <property name="geometry">
