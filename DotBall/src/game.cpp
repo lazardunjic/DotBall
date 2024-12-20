@@ -8,14 +8,35 @@ Game::Game(Ball& ball, std::pair<Team, Team>& teams) :
 }
 
 
-void Game::beginGame()
+void Game::playGame()
 {
+    while(!gameEnded()){
+
+        if(isGoal() == -1){
+            m_teams.first.increaseScore();
+            if(gameEnded()){
+                break;
+            }
+        }
+        else if(isGoal() == 1){
+            m_teams.second.increaseScore();
+            if(gameEnded()){
+                break;
+            }
+        }
+    }
 
 }
 
-void Game::endGame()
+bool Game::gameEnded()
 {
+    Mode* mode = m_settings.getMode();
 
+    if(mode){
+        return mode->isGameOver();
+    }
+
+    return false;
 };
 
 void Game::setBallHolder(const Team &newBallHolder)
@@ -23,22 +44,12 @@ void Game::setBallHolder(const Team &newBallHolder)
     ballHolder = newBallHolder;
 }
 
-void Game::kickOff()
-{
-
-}
-
-void Game::keyCallback()
-{
-
-}
-
 std::pair<int, int> Game::getCurrentResult()
 {
-    return std::make_pair(m_teams.first.goalNum(), m_teams.second.goalNum());
+    return std::make_pair(m_teams.first.getGoalNum(), m_teams.second.getGoalNum());
 }
 
-// bool Game::isGoal()
-// {
+int Game::isGoal()//vraca -1 ako je gol postigao 1 tim, 1 ako je gol postigao tim 2 a 0 inace
+{
 
-// }
+}

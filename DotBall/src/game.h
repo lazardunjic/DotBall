@@ -3,6 +3,7 @@
 
 #include "ball.h"
 #include "team.h"
+#include "newGameSettings.h"
 
 class Game
 {
@@ -10,13 +11,11 @@ public:
     Game(Ball & ball, std::pair<Team,Team> & teams);//NewGameSettings settings);
     ~Game();
 
-    void beginGame();
-    void endGame();
+    void playGame();
+    bool gameEnded();
     void setBallHolder(const Team &newBallHolder);
-    void kickOff();
-    void keyCallback();
     std::pair<int,int> getCurrentResult();
-    bool isGoal();
+    int isGoal();
     //void updateBestPlayers(BestPlayers bp); to implement;
 
 
@@ -26,8 +25,7 @@ private:
     Ball& m_ball;
     std::pair<Team, Team>& m_teams;
     Team ballHolder;
-    //NewGameSettings m_settings; to implement
-
+    NewGameSettings m_settings;
 };
 
 #endif // GAME_H

@@ -70,6 +70,11 @@ NewGameSettings &NewGameSettings::operator=(const NewGameSettings &other)
     return *this;
 }
 
+Mode*NewGameSettings::getMode() const
+{
+    return m_mode.get();
+}
+
 NewGameSettings::NewGameSettings() {}
 
 NewGameSettings::NewGameSettings(const QString &username, int numOfPlayers, const QString &generatedCode, int maxGoals, int timeLimit) :

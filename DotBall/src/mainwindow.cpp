@@ -241,7 +241,7 @@ void MainWindow::on_pushButton_host_cg_clicked()
 
 void MainWindow::on_pushButton_leave_lobby_clicked(){
 
-    m_lobbyWindow->clearLobby();
+   // m_lobbyWindow->clearLobby();
     ui->line_code_jr->clear();
     ui->line_username_jr->clear();
     ui->line_code_cg->clear();
