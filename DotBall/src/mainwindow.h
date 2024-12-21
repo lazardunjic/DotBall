@@ -37,19 +37,21 @@ private slots:
     void openHelpWindow();
     void openNewGameWindow();
     void backToMainMenu();
-    void on_pushButton_back_cg_clicked();
-    void on_pushButton_join_jr_clicked();
-    void on_pushButton_back_jr_clicked();
-    void on_pushButton_host_cg_clicked();
-    void on_pushButton_leave_lobby_clicked();
-    void on_pushButton_red_lobby_clicked();
-    void on_pushButton_blue_lobby_clicked();
-    void on_pushButton_createCode_cg_clicked();
     void handleMusicToggle(bool musicOn);
     void adjustSoundVolume(int intensity);
     void handleGameOver();
     void updateTimerDisplay(QString time);
     void onGameReady();
+    void handleRedLobbyClicked();
+    void handleBlueLobbyClicked();
+    void handleJoinRoomClicked();
+    void handleCreateCodeClicked();
+    void handleJoinBackClicked();
+    void handleCreateBackClicked();
+    void handleHostClicked();
+    void handleLeaveLobbyClicked();
+
+
 
 
 private:

@@ -47,6 +47,14 @@ void MainWindow::setUpConnections() {
     connect(ui->pushButton_help_mw,&QPushButton::clicked,this,&MainWindow::openHelpWindow);
     connect(ui->pushButton_newGame_mw, &QPushButton::clicked, this, &MainWindow::openNewGameWindow);
     connect(ui->pushButton_joinGame_mw, &QPushButton::clicked, this, &MainWindow::openJoinGame);
+    connect(ui->pushButton_red_lobby, &QPushButton::clicked, this, &MainWindow::handleRedLobbyClicked);
+    connect(ui->pushButton_blue_lobby, &QPushButton::clicked, this, &MainWindow::handleBlueLobbyClicked);
+    connect(ui->pushButton_createCode_cg, &QPushButton::clicked, this, &MainWindow::handleCreateCodeClicked);
+    connect(ui->pushButton_join_jr, &QPushButton::clicked, this, &MainWindow::handleJoinRoomClicked);
+    connect(ui->pushButton_back_jr, &QPushButton::clicked, this, &MainWindow::handleJoinBackClicked);
+    connect(ui->pushButton_back_cg, &QPushButton::clicked, this, &MainWindow::handleCreateBackClicked);
+    connect(ui->pushButton_host_cg, &QPushButton::clicked, this, &MainWindow::handleHostClicked);
+    connect(ui->pushButton_leave_lobby,&QPushButton::clicked,this,&MainWindow::handleLeaveLobbyClicked);
     connect(m_timer, &Timer::timeUpdated, this, &MainWindow::updateTimerDisplay);
     connect(m_timer, &Timer::timeOver, this, &MainWindow::handleGameOver);
     connect(m_lobbyWindow, &LobbyWindow::gameReady, this, &MainWindow::onGameReady);
@@ -167,7 +175,7 @@ void MainWindow::openJoinGame() {
 
 }
 
-void MainWindow::on_pushButton_join_jr_clicked()
+void MainWindow::handleJoinRoomClicked()
 {
 
          if(ui->line_username_jr->text().isEmpty()){
@@ -192,7 +200,7 @@ void MainWindow::on_pushButton_join_jr_clicked()
 
 }
 
-void MainWindow::on_pushButton_host_cg_clicked()
+void MainWindow::handleHostClicked()
 {
     ui->stackedWidget->setCurrentWidget(ui->lobby);
 
@@ -239,9 +247,8 @@ void MainWindow::on_pushButton_host_cg_clicked()
 
 }
 
-void MainWindow::on_pushButton_leave_lobby_clicked(){
+void MainWindow::handleLeaveLobbyClicked(){
 
-   // m_lobbyWindow->clearLobby();
     ui->line_code_jr->clear();
     ui->line_username_jr->clear();
     ui->line_code_cg->clear();
@@ -251,7 +258,7 @@ void MainWindow::on_pushButton_leave_lobby_clicked(){
 
 }
 
-void MainWindow::on_pushButton_back_jr_clicked()
+void MainWindow::handleJoinBackClicked()
 {
     ui->line_code_jr->clear();
     ui->line_username_jr->clear();
@@ -259,7 +266,7 @@ void MainWindow::on_pushButton_back_jr_clicked()
 
 }
 
-void MainWindow::on_pushButton_back_cg_clicked()
+void MainWindow::handleCreateBackClicked()
 {
     ui->line_code_cg->clear();
     ui->line_username_cg->clear();
@@ -268,7 +275,7 @@ void MainWindow::on_pushButton_back_cg_clicked()
 }
 
 
-void MainWindow::on_pushButton_red_lobby_clicked()
+void MainWindow::handleRedLobbyClicked()
 {
     QString hostName=m_settings.username();
     QString playerName = getPlayerUsername();
@@ -283,7 +290,7 @@ void MainWindow::on_pushButton_red_lobby_clicked()
     }
 }
 
-void MainWindow::on_pushButton_blue_lobby_clicked()
+void MainWindow::handleBlueLobbyClicked()
 {
     QString hostName=m_settings.username();
     QString playerName = getPlayerUsername();
@@ -300,7 +307,7 @@ void MainWindow::on_pushButton_blue_lobby_clicked()
 }
 
 
-void MainWindow::on_pushButton_createCode_cg_clicked()
+void MainWindow::handleCreateCodeClicked()
 {
     QString code;
     QString allowedChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuwxyz";
