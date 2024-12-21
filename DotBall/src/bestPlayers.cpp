@@ -13,14 +13,14 @@ BestPlayers::BestPlayers(QWidget *parent) :
     ui->setupUi(this);
     setWindowTitle("Best Players");
 
-    ui->tableWidget_tabela->setColumnCount(3);
-    ui->tableWidget_tabela->setHorizontalHeaderLabels(QStringList() << "Rank"<< "Username" << "Wins");
-
+    ui->tableWidget_tabela->setColumnCount(2);
+    ui->tableWidget_tabela->setHorizontalHeaderLabels(QStringList()<< "Username" << "Wins");
+    ui->tableWidget_tabela->setVerticalHeaderLabels(QStringList() << " ");
 
     connect(ui->button_back, &QPushButton::clicked, this, &BestPlayers::onBackButtonClicked);
     loadFromFile(QString("bestPlayers.json"));
     updateTable();
-   // populateWithTestData();
+    populateWithTestData();
 
 }
 
@@ -61,7 +61,6 @@ void BestPlayers::updateTable()
 
     auto it = m_players.end(); // proveriti
     int rowCount = 0;
-    int rank=1;
 
     if(m_players.isEmpty()){
         return;
@@ -70,12 +69,10 @@ void BestPlayers::updateTable()
     do{
         --it;
         ui->tableWidget_tabela->insertRow(rowCount);
-        ui->tableWidget_tabela->setItem(rowCount, 0, new QTableWidgetItem(QString :: number(rank)));
-         ui->tableWidget_tabela->setItem(rowCount, 1, new QTableWidgetItem(it.value()));
-        ui->tableWidget_tabela->setItem(rowCount, 2, new QTableWidgetItem(QString :: number(it.key())));
+         ui->tableWidget_tabela->setItem(rowCount, 0, new QTableWidgetItem(it.value()));
+        ui->tableWidget_tabela->setItem(rowCount, 1, new QTableWidgetItem(QString :: number(it.key())));
         ui->tableWidget_tabela->resizeColumnsToContents();
 
-        ++rank;
 
         std::cout << it.key() << " " <<it.value().toStdString() <<  std::endl;
         ++rowCount;
@@ -133,10 +130,10 @@ void BestPlayers :: saveToFile(const QString &filePath){
 void BestPlayers::populateWithTestData()
 {
 
-    addPlayer(Player(QString("Player5"),0,0));
-    addPlayer(Player(QString("Player2"),0,0));
-    addPlayer(Player(QString("Player5"),0,0));
-    addPlayer(Player(QString("Player3"),0,0));
+    addPlayer(Player(QString("Player5")));
+    addPlayer(Player(QString("Player2")));
+    addPlayer(Player(QString("Player5")));
+    addPlayer(Player(QString("Player3")));
     updateTable();
 }
 
