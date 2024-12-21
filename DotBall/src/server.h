@@ -1,10 +1,51 @@
 #ifndef SERVER_H
 #define SERVER_H
 
-class Server
+#include "controller.h"
+#include "newGameSettings.h"
+
+#include <QTcpServer>
+#include <QTcpSocket>
+#include <QHostAddress>
+#include <QDebug>
+#include <QObject>
+#include <QJsonObject>
+#include <QJsonDocument>
+
+class Server : public QTcpServer
 {
+    Q_OBJECT
+    Q_DISABLE_COPY(Server)
+
 public:
-    Server();
+    explicit Server(QObject *parent = nullptr);
+    ~Server();
+
+protected:
+    void incomingConnection(qintptr socketDescriptor) override;
+
+signals:
+    void logMessage(const QString &msg);
+
+public slots:
+    bool startServer(quint16 port);
+    void stopServer();
+    void sendCode(const QString &code);
+
+private slots:
+    void broadcast(const QJsonObject &msg, Controller *exclude);
+    void jsonReceived(Controller *sender, const QJsonObject &doc);
+    void userDisconnected(Controller *sender);
+    void userError(Controller *sender);
+
+private:
+    void dataReceived(Controller *sender, const QJsonObject &doc);
+    void sendJson(Controller *dest, const QJsonObject &msg);
+    void sendGameCodeToClient();
+
+    QVector<Controller *> m_clients;
+    NewGameSettings m_settings;
+    bool m_isRunning = false;
 };
 
 #endif // SERVER_H

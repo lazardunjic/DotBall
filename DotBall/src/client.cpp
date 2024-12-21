@@ -1,3 +1,135 @@
 #include "client.h"
+#include "player.h"
+#include <QJsonDocument>
+#include <QDebug>
 
-Client::Client() {}
+Client::Client(QObject *parent) : QObject(parent) {
+    m_socket = new QTcpSocket(this);
+    m_joined = false;
+
+    connect(m_socket, &QTcpSocket::connected, this, &Client::connectedToServer);
+    connect(m_socket, &QTcpSocket::disconnected, this, &Client::disconnectedFromServer);
+    connect(m_socket, &QTcpSocket::readyRead, this, &Client::onReadyRead);
+    connect(m_socket, &QAbstractSocket::errorOccurred, this, &Client::error);
+    connect(m_socket, &QTcpSocket::disconnected, this, [this]()->void{m_joined = false;});
+}
+
+Client::~Client() {
+    disconnectFromServer();
+}
+
+void Client::connectToServer(const QHostAddress &address, int port) {
+    m_socket->connectToHost(address, port);
+    if (!m_socket->waitForConnected(3000)) {
+        emit joinError("Unable to connect to server. Server might not be running.");
+        return;
+    }
+
+    qDebug() << "Successfully connected to server.";
+    emit connectedToServer();
+}
+
+void Client::disconnectFromServer() {
+    if (m_socket->isOpen()) {
+        QByteArray disconnectMessage = "Disconnecting...";
+        m_socket->write(disconnectMessage);
+        m_socket->flush();
+
+        m_socket->disconnectFromHost();
+
+        if (m_socket->state() != QAbstractSocket::UnconnectedState) {
+            m_socket->waitForDisconnected();
+        }
+
+        m_socket->close();
+        qDebug() << "Disconnected from server.";
+    }
+}
+
+void Client::error(QAbstractSocket::SocketError socketError) {
+    qDebug() << "Socket error occurred:" << socketError;
+}
+
+void Client::joinGame(const QString &username, const QString &code){
+    if (m_socket->state() == QAbstractSocket::ConnectedState) {
+        QDataStream clientStream(m_socket);
+        clientStream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
+        QJsonObject message;
+        message[QStringLiteral("type")] = QStringLiteral("join");
+        message[QStringLiteral("username")] = username;
+        message[QStringLiteral("code")] = code;
+        clientStream << QJsonDocument(message).toJson(QJsonDocument::Compact);
+    }
+}
+
+void Client::sendData(const QJsonObject &data){
+    //TODO: salje podatke na server
+}
+
+void Client::jsonReceived(const QJsonObject &doc) {
+    QString messageType = doc["type"].toString();
+    if (messageType == "join_status") {
+        QString status = doc["status"].toString();
+        QString message = doc["message"].toString();
+
+        if (status == "accepted") {
+            m_joined = true;
+            emit joinedStatusChanged(m_joined);
+            qDebug() << "Join successful:" << message;
+
+        } else if (status == "rejected") {
+            m_joined = false;
+            emit joinedStatusChanged(m_joined);
+            qDebug() << "Join failed:" << message;
+        }
+
+    // }else if (messageType == "lobby_update") {
+    //     QJsonArray playersArray = doc["players"].toArray();
+    //     m_lobbyPlayers.clear();
+
+    //     for(const QJsonValue &value : playersArray) {
+    //         QJsonObject playerObject = value.toObject();
+    //         Player player;
+    //         player.username = playerObject["username"].toString();
+    //         player.team = playerObject["team"].toString();
+    //         m_lobbyPlayers.append(player);
+    //     }
+
+    //     QJsonObject settingsObject = doc["settings"].toObject();
+    //     m_gameSettings.mode = settingsObject["gameMode"].toString();
+    //     m_gameSettings.maxPlayers = settingsObject["maxPlayers"].toInt();
+
+    //     emit lobbyUpdated();
+    }
+}
+
+
+
+void Client::onReadyRead(){
+    QByteArray jsonData;
+    QDataStream socketStream(m_socket);
+    socketStream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
+    for (;;) {
+        socketStream.startTransaction();
+        socketStream >> jsonData;
+
+        if (socketStream.commitTransaction()) {
+            QJsonParseError parseError;
+            const QJsonDocument jsonDoc = QJsonDocument::fromJson(jsonData, &parseError);
+            if (parseError.error == QJsonParseError::NoError) {
+                if (jsonDoc.isObject())
+                    jsonReceived(jsonDoc.object());
+            }
+            // citaj jos datoteka ako ima
+        } else {
+            //neuspelo citanje
+            break;
+        }
+    }
+}
+
+bool Client::getJoinedStatus(){
+    return m_joined;
+}
+
+

@@ -1,10 +1,45 @@
 #ifndef CLIENT_H
 #define CLIENT_H
 
-class Client
-{
+#include <QObject>
+#include <QTcpSocket>
+#include <QJsonObject>
+
+class Client : public QObject {
+    Q_OBJECT
+    Q_DISABLE_COPY(Client)
+
 public:
-    Client();
+    explicit Client(QObject *parent = nullptr);
+    ~Client();
+    bool getJoinedStatus();
+
+public slots:
+    void connectToServer(const QHostAddress &address, int port);
+    void disconnectFromServer();
+    void joinGame(const QString &username, const QString &code);
+    void sendData(const QJsonObject &data); //salje podatke na server
+    void error(QAbstractSocket::SocketError socketError);
+
+private slots:
+    void onReadyRead(); //ako ima podataka za preuzimanje, preuzima ih
+
+signals:
+    void connectedToServer();
+    void disconnectedFromServer();
+    void joined();
+    void joinError(const QString &msg);
+    void dataReceived(const QString &sender); //client prima podatke, izvuci podatke iz jsona i proslediti client-u da azurira, nije potpun potpis, TODO: DORADITI
+    void playerJoined(const QString &username);
+    void playerLeft(const QString &username);
+    void joinedStatusChanged(bool joined);
+    void lobbyUpdated();
+
+private:
+    QTcpSocket *m_socket;
+    bool m_joined;
+    void jsonReceived(const QJsonObject &doc); //obrada podataka sa servera
 };
 
 #endif // CLIENT_H
+

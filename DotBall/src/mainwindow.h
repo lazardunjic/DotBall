@@ -4,11 +4,15 @@
 #include <QMainWindow>
 #include <QWidget>
 #include <QListWidget>
+#include "client.h"
+#include "newGameSettings.h"
+#include "server.h"
 #include <QMediaPlayer>
 #include "newGameSettings.h"
 #include "timer.h"
 #include "goalLimit.h"
 #include "lobbywindow.h"
+
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -29,6 +33,10 @@ public:
 
 protected:
     void paintEvent(QPaintEvent *event) override; // Deklaracija paintEvent funkcije
+
+public slots:
+    void start_server(quint16 port);
+
 private slots:
 
     void openGameSettings();
@@ -54,6 +62,15 @@ private slots:
 
 
 
+    //server client deo
+    void attemptConnection();
+    void connectedToServer();
+    bool attemptJoin(const QString &username, const QString &code);
+    void joinedIn(const QString &username);
+    void joinFailed(const QString &reason);
+    void disconnectedFromServer();
+    void playerLeft(const QString &username);
+
 private:
     Ui::MainWindow *ui;
     NewGameSettings m_settings;
@@ -66,5 +83,9 @@ private:
     void setUpAudio();
     void setUpConnections();
 
+    Server *m_server;
+    Client *m_client;
+    bool m_isHost;
+    bool m_isClient;
 };
 #endif // MAINWINDOW_H

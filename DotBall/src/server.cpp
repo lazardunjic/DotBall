@@ -1,3 +1,127 @@
 #include "server.h"
+#include "controller.h"
+#include "newGameSettings.h"
 
-Server::Server() {}
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QJsonValue>
+#include <QTimer>
+
+Server::Server(QObject *parent)
+    : QTcpServer(parent)
+{
+
+}
+
+Server::~Server()
+{
+    stopServer();
+}
+
+void Server::incomingConnection(qintptr socketDescriptor) {
+
+    Controller *worker = new Controller(this);
+    if (!worker->setSocketDescriptor(socketDescriptor)) {
+        worker->deleteLater();
+        return;
+    }
+
+    connect(worker, &Controller::clientDisconnected, this, std::bind(&Server::userDisconnected, this, worker));
+    connect(worker, &Controller::error, this, std::bind(&Server::userError, this, worker));
+    connect(worker, &Controller::jsonReceived, this, std::bind(&Server::jsonReceived, this, worker, std::placeholders::_1));
+    connect(worker, &Controller::logMessage, this, &Server::logMessage);
+
+    m_clients.append(worker);
+    emit logMessage(QStringLiteral("New client Connected"));
+}
+
+void Server::sendJson(Controller *destination, const QJsonObject &message) {
+    Q_ASSERT(destination);
+    destination->sendJson(message);
+}
+
+void Server::broadcast(const QJsonObject &message, Controller *exclude) {
+    for (Controller *worker : m_clients) {
+        if (worker == exclude)
+            continue;
+        sendJson(worker, message);
+    }
+}
+
+void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
+    Q_ASSERT(sender);
+
+    QString messageType = json["type"].toString();
+
+    if (messageType == "join") {
+        QString username = json["username"].toString();
+        QString receivedCode = json["code"].toString();
+
+        QString hostCode = m_settings.generatedCode();
+        qDebug() << "Host code:" << hostCode << ", Received code:" << receivedCode;
+
+        QJsonObject response;
+
+        if (hostCode == receivedCode) {
+            response["type"] = "join_status";
+            response["status"] = "accepted";
+            response["message"] = "Successfully joined the game!";
+            sender->setUsername(username);
+        } else {
+            response["type"] = "join_status";
+            response["status"] = "rejected";
+            response["message"] = "Invalid game code.";
+        }
+
+        sendJson(sender, response);
+    }
+}
+
+void Server::userDisconnected(Controller *sender) {
+
+    m_clients.removeAll(sender);
+    sender->deleteLater();
+}
+
+void Server::userError(Controller *sender)
+{
+    Q_UNUSED(sender)
+    emit logMessage(QString("Error: "));
+}
+
+bool Server::startServer(quint16 port){
+    if (!this->listen(QHostAddress::Any, port)) {
+        qDebug() << "Error: Unable to start server on port" << port;
+        return false;
+    }
+    qDebug() << "Server started on port" << port;
+    m_isRunning = true;
+
+    return true;
+}
+
+void Server::stopServer(){
+    if (m_isRunning) {
+        for (Controller *worker : qAsConst(m_clients)) {
+            worker->disconnect();
+            worker->deleteLater();
+        }
+        m_clients.clear();
+
+        this->close();
+        m_isRunning = false;
+
+        qDebug() << "Server stopped.";
+    } else {
+        return;
+    }
+}
+
+void Server::sendCode(const QString &code){
+    m_settings.setGeneratedKey(code);
+
+    QJsonObject msg;
+    msg["type"] = "code_update";
+    msg["code"] = code;
+    broadcast(msg, nullptr);
+}

@@ -35,6 +35,9 @@ background: transparent;
 
 </string>
    </property>
+   <attribute name="verticalHeaderHighlightSections">
+    <bool>true</bool>
+   </attribute>
    <column>
     <property name="text">
      <string>New Column</string>

@@ -46,20 +46,20 @@ set(PROJECT_SOURCES
         src/bestPlayers.cpp
         src/bestPlayers.ui
 
-
         src/help.h
         src/help.cpp
         src/help.ui
-
-
 
         src/game.h src/game.cpp
         src/host.h src/host.cpp
         src/newGameSettings.h src/newGameSettings.cpp
         src/timer.h src/timer.cpp
         src/goalLimit.h src/goalLimit.cpp
+
         src/server.h src/server.cpp
         src/client.h src/client.cpp
+        src/controller.h src/controller.cpp
+
         src/lobbywindow.cpp
 
 )
@@ -69,7 +69,6 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
         resources.qrc
-
     )
 # Define target properties for Android with Qt 6 as:
 #    set_property(TARGET DotBall APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR
