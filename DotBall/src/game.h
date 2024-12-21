@@ -5,6 +5,7 @@
 #include "field.h"
 #include "team.h"
 #include "newGameSettings.h"
+#include <QTimer>
 
 enum Goal{
     FIRST_TEAM_SCORED,
@@ -42,7 +43,7 @@ private:
     QList<PlayerNode*> m_players;
     std::pair<Team*, Team*> m_teams;
     Team* m_ballHolder;
-
+    QTimer *m_timer = nullptr;
     NewGameSettings m_settings;
 };
 
