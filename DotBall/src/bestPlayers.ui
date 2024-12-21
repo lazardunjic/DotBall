@@ -20,9 +20,9 @@ background-position:center</string>
   <widget class="QTableWidget" name="tableWidget_tabela">
    <property name="geometry">
     <rect>
-     <x>60</x>
+     <x>100</x>
      <y>60</y>
-     <width>381</width>
+     <width>301</width>
      <height>321</height>
     </rect>
    </property>
@@ -35,6 +35,9 @@ background: transparent;
 
 </string>
    </property>
+   <attribute name="verticalHeaderHighlightSections">
+    <bool>true</bool>
+   </attribute>
    <column>
     <property name="text">
      <string>New Column</string>

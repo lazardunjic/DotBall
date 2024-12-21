@@ -80,6 +80,14 @@ void MainWindow::setUpConnections() {
     connect(ui->pushButton_help_mw,&QPushButton::clicked,this,&MainWindow::openHelpWindow);
     connect(ui->pushButton_newGame_mw, &QPushButton::clicked, this, &MainWindow::openNewGameWindow);
     connect(ui->pushButton_joinGame_mw, &QPushButton::clicked, this, &MainWindow::openJoinGame);
+    connect(ui->pushButton_red_lobby, &QPushButton::clicked, this, &MainWindow::handleRedLobbyClicked);
+    connect(ui->pushButton_blue_lobby, &QPushButton::clicked, this, &MainWindow::handleBlueLobbyClicked);
+    connect(ui->pushButton_createCode_cg, &QPushButton::clicked, this, &MainWindow::handleCreateCodeClicked);
+    connect(ui->pushButton_join_jr, &QPushButton::clicked, this, &MainWindow::handleJoinRoomClicked);
+    connect(ui->pushButton_back_jr, &QPushButton::clicked, this, &MainWindow::handleJoinBackClicked);
+    connect(ui->pushButton_back_cg, &QPushButton::clicked, this, &MainWindow::handleCreateBackClicked);
+    connect(ui->pushButton_host_cg, &QPushButton::clicked, this, &MainWindow::handleHostClicked);
+    connect(ui->pushButton_leave_lobby,&QPushButton::clicked,this,&MainWindow::handleLeaveLobbyClicked);
     connect(m_timer, &Timer::timeUpdated, this, &MainWindow::updateTimerDisplay);
     connect(m_timer, &Timer::timeOver, this, &MainWindow::handleGameOver);
     connect(m_lobbyWindow, &LobbyWindow::gameReady, this, &MainWindow::onGameReady);
@@ -200,7 +208,8 @@ void MainWindow::openJoinGame() {
 
 }
 
-void MainWindow::on_pushButton_join_jr_clicked() {
+
+void MainWindow::handleJoinRoomClicked(){
 
     if(!ui->line_username_jr->text().isEmpty() && !ui->line_code_jr->text().isEmpty()){
         attemptConnection();
@@ -224,9 +233,12 @@ void MainWindow::on_pushButton_join_jr_clicked() {
 
 }
 
-void MainWindow::on_pushButton_host_cg_clicked(){
-    //validacija podataka
-    if(!ui->line_username_cg->text().isEmpty() && !ui->line_code_cg->text().isEmpty()){
+void MainWindow::handleHostClicked()
+{
+    ui->stackedWidget->setCurrentWidget(ui->lobby);
+
+     //validacija podataka
+     if(!ui->line_username_cg->text().isEmpty() && !ui->line_code_cg->text().isEmpty()){
         m_settings.setUsername(ui->line_username_cg->text());
         m_settings.setGeneratedKey(ui->line_code_cg->text());
 
@@ -276,7 +288,7 @@ void MainWindow::on_pushButton_host_cg_clicked(){
      }
 }
 
-void MainWindow::on_pushButton_leave_lobby_clicked(){
+void MainWindow::handleLeaveLobbyClicked(){
 
     if(m_isHost && m_server){
         qDebug() << "Host left the game.";
@@ -284,7 +296,6 @@ void MainWindow::on_pushButton_leave_lobby_clicked(){
         m_isHost = false;
     }
 
-    m_lobbyWindow->clearLobby();
     ui->line_code_jr->clear();
     ui->line_username_jr->clear();
     ui->line_code_cg->clear();
@@ -293,7 +304,7 @@ void MainWindow::on_pushButton_leave_lobby_clicked(){
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
 }
 
-void MainWindow::on_pushButton_back_jr_clicked()
+void MainWindow::handleJoinBackClicked()
 {
     ui->line_code_jr->clear();
     ui->line_username_jr->clear();
@@ -301,7 +312,7 @@ void MainWindow::on_pushButton_back_jr_clicked()
 
 }
 
-void MainWindow::on_pushButton_back_cg_clicked()
+void MainWindow::handleCreateBackClicked()
 {
     ui->line_code_cg->clear();
     ui->line_username_cg->clear();
@@ -310,7 +321,7 @@ void MainWindow::on_pushButton_back_cg_clicked()
 }
 
 
-void MainWindow::on_pushButton_red_lobby_clicked()
+void MainWindow::handleRedLobbyClicked()
 {
     QString hostName=m_settings.username();
     QString playerName = getPlayerUsername();
@@ -325,7 +336,7 @@ void MainWindow::on_pushButton_red_lobby_clicked()
     }
 }
 
-void MainWindow::on_pushButton_blue_lobby_clicked()
+void MainWindow::handleBlueLobbyClicked()
 {
     QString hostName=m_settings.username();
     QString playerName = getPlayerUsername();
@@ -342,7 +353,7 @@ void MainWindow::on_pushButton_blue_lobby_clicked()
 }
 
 
-void MainWindow::on_pushButton_createCode_cg_clicked()
+void MainWindow::handleCreateCodeClicked()
 {
     QString code;
     QString allowedChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuwxyz";
@@ -384,8 +395,6 @@ void MainWindow::start_server(quint16 port){
 }
 
 
-//server - TODO: razmotriti izmestanje u drugu klasu
-
 void MainWindow::attemptConnection(){
     const QString username = ui->line_username_jr->text();
     const QString code = ui->line_code_jr->text();
@@ -394,10 +403,9 @@ void MainWindow::attemptConnection(){
 
     if(attemptJoin(username, code)){
         joinedIn(username);
-        //dodavanje na listu igraca dodati u ovoj liniji, potom se prelazi u lobby
         ui->stackedWidget->setCurrentWidget(ui->lobby);
 
-    }else{ //ako validacija ne uspe, prekini konekciju
+    }else{
         m_client->disconnectFromServer();
         return;
     }
@@ -435,18 +443,6 @@ void MainWindow::playerLeft(const QString &username){
     m_client->disconnectFromServer();
     qDebug() << "Player " << username << " left the game.";
 }
-
-//bool isUsernameTaken(const QList<Player>& players, const QString& username) {
-    // Pretraga po QList koristeći std::find_if i lambda funkciju
-    //auto it = std::find_if(players.begin(), players.end(), [&username](const Player& player) {
-    //    return player.username == username;
-    //});
-
-    //return it != players.end(); // Ako je našao, vraća true, inače false
-//}
-
-void MainWindow::messageReceived(const QString &sender, const QString &text){} //izvrsava se saki put kada se primi nova poruka od servera
-void MainWindow::sendMessage(){} //salje poruku na server
 
 
 

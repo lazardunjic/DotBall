@@ -50,8 +50,8 @@ bool LobbyWindow::addPlayerToBlueTeam(const QString& playerName)
 void LobbyWindow::clearLobby()
 {
 
-  //  m_redTeamList.clear();
-   // m_blueTeamList.clear();
+    m_redTeamList.clear();
+    m_blueTeamList.clear();
 
 
 }
