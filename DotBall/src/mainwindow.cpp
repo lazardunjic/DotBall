@@ -54,12 +54,13 @@ MainWindow::MainWindow(QWidget *parent)
     setUpAudio();
     setUpConnections();
 
-
     m_lobbyWindow = qobject_cast<LobbyWindow*>(ui->lobby);
 
     if (!m_lobbyWindow) {
         qDebug() << "Failed to cast QWidget to LobbyWindow";
     }
+    m_server->setLobbyWindow(m_lobbyWindow);
+    m_client->setLobbyWindow(m_lobbyWindow);
 
 }
 
@@ -91,6 +92,8 @@ void MainWindow::setUpConnections() {
     connect(m_timer, &Timer::timeUpdated, this, &MainWindow::updateTimerDisplay);
     connect(m_timer, &Timer::timeOver, this, &MainWindow::handleGameOver);
     connect(m_lobbyWindow, &LobbyWindow::gameReady, this, &MainWindow::onGameReady);
+    connect(m_lobbyWindow, &LobbyWindow::lobbyChanged, this, &MainWindow::onLobbyChanged);
+
 
 }
 
@@ -383,6 +386,20 @@ QString MainWindow::getPlayerUsername() const {
 
 QString MainWindow::getGameCode() const {
     return ui->line_code_cg->text();
+}
+
+void MainWindow::onLobbyChanged() {
+
+    ui->list_redTeam_lobby->clear();
+    ui->list_blueTeam_lobby->clear();
+
+    for (const Player &player : m_lobbyWindow->getRedTeam()) {
+        ui->list_redTeam_lobby->addItem(player.username());
+    }
+
+    for (const Player &player : m_lobbyWindow->getBlueTeam()) {
+        ui->list_blueTeam_lobby->addItem(player.username());
+    }
 }
 
 void MainWindow::start_server(quint16 port){

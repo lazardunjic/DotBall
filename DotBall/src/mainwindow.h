@@ -58,7 +58,7 @@ private slots:
     void handleCreateBackClicked();
     void handleHostClicked();
     void handleLeaveLobbyClicked();
-
+    void onLobbyChanged();
 
 
 

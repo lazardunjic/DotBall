@@ -1,10 +1,10 @@
 #include "server.h"
 #include "controller.h"
 #include "newGameSettings.h"
-
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QJsonValue>
+#include <QJsonArray>
 #include <QTimer>
 
 Server::Server(QObject *parent)
@@ -116,6 +116,37 @@ void Server::stopServer(){
         return;
     }
 }
+
+void Server::setLobbyWindow(LobbyWindow *lobbyWindow) {
+    m_lobbyWindow = lobbyWindow;
+}
+
+
+void Server::updateLobby() {
+    QJsonObject lobbyState;
+    QJsonArray redTeamArray, blueTeamArray;
+
+
+
+    for (const Player &player : m_lobbyWindow->getRedTeam()) {
+        QJsonObject playerObject;
+        playerObject["username"] = player.username();
+        redTeamArray.append(playerObject);
+    }
+
+    for (const Player &player : m_lobbyWindow->getBlueTeam()) {
+        QJsonObject playerObject;
+        playerObject["username"] = player.username();
+        blueTeamArray.append(playerObject);
+    }
+
+    lobbyState["type"] = "lobby_update";
+    lobbyState["red_team"] = redTeamArray;
+    lobbyState["blue_team"] = blueTeamArray;
+
+    broadcast(lobbyState, nullptr);
+}
+
 
 void Server::sendCode(const QString &code){
     m_settings.setGeneratedKey(code);

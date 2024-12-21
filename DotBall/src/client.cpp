@@ -1,7 +1,9 @@
 #include "client.h"
 #include "player.h"
 #include <QJsonDocument>
+#include <QJsonArray>
 #include <QDebug>
+
 
 Client::Client(QObject *parent) : QObject(parent) {
     m_socket = new QTcpSocket(this);
@@ -19,6 +21,7 @@ Client::~Client() {
 }
 
 void Client::connectToServer(const QHostAddress &address, int port) {
+
     m_socket->connectToHost(address, port);
     if (!m_socket->waitForConnected(3000)) {
         emit joinError("Unable to connect to server. Server might not be running.");
@@ -65,9 +68,13 @@ void Client::joinGame(const QString &username, const QString &code){
 void Client::sendData(const QJsonObject &data){
     //TODO: salje podatke na server
 }
+void Client::setLobbyWindow(LobbyWindow *lobbyWindow) {
+    m_lobbyWindow = lobbyWindow;
+}
 
 void Client::jsonReceived(const QJsonObject &doc) {
     QString messageType = doc["type"].toString();
+
     if (messageType == "join_status") {
         QString status = doc["status"].toString();
         QString message = doc["message"].toString();
@@ -82,27 +89,30 @@ void Client::jsonReceived(const QJsonObject &doc) {
             emit joinedStatusChanged(m_joined);
             qDebug() << "Join failed:" << message;
         }
+    }
+    else if (messageType == "lobby_update") {
+        QJsonArray redTeamArray = doc["red_team"].toArray();
+        QJsonArray blueTeamArray = doc["blue_team"].toArray();
 
-    // }else if (messageType == "lobby_update") {
-    //     QJsonArray playersArray = doc["players"].toArray();
-    //     m_lobbyPlayers.clear();
+        QList<Player> redTeam;
+        QList<Player> blueTeam;
 
-    //     for(const QJsonValue &value : playersArray) {
-    //         QJsonObject playerObject = value.toObject();
-    //         Player player;
-    //         player.username = playerObject["username"].toString();
-    //         player.team = playerObject["team"].toString();
-    //         m_lobbyPlayers.append(player);
-    //     }
+        for (const QJsonValue &value : redTeamArray) {
+            QJsonObject playerObject = value.toObject();
+            redTeam.append(Player(playerObject["username"].toString()));
+        }
 
-    //     QJsonObject settingsObject = doc["settings"].toObject();
-    //     m_gameSettings.mode = settingsObject["gameMode"].toString();
-    //     m_gameSettings.maxPlayers = settingsObject["maxPlayers"].toInt();
+        for (const QJsonValue &value : blueTeamArray) {
+            QJsonObject playerObject = value.toObject();
+            blueTeam.append(Player(playerObject["username"].toString()));
+        }
 
-    //     emit lobbyUpdated();
+        // Ažuriraj LobbyWindow
+        if (m_lobbyWindow) {
+            m_lobbyWindow->updateLobbyFromServer(redTeam, blueTeam);
+        }
     }
 }
-
 
 
 void Client::onReadyRead(){
@@ -133,3 +143,10 @@ bool Client::getJoinedStatus(){
 }
 
 
+void Client::addPlayerToTeam(const QString &team, const QString &username) {
+    QJsonObject request;
+    request["type"] = "add_player";
+    request["team"] = team;
+    request["username"] = username;
+    sendData(request);
+}

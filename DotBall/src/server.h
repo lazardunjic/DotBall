@@ -3,6 +3,9 @@
 
 #include "controller.h"
 #include "newGameSettings.h"
+#include "player.h"
+#include "lobbywindow.h"
+
 
 #include <QTcpServer>
 #include <QTcpSocket>
@@ -11,7 +14,6 @@
 #include <QObject>
 #include <QJsonObject>
 #include <QJsonDocument>
-
 class Server : public QTcpServer
 {
     Q_OBJECT
@@ -20,6 +22,8 @@ class Server : public QTcpServer
 public:
     explicit Server(QObject *parent = nullptr);
     ~Server();
+    void setLobbyWindow(LobbyWindow *lobbyWindow);
+
 
 protected:
     void incomingConnection(qintptr socketDescriptor) override;
@@ -42,10 +46,14 @@ private:
     void dataReceived(Controller *sender, const QJsonObject &doc);
     void sendJson(Controller *dest, const QJsonObject &msg);
     void sendGameCodeToClient();
+    void updateLobby();
+
 
     QVector<Controller *> m_clients;
     NewGameSettings m_settings;
     bool m_isRunning = false;
+    LobbyWindow *m_lobbyWindow;
+
 };
 
 #endif // SERVER_H

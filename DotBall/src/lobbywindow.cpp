@@ -56,6 +56,14 @@ void LobbyWindow::clearLobby()
 
 }
 
+void LobbyWindow::updateLobbyFromServer(const QList<Player> &redTeam, const QList<Player> &blueTeam) {
+    m_redTeamList = redTeam;
+    m_blueTeamList = blueTeam;
+
+    emit lobbyChanged();
+}
+
+
 bool LobbyWindow::containsString(QListWidget* listWidget, const QString& searchString)
 {
     for (int i = 0; i < listWidget->count(); ++i) {

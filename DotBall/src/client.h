@@ -5,6 +5,7 @@
 #include <QTcpSocket>
 #include <QJsonObject>
 
+#include "lobbywindow.h"
 class Client : public QObject {
     Q_OBJECT
     Q_DISABLE_COPY(Client)
@@ -13,6 +14,7 @@ public:
     explicit Client(QObject *parent = nullptr);
     ~Client();
     bool getJoinedStatus();
+    void setLobbyWindow(LobbyWindow *lobbyWindow);
 
 public slots:
     void connectToServer(const QHostAddress &address, int port);
@@ -39,6 +41,9 @@ private:
     QTcpSocket *m_socket;
     bool m_joined;
     void jsonReceived(const QJsonObject &doc); //obrada podataka sa servera
+    void addPlayerToTeam(const QString &team, const QString &username);
+    LobbyWindow *m_lobbyWindow;
+
 };
 
 #endif // CLIENT_H
