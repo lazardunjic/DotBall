@@ -1,5 +1,4 @@
 #include "controller.h"
-#include "server.h"
 
 #include <QDataStream>
 #include <QJsonDocument>

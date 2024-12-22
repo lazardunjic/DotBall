@@ -65,9 +65,19 @@ void Client::joinGame(const QString &username, const QString &code){
     }
 }
 
-void Client::sendData(const QJsonObject &data){
-    //TODO: salje podatke na server
+void Client::sendData(const QJsonObject &data, const QString &type){
+    if (data.isEmpty())
+        return;
+
+    QDataStream clientStream(m_socket);
+    clientStream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
+    QJsonObject msg;
+    msg["type"] = type;
+    msg["text"] = data;
+
+    clientStream << QJsonDocument(msg).toJson(QJsonDocument::Compact);
 }
+
 void Client::setLobbyWindow(LobbyWindow *lobbyWindow) {
     m_lobbyWindow = lobbyWindow;
 }
@@ -89,8 +99,8 @@ void Client::jsonReceived(const QJsonObject &doc) {
             emit joinedStatusChanged(m_joined);
             qDebug() << "Join failed:" << message;
         }
-    }
-    else if (messageType == "lobby_update") {
+
+    }else if (messageType == "lobby_update") {
         QJsonArray redTeamArray = doc["red_team"].toArray();
         QJsonArray blueTeamArray = doc["blue_team"].toArray();
 
@@ -113,7 +123,6 @@ void Client::jsonReceived(const QJsonObject &doc) {
         }
     }
 }
-
 
 void Client::onReadyRead(){
     QByteArray jsonData;
@@ -142,11 +151,11 @@ bool Client::getJoinedStatus(){
     return m_joined;
 }
 
-
 void Client::addPlayerToTeam(const QString &team, const QString &username) {
     QJsonObject request;
     request["type"] = "add_player";
     request["team"] = team;
     request["username"] = username;
-    sendData(request);
+
+    sendData(request, "add_player");
 }

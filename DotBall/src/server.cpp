@@ -74,6 +74,28 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
         }
 
         sendJson(sender, response);
+
+    }else if(messageType == "add_player") {
+        QString team = json["team"].toString();
+        QString username = json["username"].toString();
+
+        bool success = false;
+        if (team == "red") {
+            success = m_lobbyWindow->addPlayerToRedTeam(username);
+        } else if (team == "blue") {
+            success = m_lobbyWindow->addPlayerToBlueTeam(username);
+        }
+
+        QJsonObject response;
+        response["type"] = "add_player_status";
+        response["status"] = success ? "success" : "failure";
+        response["message"] = success ? "Player added successfully." : "Failed to add player.";
+
+        sendJson(sender, response);
+
+        if (success) {
+            updateLobby();
+        }
     }
 }
 
@@ -121,12 +143,9 @@ void Server::setLobbyWindow(LobbyWindow *lobbyWindow) {
     m_lobbyWindow = lobbyWindow;
 }
 
-
 void Server::updateLobby() {
     QJsonObject lobbyState;
     QJsonArray redTeamArray, blueTeamArray;
-
-
 
     for (const Player &player : m_lobbyWindow->getRedTeam()) {
         QJsonObject playerObject;
@@ -147,12 +166,12 @@ void Server::updateLobby() {
     broadcast(lobbyState, nullptr);
 }
 
-
 void Server::sendCode(const QString &code){
     m_settings.setGeneratedKey(code);
 
     QJsonObject msg;
     msg["type"] = "code_update";
     msg["code"] = code;
+
     broadcast(msg, nullptr);
 }

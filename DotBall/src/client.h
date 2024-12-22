@@ -20,7 +20,7 @@ public slots:
     void connectToServer(const QHostAddress &address, int port);
     void disconnectFromServer();
     void joinGame(const QString &username, const QString &code);
-    void sendData(const QJsonObject &data); //salje podatke na server
+    void sendData(const QJsonObject &data, const QString &type);
     void error(QAbstractSocket::SocketError socketError);
 
 private slots:

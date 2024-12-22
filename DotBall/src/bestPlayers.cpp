@@ -20,7 +20,7 @@ BestPlayers::BestPlayers(QWidget *parent) :
     connect(ui->button_back, &QPushButton::clicked, this, &BestPlayers::onBackButtonClicked);
     loadFromFile(QString("bestPlayers.json"));
     updateTable();
-    populateWithTestData();
+    //populateWithTestData();
 
 }
 

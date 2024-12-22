@@ -10,7 +10,6 @@ LobbyWindow::LobbyWindow(QWidget *parent)
 void LobbyWindow::setMaxPlayersPerTeam(int maxPlayers)
 {
     m_maxPlayersPerTeam = maxPlayers;
-
 }
 
 bool LobbyWindow::addPlayerToRedTeam(const QString& playerName)
@@ -22,15 +21,19 @@ bool LobbyWindow::addPlayerToRedTeam(const QString& playerName)
         m_redTeamList.append(newPlayer); // Dodaj u crveni tim
             added=true; //dodato je i vracam info u main da bi list widget dodao
 
-        }
+    }
 
-        if (m_redTeamList.size() == m_maxPlayersPerTeam && m_blueTeamList.size() == m_maxPlayersPerTeam) {
-            emit gameReady();//ako su liste pune saljem signal da igra moze da pocne
+    if (m_redTeamList.size() == m_maxPlayersPerTeam && m_blueTeamList.size() == m_maxPlayersPerTeam) {
+        emit gameReady();//ako su liste pune saljem signal da igra moze da pocne
 
-        }
+    }
+
+    if(added)
+        emit lobbyChanged();
+
     return added;
-
 }
+
 bool LobbyWindow::addPlayerToBlueTeam(const QString& playerName)
 {
     Player newPlayer(playerName);
@@ -44,6 +47,9 @@ bool LobbyWindow::addPlayerToBlueTeam(const QString& playerName)
         emit gameReady();
     }
 
+    if(added)
+        emit lobbyChanged();
+
     return added;
 }
 
@@ -52,7 +58,6 @@ void LobbyWindow::clearLobby()
 
     m_redTeamList.clear();
     m_blueTeamList.clear();
-
 
 }
 

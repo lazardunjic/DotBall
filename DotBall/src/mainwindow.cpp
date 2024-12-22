@@ -32,25 +32,6 @@ MainWindow::MainWindow(QWidget *parent)
     ui->setupUi(this);
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
 
-
-    connect(ui->pushButton_settings_mw,&QPushButton::clicked,this,&MainWindow::openGameSettings);
-    connect(ui->pushButton_bestPlayers_mw, &QPushButton::clicked, this, &MainWindow::openBestPlayers);
-    connect(ui->pushButton_help_mw,&QPushButton::clicked,this,&MainWindow::openHelpWindow);
-    connect(ui->pushButton_newGame_mw, &QPushButton::clicked, this, &MainWindow::openNewGameWindow);
-    connect(ui->pushButton_joinGame_mw, &QPushButton::clicked, this, &MainWindow::openJoinGame);
-
-    //server
-    connect(m_client, &Client::connectedToServer, this, &MainWindow::connectedToServer);
-    //connect(m_client, &Client::joined, this, &MainWindow::joinedIn);
-    connect(m_client, &Client::joinError, this, &MainWindow::joinFailed);
-    //connect(m_client, &Client::dataReceived, this, &MainWindow::messageReceived);
-    connect(m_client, &Client::disconnectedFromServer, this, &MainWindow::disconnectedFromServer);
-    //connect(m_client, &Client::error, this, &MainWindow::error);
-    connect(m_client, &Client::playerJoined, this, &MainWindow::joinedIn);
-    connect(m_client, &Client::playerLeft, this, &MainWindow::playerLeft);
-    //connect(ui->pushButton_join_jr, &QPushButton::clicked, this, &MainWindow::attemptJoin);
-
-
     setUpAudio();
     setUpConnections();
 
@@ -94,7 +75,12 @@ void MainWindow::setUpConnections() {
     connect(m_lobbyWindow, &LobbyWindow::gameReady, this, &MainWindow::onGameReady);
     connect(m_lobbyWindow, &LobbyWindow::lobbyChanged, this, &MainWindow::onLobbyChanged);
 
-
+    //server
+    connect(m_client, &Client::connectedToServer, this, &MainWindow::connectedToServer);
+    connect(m_client, &Client::joinError, this, &MainWindow::joinFailed);
+    connect(m_client, &Client::disconnectedFromServer, this, &MainWindow::disconnectedFromServer);
+    connect(m_client, &Client::playerJoined, this, &MainWindow::joinedIn);
+    connect(m_client, &Client::playerLeft, this, &MainWindow::playerLeft);
 }
 
 void MainWindow::onGameReady()
@@ -143,8 +129,6 @@ void MainWindow::handleGameOver()
     QMessageBox::information(this, "Game Over", "Time is up!");
     ui->stackedWidget->setCurrentWidget(ui->firstpage); // Vraća korisnika na glavni meni
 }
-
-
 
 void MainWindow::openHelpWindow(){
     Help helpWindow(this);
