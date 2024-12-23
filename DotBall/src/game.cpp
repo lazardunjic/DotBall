@@ -18,45 +18,39 @@ Game::Game(): QGraphicsView(){
 
     // Vestacki primer za proveru
     Player* player1 = new Player();
-    PlayerNode* playerNode1 = new PlayerNode(nullptr, player1, QColor(71, 156, 252), m_field);
-
-    playerNode1->setPos(m_field->width()/4 - playerNode1->rect().width()/2, m_field->height()/2 - playerNode1->rect().height()/2);
-
-    playerNode1->setAllowedArea(m_field->fullField());
-    //playerNode1->setDissalowedLine(m_field->middleLine());
-    //playerNode1->setDissalowedCircle(m_field->middleCircle());
-    playerNode1->setShotCircle(m_field);
-
     Player* player2 = new Player();
-    PlayerNode* playerNode2 = new PlayerNode(nullptr, player2, QColor(255, 78, 78), m_field);
+
 
     std::list<Player*> team1 = {player1};
     std::list<Player*> team2 = {player2};
-    m_teams.first = new Team(team1);
-    m_teams.second = new Team(team2);
+    m_teams.first = new Team(team1, QColor(71, 156, 252));
+    m_teams.second = new Team(team2, QColor(255, 78, 78));
 
-    playerNode2->setPos(3*m_field->width()/4 - 1.5 * playerNode2->rect().width(), m_field->height()/2 - playerNode2->rect().height()/2);
+    m_teams.first->generateNodes(m_field, m_ball);
+    m_teams.second->generateNodes(m_field, m_ball);
 
-    playerNode2->setAllowedArea(m_field->fullField());
-    playerNode2->setDissalowedLine(m_field->middleLine());
-    playerNode2->setDissalowedCircle(m_field->middleCircle());
-    playerNode2->setShotCircle(m_field);
+    m_teams.first->setStartingPos(m_field->firstTeamStartingPos());
+    m_teams.second->setStartingPos(m_field->secondTeamStartingPos());
 
-    m_field->addPlayer(playerNode1);
-    m_field->addPlayer(playerNode2);
+    m_teams.first->generateShootCircles(m_field);
+    m_teams.second->generateShootCircles(m_field);
 
-    playerNode1->setFlag(QGraphicsItem::ItemIsFocusable);
-    playerNode1->setFocus();
+    addPlayers();
+
+
+    PlayerNode* player = m_teams.first->player();
+
+    player->setFlag(QGraphicsItem::ItemIsFocusable);
+    player->setFocus();
 
     setFixedSize(1260, 730);
     setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
 
-    m_players.append(playerNode1);
-    m_players.append(playerNode2);
+
     //ovde se zavrsava primer
 
-    playerNode1->setBall(m_ball);
+
 
     m_timer = new QTimer();
     m_timer->setInterval(15);
@@ -88,6 +82,7 @@ void Game::playGame()
                 m_ball->setSlowDownFactor(0.86);
 
 
+
                 QTimer::singleShot(1000, this, [this](){
                     m_ball->setSlowDownFactor(0.99);
                     setBeginingPositions();
@@ -105,7 +100,9 @@ void Game::playGame()
             if(!procesingSecondTeamGoal){
                 procesingSecondTeamGoal = true;
 
+
                 QTimer::singleShot(1000, this, [this](){
+
                     m_ball->setSlowDownFactor(0.99);
                     setBeginingPositions();
                     m_teams.second->increaseScore();
@@ -155,6 +152,18 @@ void Game::setBeginingPositions()
 {
     m_ball->setPos(m_field->width()/2 - m_ball->rect().width()/2, m_field->height()/2 - m_ball->rect().height()/2);
     m_ball->setSpeed({0,0});
+    m_teams.first->setStartingPos(m_field->firstTeamStartingPos());
+    m_teams.second->setStartingPos(m_field->secondTeamStartingPos());
+}
+
+void Game::addPlayers()
+{
+    for(auto player : m_teams.first->playerNodes()){
+        m_field->addItem(player);
+    }
+    for(auto player : m_teams.second->playerNodes()){
+        m_field->addItem(player);
+    }
 }
 
 std::pair<int, int> Game::getCurrentResult()

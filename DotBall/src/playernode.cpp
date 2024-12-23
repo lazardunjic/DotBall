@@ -8,16 +8,17 @@
 #include <QGraphicsRectItem>
 
 
-PlayerNode::PlayerNode(QGraphicsItem *parent, Player* player, QColor color, QGraphicsScene* field, QGraphicsPolygonItem* allowedArea, BallNode* ball)
+PlayerNode::PlayerNode(QGraphicsItem *parent, Player* player, QColor color, float width, float height, QGraphicsPolygonItem* allowedArea, BallNode* ball)
     :QObject(),QGraphicsEllipseItem(parent), m_player(player), m_allowedArea(allowedArea), m_ball(ball)
 {
-
-    setRect(0,0,field->width()/20, field->width()/20);
+    qDebug() << width << " " << height;
+    setRect(0,0, width, height);
     QBrush brush(color);
     setBrush(brush);
     QPen pen(Qt::black);
     pen.setWidth(1);
     setPen(pen);
+
 
     m_timer = new QTimer();
     m_timer->setInterval(15);

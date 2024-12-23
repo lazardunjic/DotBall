@@ -15,6 +15,13 @@ Field::Field(QObject* parent) : QGraphicsScene(parent)
     addItem(m_middleDot);
     addItem(m_middleCircle);
 
+    m_playerWidth = (float)width()/20;
+    m_playerHeight = (float)width()/20;
+
+    m_firstTeamStartingPos = {QPointF(width()/5 - m_playerWidth/2, height()/2 - m_playerHeight/2),  QPointF(2*width()/5 - m_playerWidth/2, height()/2 - m_playerHeight/2)};
+    m_secondTeamStartingPos = {QPointF(4*width()/5 - m_playerWidth/2, height()/2 - m_playerHeight/2),  QPointF(3*width()/5 - m_playerWidth/2, height()/2 - m_playerHeight/2)};
+
+
     QPixmap pixmap(":/images/pitch.png");
     setBackgroundBrush(QBrush(pixmap));
 }
@@ -91,6 +98,26 @@ void Field::generatePolygon(int penWidth)
 
     m_fullField = new QGraphicsPolygonItem(polygon);
     m_fullField->setOpacity(0);
+}
+
+QList<QPointF> Field::secondTeamStartingPos() const
+{
+    return m_secondTeamStartingPos;
+}
+
+QList<QPointF> Field::firstTeamStartingPos() const
+{
+    return m_firstTeamStartingPos;
+}
+
+float Field::playerHeight() const
+{
+    return m_playerHeight;
+}
+
+float Field::playerWidth() const
+{
+    return m_playerWidth;
 }
 
 QList<QPointF> Field::goalPosts() const

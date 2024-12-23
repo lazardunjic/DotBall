@@ -11,8 +11,8 @@ class PlayerNode : public QObject, public QGraphicsEllipseItem
 {
     Q_OBJECT
 public:
-    PlayerNode(QGraphicsItem * parent = nullptr, Player* player = nullptr, QColor color = QColor(0,0,0), QGraphicsScene* field=nullptr,
-               QGraphicsPolygonItem* allowedArea = nullptr, BallNode* ball = nullptr);
+    PlayerNode(QGraphicsItem * parent = nullptr, Player* player = nullptr, QColor color = QColor(0,0,0), float width = 100,
+               float height = 100, QGraphicsPolygonItem* allowedArea = nullptr, BallNode* ball = nullptr);
     ~PlayerNode();
 
     void setAllowedArea(QGraphicsPolygonItem *newAllowedArea);

@@ -25,6 +25,14 @@ public:
     QGraphicsEllipseItem *middleDot() const;
     QList<QPointF> goalPosts() const;
 
+    float playerWidth() const;
+
+    float playerHeight() const;
+
+    QList<QPointF> firstTeamStartingPos() const;
+
+    QList<QPointF> secondTeamStartingPos() const;
+
 private:
     void generateField();
     void generatePolygon(int penWidth);
@@ -40,6 +48,11 @@ private:
     QGraphicsRectItem* m_goalRight;
     QGraphicsPolygonItem* m_fullField;
     QList<QPointF> m_goalPosts;
+    float m_playerWidth = 100;
+    float m_playerHeight = 100;
+    QList<QPointF> m_firstTeamStartingPos = {{0,0},{0,0}};
+    QList<QPointF> m_secondTeamStartingPos = {{0,0},{0,0}};
+
 
 
 

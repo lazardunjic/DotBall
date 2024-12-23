@@ -25,6 +25,7 @@ public:
     void kickOff();
 
 
+
 protected:
     void closeEvent(QCloseEvent *event) override;
     void playGame();
@@ -33,6 +34,7 @@ protected:
     std::pair<int,int> getCurrentResult();
     Goal isGoal();
     void setBeginingPositions();
+    void addPlayers();
     //void updateBestPlayers(BestPlayers bp); to implement;
 
 
@@ -40,7 +42,6 @@ private:
 
     Field* m_field;
     BallNode* m_ball;
-    QList<PlayerNode*> m_players;
     std::pair<Team*, Team*> m_teams;
     Team* m_ballHolder;
     QTimer *m_timer = nullptr;
