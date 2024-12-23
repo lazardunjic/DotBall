@@ -103,7 +103,12 @@ void BallNode::setSpeed(const QVector2D &newSpeed)
 
 void BallNode::slowDown()
 {
-    m_speed *= 0.99;
+    m_speed *= m_slowDownFactor;
+}
+
+void BallNode::setSlowDownFactor(float newSlowDownFactor)
+{
+    m_slowDownFactor = newSlowDownFactor;
 }
 
 float BallNode::getMoveFactor() const

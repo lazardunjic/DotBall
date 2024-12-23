@@ -32,6 +32,8 @@ public:
     float getMoveFactor() const;
     Direction closestEdgeDirection();
 
+    void setSlowDownFactor(float newSlowDownFactor);
+
 private:
     void calculateEdges();
     float distanceToEdge(Edge edge, int i);
@@ -47,6 +49,7 @@ private:
     QTimer* m_timer = nullptr;
     QPointF m_oldPos;
     float moveFactor = 1.8;
+    float m_slowDownFactor = 0.99;
     QGraphicsPolygonItem* m_allowedArea;
     QList<Edge> m_areaEdges;
     QList<QPointF> m_goalPosts;

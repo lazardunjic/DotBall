@@ -82,12 +82,15 @@ void Game::playGame()
 
 
         if(isGoal() == FIRST_TEAM_SCORED){
-            setBeginingPositions();
             static bool procesingFirstTeamGoal = false;
             if(!procesingFirstTeamGoal){
                 procesingFirstTeamGoal = true;
+                m_ball->setSlowDownFactor(0.86);
 
-                QTimer::singleShot(1000, [this](){
+
+                QTimer::singleShot(1000, this, [this](){
+                    m_ball->setSlowDownFactor(0.99);
+                    setBeginingPositions();
                     m_teams.first->increaseScore();
                     procesingFirstTeamGoal = false;
                     setBallHolder(m_teams.second);
@@ -96,12 +99,15 @@ void Game::playGame()
             qDebug() << "Gool prvi tim";
         }
         else if(isGoal() == SECOND_TEAM_SCORED){
-            setBeginingPositions();
             static bool procesingSecondTeamGoal = false;
+            m_ball->setSlowDownFactor(0.86);
+
             if(!procesingSecondTeamGoal){
                 procesingSecondTeamGoal = true;
 
-                QTimer::singleShot(1000, [this](){
+                QTimer::singleShot(1000, this, [this](){
+                    m_ball->setSlowDownFactor(0.99);
+                    setBeginingPositions();
                     m_teams.second->increaseScore();
                     procesingSecondTeamGoal = false;
                     setBallHolder(m_teams.first);
@@ -147,8 +153,8 @@ Goal Game::isGoal()
 
 void Game::setBeginingPositions()
 {
-    m_ball->setPos(m_field->width()/2 + 1, m_field->height()/2 + 1);
-    m_ball->setSpeed({0,0}); // TODO staviti loptu na centar
+    m_ball->setPos(m_field->width()/2 - m_ball->rect().width()/2, m_field->height()/2 - m_ball->rect().height()/2);
+    m_ball->setSpeed({0,0});
 }
 
 std::pair<int, int> Game::getCurrentResult()
