@@ -21,6 +21,10 @@ Field::Field(QObject* parent) : QGraphicsScene(parent)
     m_firstTeamStartingPos = {QPointF(width()/5 - m_playerWidth/2, height()/2 - m_playerHeight/2),  QPointF(2*width()/5 - m_playerWidth/2, height()/2 - m_playerHeight/2)};
     m_secondTeamStartingPos = {QPointF(4*width()/5 - m_playerWidth/2, height()/2 - m_playerHeight/2),  QPointF(3*width()/5 - m_playerWidth/2, height()/2 - m_playerHeight/2)};
 
+    addItem(m_teamLeftLabel);
+    addItem(m_teamRightLabel);
+    addItem(m_scoreLabel);
+    addItem(m_timerLabel);
 
     QPixmap pixmap(":/images/pitch.png");
     setBackgroundBrush(QBrush(pixmap));
@@ -65,6 +69,16 @@ void Field::generateField()
     m_goalRight = new QGraphicsRectItem(0,0,width()/18, 2*height()/7);
     m_goalRight->setPen(pen);
     m_goalRight->setPos(11*width()/12, height()/2 - m_goalLeft->rect().height()/2);
+
+    m_teamLeftLabel = new QGraphicsTextItem("Team Blue");
+    m_teamRightLabel = new QGraphicsTextItem("Team Red");
+    m_scoreLabel = new QGraphicsTextItem("0 - 0");
+    m_timerLabel = new QGraphicsTextItem("00:00");
+
+    m_teamLeftLabel->setPos(width() / 4 - m_teamLeftLabel->boundingRect().width() / 2, 10);
+    m_teamRightLabel->setPos(3 * width() / 4 - m_teamRightLabel->boundingRect().width() / 2, 10);
+    m_scoreLabel->setPos(width() / 2 - m_scoreLabel->boundingRect().width() / 2, 10);
+    m_timerLabel->setPos(width() / 2 - m_timerLabel->boundingRect().width() / 2, 40);
 
 
     generatePolygon(pen.width());

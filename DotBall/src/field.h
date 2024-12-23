@@ -53,6 +53,10 @@ private:
     QList<QPointF> m_firstTeamStartingPos = {{0,0},{0,0}};
     QList<QPointF> m_secondTeamStartingPos = {{0,0},{0,0}};
 
+    QGraphicsTextItem *m_teamLeftLabel;
+    QGraphicsTextItem *m_teamRightLabel;
+    QGraphicsTextItem* m_scoreLabel;
+    QGraphicsTextItem* m_timerLabel;
 
 
 
