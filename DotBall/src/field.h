@@ -40,6 +40,10 @@ private:
     QGraphicsRectItem* m_goalRight;
     QGraphicsPolygonItem* m_fullField;
     QList<QPointF> m_goalPosts;
+    QGraphicsTextItem *m_teamLeftLabel;
+    QGraphicsTextItem *m_teamRightLabel;
+    QGraphicsTextItem* m_scoreLabel;
+    QGraphicsTextItem* m_timerLabel;
 
 
 
