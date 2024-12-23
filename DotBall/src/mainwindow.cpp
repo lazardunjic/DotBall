@@ -303,7 +303,7 @@ void MainWindow::on_pushButton_blue_lobby_clicked()
 void MainWindow::on_pushButton_createCode_cg_clicked()
 {
     QString code;
-    QString allowedChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuwxyz";
+    QString allowedChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
     // Dužina generisanog koda
     const int codeLength = 6;

@@ -1,4 +1,6 @@
 #include "newGameSettings.h"
+#include "timer.h"
+#include "goalLimit.h"
 
 void NewGameSettings::setUsername(const QString &newUsername)
 {
