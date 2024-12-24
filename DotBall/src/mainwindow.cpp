@@ -40,6 +40,7 @@ MainWindow::MainWindow(QWidget *parent)
     if (!m_lobbyWindow) {
         qDebug() << "Failed to cast QWidget to LobbyWindow";
     }
+
     m_server->setLobbyWindow(m_lobbyWindow);
     m_client->setLobbyWindow(m_lobbyWindow);
 
@@ -72,13 +73,16 @@ void MainWindow::setUpConnections() {
     connect(ui->pushButton_leave_lobby,&QPushButton::clicked,this,&MainWindow::handleLeaveLobbyClicked);
     connect(m_timer, &Timer::timeUpdated, this, &MainWindow::updateTimerDisplay);
     connect(m_timer, &Timer::timeOver, this, &MainWindow::handleGameOver);
+
     connect(m_lobbyWindow, &LobbyWindow::gameReady, this, &MainWindow::onGameReady);
+
     connect(m_lobbyWindow, &LobbyWindow::lobbyChanged, this, &MainWindow::onLobbyChanged);
 
     //server
     connect(m_client, &Client::connectedToServer, this, &MainWindow::connectedToServer);
     connect(m_client, &Client::joinError, this, &MainWindow::joinFailed);
     connect(m_client, &Client::disconnectedFromServer, this, &MainWindow::disconnectedFromServer);
+    connect(m_client, &Client::hostLeft, this, &MainWindow::onHostLeft);
     connect(m_client, &Client::playerJoined, this, &MainWindow::joinedIn);
     connect(m_client, &Client::playerLeft, this, &MainWindow::playerLeft);
 }
@@ -171,15 +175,17 @@ void MainWindow::paintEvent(QPaintEvent *event)
         QPixmap backgroundLobby(":/images/lobby1.png");
         painter.drawPixmap(ui->createpage->geometry(), backgroundLobby);
     }
-
 }
+
 void MainWindow::handleMusicToggle(bool musicOn) {
     musicOn ? player->play() : player->pause();
 
 }
+
 void MainWindow::adjustSoundVolume(int intensity) {
     audioOutput->setVolume(static_cast<qreal>(intensity) / 100.0);
 }
+
 void MainWindow::openGameSettings() {
     GameSett dialog(this);
 
@@ -192,7 +198,6 @@ void MainWindow::openGameSettings() {
 void MainWindow::openJoinGame() {
 
     ui->stackedWidget->setCurrentWidget(ui->joinpage); // Prikazuje stranicu "joinpage"
-
 }
 
 
@@ -224,9 +229,10 @@ void MainWindow::handleHostClicked()
 {
     ui->stackedWidget->setCurrentWidget(ui->lobby);
 
-     //validacija podataka
      if(!ui->line_username_cg->text().isEmpty() && !ui->line_code_cg->text().isEmpty()){
-        m_settings.setUsername(ui->line_username_cg->text());
+
+        QString hostUsername = ui->line_username_cg->text();
+        m_settings.setUsername(hostUsername);
         m_settings.setGeneratedKey(ui->line_code_cg->text());
 
         //num of players
@@ -241,16 +247,11 @@ void MainWindow::handleHostClicked()
         //mode
         if(ui->radioButton_goals_cg->isChecked()){
             m_settings.setGoalLimitMode(ui->spinBox_goals_cg->value());
-        }
-
-        if(ui->radioButton_timer_cg->isChecked()){
+        }else if(ui->radioButton_timer_cg->isChecked()){
             m_settings.setTimerMode(ui->spinBox_time_cg->value());
         }
 
-        //startuje server u pozadini
         start_server(2049);
-
-        //host indikator
         m_isHost = true;
 
         ui->stackedWidget->setCurrentWidget(ui->lobby);
@@ -279,16 +280,23 @@ void MainWindow::handleLeaveLobbyClicked(){
 
     if(m_isHost && m_server){
         qDebug() << "Host left the game.";
+        m_server->notifyHostLeft();
         m_server->stopServer();
         m_isHost = false;
+        ui->line_code_cg->clear();
+        ui->line_username_cg->clear();
+
+        ui->stackedWidget->setCurrentWidget(ui->firstpage);
+    }else{
+        QString username = ui->line_username_jr->text();
+        playerLeft(username);
+        ui->line_code_jr->clear();
+        ui->line_username_jr->clear();
+
+        ui->stackedWidget->setCurrentWidget(ui->firstpage);
     }
 
-    ui->line_code_jr->clear();
-    ui->line_username_jr->clear();
-    ui->line_code_cg->clear();
-    ui->line_username_cg->clear();
 
-    ui->stackedWidget->setCurrentWidget(ui->firstpage);
 }
 
 void MainWindow::handleJoinBackClicked()
@@ -312,12 +320,12 @@ void MainWindow::handleRedLobbyClicked()
 {
     QString hostName=m_settings.username();
     QString playerName = getPlayerUsername();
+
     if (!playerName.isEmpty()) {
         if(m_lobbyWindow->addPlayerToRedTeam(playerName))
             ui->list_redTeam_lobby->addItem(playerName);
 
-    }
-    else{//onda je host
+    }else {//onda je host
         if(m_lobbyWindow->addPlayerToRedTeam(hostName)) //ako je dodat u listu, dodaj ga u listvidzet u lobiju
             ui->list_redTeam_lobby->addItem(hostName);
     }
@@ -332,13 +340,11 @@ void MainWindow::handleBlueLobbyClicked()
         if(m_lobbyWindow->addPlayerToBlueTeam(playerName))
             ui->list_blueTeam_lobby->addItem(playerName);
 
-    }
-    else{//onda je host
+    }else {//onda je host
         if(m_lobbyWindow->addPlayerToBlueTeam(hostName)) //ako je dodat u listu, dodaj ga u listvidzet u lobiju
             ui->list_blueTeam_lobby->addItem(hostName);
     }
 }
-
 
 void MainWindow::handleCreateCodeClicked()
 {
@@ -385,6 +391,14 @@ void MainWindow::onLobbyChanged() {
         ui->list_blueTeam_lobby->addItem(player.username());
     }
 }
+
+void MainWindow::onHostLeft() {
+    ui->line_code_jr->clear();
+    ui->line_username_jr->clear();
+
+    ui->stackedWidget->setCurrentWidget(ui->firstpage);
+}
+
 
 void MainWindow::start_server(quint16 port){
 

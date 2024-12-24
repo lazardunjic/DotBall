@@ -60,9 +60,8 @@ private slots:
     void handleLeaveLobbyClicked();
     void onLobbyChanged();
 
-
-
     //server client deo
+    void onHostLeft();
     void attemptConnection();
     void connectedToServer();
     bool attemptJoin(const QString &username, const QString &code);

@@ -18,6 +18,35 @@ Server::~Server()
     stopServer();
 }
 
+bool Server::startServer(quint16 port){
+    if (!this->listen(QHostAddress::Any, port)) {
+        qDebug() << "Error: Unable to start server on port" << port;
+        return false;
+    }
+    qDebug() << "Server started on port" << port;
+    m_isRunning = true;
+
+    setLobbyWindow(m_lobbyWindow);
+    return true;
+}
+
+void Server::stopServer(){
+    if (m_isRunning) {
+        for (Controller *worker : qAsConst(m_clients)) {
+            worker->disconnect();
+            worker->deleteLater();
+        }
+        m_clients.clear();
+
+        this->close();
+        m_isRunning = false;
+
+        qDebug() << "Server stopped.";
+    } else {
+        return;
+    }
+}
+
 void Server::incomingConnection(qintptr socketDescriptor) {
 
     Controller *worker = new Controller(this);
@@ -35,17 +64,39 @@ void Server::incomingConnection(qintptr socketDescriptor) {
     emit logMessage(QStringLiteral("New client Connected"));
 }
 
-void Server::sendJson(Controller *destination, const QJsonObject &message) {
-    Q_ASSERT(destination);
-    destination->sendJson(message);
+void Server::userDisconnected(Controller *sender) {
+
+    m_clients.removeAll(sender);
+    sender->deleteLater();
 }
 
+void Server::userError(Controller *sender)
+{
+    Q_UNUSED(sender)
+    emit logMessage(QString("Error: "));
+}
+
+
+//Communication
 void Server::broadcast(const QJsonObject &message, Controller *exclude) {
     for (Controller *worker : m_clients) {
         if (worker == exclude)
             continue;
+
         sendJson(worker, message);
     }
+}
+
+void Server::notifyHostLeft() {
+    QJsonObject msg;
+    msg["type"] = "host_left";
+    broadcast(msg, nullptr);
+}
+
+
+void Server::sendJson(Controller *destination, const QJsonObject &message) {
+    Q_ASSERT(destination);
+    destination->sendJson(message);
 }
 
 void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
@@ -94,66 +145,37 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
         sendJson(sender, response);
 
         if (success) {
-            updateLobby();
+            //updateLobby();
         }
     }
 }
 
-void Server::userDisconnected(Controller *sender) {
+void Server::sendCode(const QString &code){
+    m_settings.setGeneratedKey(code);
 
-    m_clients.removeAll(sender);
-    sender->deleteLater();
+    QJsonObject msg;
+    msg["type"] = "code_update";
+    msg["code"] = code;
+
+    broadcast(msg, nullptr);
 }
 
-void Server::userError(Controller *sender)
-{
-    Q_UNUSED(sender)
-    emit logMessage(QString("Error: "));
-}
-
-bool Server::startServer(quint16 port){
-    if (!this->listen(QHostAddress::Any, port)) {
-        qDebug() << "Error: Unable to start server on port" << port;
-        return false;
-    }
-    qDebug() << "Server started on port" << port;
-    m_isRunning = true;
-
-    return true;
-}
-
-void Server::stopServer(){
-    if (m_isRunning) {
-        for (Controller *worker : qAsConst(m_clients)) {
-            worker->disconnect();
-            worker->deleteLater();
-        }
-        m_clients.clear();
-
-        this->close();
-        m_isRunning = false;
-
-        qDebug() << "Server stopped.";
-    } else {
-        return;
-    }
-}
-
+//Lobby
 void Server::setLobbyWindow(LobbyWindow *lobbyWindow) {
     m_lobbyWindow = lobbyWindow;
 }
 
-void Server::updateLobby() {
+void Server::updateLobby(QList<Player> &red, QList<Player> &blue) {
     QJsonObject lobbyState;
     QJsonArray redTeamArray, blueTeamArray;
 
-    for (const Player &player : m_lobbyWindow->getRedTeam()) {
+    for (const Player &player : red) {
         QJsonObject playerObject;
         playerObject["username"] = player.username();
         redTeamArray.append(playerObject);
     }
 
-    for (const Player &player : m_lobbyWindow->getBlueTeam()) {
+    for (const Player &player : blue) {
         QJsonObject playerObject;
         playerObject["username"] = player.username();
         blueTeamArray.append(playerObject);
@@ -166,12 +188,3 @@ void Server::updateLobby() {
     broadcast(lobbyState, nullptr);
 }
 
-void Server::sendCode(const QString &code){
-    m_settings.setGeneratedKey(code);
-
-    QJsonObject msg;
-    msg["type"] = "code_update";
-    msg["code"] = code;
-
-    broadcast(msg, nullptr);
-}

@@ -14,6 +14,7 @@
 #include <QObject>
 #include <QJsonObject>
 #include <QJsonDocument>
+
 class Server : public QTcpServer
 {
     Q_OBJECT
@@ -22,8 +23,11 @@ class Server : public QTcpServer
 public:
     explicit Server(QObject *parent = nullptr);
     ~Server();
+    void notifyHostLeft();
     void setLobbyWindow(LobbyWindow *lobbyWindow);
-
+    void addPlayerToLobby(const QString &username);
+    void removePlayerFromLobby(const QString &username);
+    void updateLobby(QList<Player> &red, QList<Player> &blue);
 
 protected:
     void incomingConnection(qintptr socketDescriptor) override;
@@ -46,8 +50,6 @@ private:
     void dataReceived(Controller *sender, const QJsonObject &doc);
     void sendJson(Controller *dest, const QJsonObject &msg);
     void sendGameCodeToClient();
-    void updateLobby();
-
 
     QVector<Controller *> m_clients;
     NewGameSettings m_settings;

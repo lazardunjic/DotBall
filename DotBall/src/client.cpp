@@ -8,6 +8,7 @@
 Client::Client(QObject *parent) : QObject(parent) {
     m_socket = new QTcpSocket(this);
     m_joined = false;
+    m_hostLeft = false;
 
     connect(m_socket, &QTcpSocket::connected, this, &Client::connectedToServer);
     connect(m_socket, &QTcpSocket::disconnected, this, &Client::disconnectedFromServer);
@@ -50,9 +51,15 @@ void Client::disconnectFromServer() {
 }
 
 void Client::error(QAbstractSocket::SocketError socketError) {
-    qDebug() << "Socket error occurred:" << socketError;
+    if (m_hostLeft && socketError == QAbstractSocket::RemoteHostClosedError) {
+        qDebug() << "Connection closed by host.";
+        emit hostLeft();
+    }else{
+        qDebug() << "Socket error occurred:" << socketError;
+    }
 }
 
+//Join game
 void Client::joinGame(const QString &username, const QString &code){
     if (m_socket->state() == QAbstractSocket::ConnectedState) {
         QDataStream clientStream(m_socket);
@@ -65,27 +72,18 @@ void Client::joinGame(const QString &username, const QString &code){
     }
 }
 
-void Client::sendData(const QJsonObject &data, const QString &type){
-    if (data.isEmpty())
-        return;
-
-    QDataStream clientStream(m_socket);
-    clientStream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
-    QJsonObject msg;
-    msg["type"] = type;
-    msg["text"] = data;
-
-    clientStream << QJsonDocument(msg).toJson(QJsonDocument::Compact);
+bool Client::getJoinedStatus(){
+    return m_joined;
 }
 
-void Client::setLobbyWindow(LobbyWindow *lobbyWindow) {
-    m_lobbyWindow = lobbyWindow;
-}
-
+//Communication
 void Client::jsonReceived(const QJsonObject &doc) {
     QString messageType = doc["type"].toString();
 
-    if (messageType == "join_status") {
+    if(messageType == "host_left"){
+        m_hostLeft = true;
+
+    }else if (messageType == "join_status") {
         QString status = doc["status"].toString();
         QString message = doc["message"].toString();
 
@@ -117,7 +115,6 @@ void Client::jsonReceived(const QJsonObject &doc) {
             blueTeam.append(Player(playerObject["username"].toString()));
         }
 
-        // Ažuriraj LobbyWindow
         if (m_lobbyWindow) {
             m_lobbyWindow->updateLobbyFromServer(redTeam, blueTeam);
         }
@@ -147,8 +144,23 @@ void Client::onReadyRead(){
     }
 }
 
-bool Client::getJoinedStatus(){
-    return m_joined;
+void Client::sendData(const QJsonObject &data, const QString &type){
+    if (data.isEmpty())
+        return;
+
+    QDataStream clientStream(m_socket);
+    clientStream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
+    QJsonObject msg;
+    msg["type"] = type;
+    msg["text"] = data;
+
+    clientStream << QJsonDocument(msg).toJson(QJsonDocument::Compact);
+}
+
+
+//Lobby
+void Client::setLobbyWindow(LobbyWindow *lobbyWindow) {
+    m_lobbyWindow = lobbyWindow;
 }
 
 void Client::addPlayerToTeam(const QString &team, const QString &username) {

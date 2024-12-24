@@ -4,6 +4,7 @@
 #include <QWidget>
 #include <QListWidget>
 #include "player.h"
+
 class LobbyWindow : public QWidget
 {
     Q_OBJECT
@@ -19,6 +20,7 @@ public:
     void updateLobbyFromServer(const QList<Player> &redTeam, const QList<Player> &blueTeam);
     const QList<Player>& getRedTeam() const;
     const QList<Player>& getBlueTeam() const;
+    bool removePlayer(const QString &username);
 
 signals:
     void gameReady();

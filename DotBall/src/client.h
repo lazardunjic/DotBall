@@ -29,6 +29,7 @@ private slots:
 signals:
     void connectedToServer();
     void disconnectedFromServer();
+    void hostLeft();
     void joined();
     void joinError(const QString &msg);
     void dataReceived(const QString &sender); //client prima podatke, izvuci podatke iz jsona i proslediti client-u da azurira, nije potpun potpis, TODO: DORADITI
@@ -40,6 +41,7 @@ signals:
 private:
     QTcpSocket *m_socket;
     bool m_joined;
+    bool m_hostLeft;
     void jsonReceived(const QJsonObject &doc); //obrada podataka sa servera
     void addPlayerToTeam(const QString &team, const QString &username);
     LobbyWindow *m_lobbyWindow;

@@ -71,6 +71,7 @@ void Controller::sendJson(const QJsonObject &json) {
     QDataStream socketStream(m_serverSocket);
     socketStream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
     socketStream << jsonData;
+    m_serverSocket->flush();
 }
 
 
