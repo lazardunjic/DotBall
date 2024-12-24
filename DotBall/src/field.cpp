@@ -1,6 +1,8 @@
 #include "field.h"
 #include <QPixmap>
 #include <QBrush>
+#include "goalLimit.h"
+#include "timer.h"
 
 Field::Field(QObject* parent) : QGraphicsScene(parent)
 {
@@ -114,10 +116,37 @@ void Field::generatePolygon(int penWidth)
     m_fullField->setOpacity(0);
 }
 
+QGraphicsTextItem *Field::getTimerLabel() const
+{
+    return m_timerLabel;
+}
+
+
+
 QList<QPointF> Field::secondTeamStartingPos() const
 {
     return m_secondTeamStartingPos;
 }
+
+void Field::setScoreText(const QString &newScore)
+{
+    if(m_scoreLabel){
+        m_scoreLabel->setPlainText(newScore);
+    }
+}
+
+void Field::setTimerLabelVisibility(const Mode *mode)
+{
+    if(m_timerLabel){
+        if(dynamic_cast<const GoalLimit*>(mode)){
+            m_timerLabel->setVisible(false);
+        }
+        else if(dynamic_cast<const Timer*>(mode)){
+            m_timerLabel->setVisible(true);
+        }
+    }
+}
+
 
 QList<QPointF> Field::firstTeamStartingPos() const
 {

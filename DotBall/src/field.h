@@ -4,6 +4,7 @@
 #include <QGraphicsScene>
 #include "playernode.h"
 #include "ballnode.h"
+#include "mode.h"
 
 
 class Field : public QGraphicsScene
@@ -32,6 +33,12 @@ public:
     QList<QPointF> firstTeamStartingPos() const;
 
     QList<QPointF> secondTeamStartingPos() const;
+
+    void setScoreText(const QString& newScore);
+    void setTimerLabelVisibility(const Mode* mode);
+
+
+    QGraphicsTextItem *getTimerLabel() const;
 
 private:
     void generateField();
