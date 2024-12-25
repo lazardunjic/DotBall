@@ -50,6 +50,8 @@ private slots:
     void handleGameOver();
     void updateTimerDisplay(QString time);
     void onGameReady();
+    void onRadioButtonTimer(bool checked);
+    void onRadioButtonGoals(bool checked);
 
 
 private:

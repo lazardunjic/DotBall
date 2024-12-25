@@ -50,6 +50,8 @@ void MainWindow::setUpConnections() {
     connect(m_timer, &Timer::timeUpdated, this, &MainWindow::updateTimerDisplay);
     connect(m_timer, &Timer::timeOver, this, &MainWindow::handleGameOver);
     connect(m_lobbyWindow, &LobbyWindow::gameReady, this, &MainWindow::onGameReady);
+    connect(ui->radioButton_goals_cg,&QRadioButton::clicked,this,&MainWindow::onRadioButtonGoals);
+    connect(ui->radioButton_timer_cg,&QRadioButton::clicked,this,&MainWindow::onRadioButtonTimer);
 
 }
 
@@ -332,6 +334,25 @@ QString MainWindow::getPlayerUsername() const {
 QString MainWindow::getGameCode() const {
     return ui->line_code_cg->text();
 }
+
+void MainWindow::onRadioButtonTimer(bool checked)
+{
+    if (checked) {
+        ui->spinBox_time_cg->setEnabled(true); //
+    } else {
+        ui->spinBox_time_cg->setEnabled(false); //
+    }
+}
+void MainWindow::onRadioButtonGoals(bool checked)
+{
+    if (checked) {
+        ui->spinBox_goals_cg->setEnabled(true); // Omogućava spinbox ako je radio dugme selektovano
+    } else {
+        ui->spinBox_goals_cg->setEnabled(false); // Onemogućava spinbox ako radio dugme nije selektovano
+    }
+}
+
+
 
 
 

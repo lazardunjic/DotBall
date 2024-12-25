@@ -2,8 +2,10 @@
 #define FIELD_H
 
 #include <QGraphicsScene>
+#include <QLabel>
 #include "playernode.h"
 #include "ballnode.h"
+#include "timer.h"
 
 
 class Field : public QGraphicsScene
@@ -36,6 +38,9 @@ public:
 private:
     void generateField();
     void generatePolygon(int penWidth);
+    void initializeTimer(int time);
+    void updateTimerLabel(const QString& time);
+    void endGame();
 
 private:
     QVector<PlayerNode*> m_players;
@@ -57,6 +62,8 @@ private:
     QGraphicsTextItem *m_teamRightLabel;
     QGraphicsTextItem* m_scoreLabel;
     QGraphicsTextItem* m_timerLabel;
+
+    Timer* m_timer;
 
 
 

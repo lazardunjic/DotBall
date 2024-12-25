@@ -1,6 +1,10 @@
 #include "field.h"
+#include "mode.h"
+#include "goalLimit.h"
+#include "timer.h"
 #include <QPixmap>
 #include <QBrush>
+#include <QLabel>
 
 Field::Field(QObject* parent) : QGraphicsScene(parent)
 {
@@ -28,6 +32,7 @@ Field::Field(QObject* parent) : QGraphicsScene(parent)
 
     QPixmap pixmap(":/images/pitch.png");
     setBackgroundBrush(QBrush(pixmap));
+    initializeTimer(120);
 }
 
 Field::~Field()
@@ -80,9 +85,43 @@ void Field::generateField()
     m_scoreLabel->setPos(width() / 2 - m_scoreLabel->boundingRect().width() / 2, 10);
     m_timerLabel->setPos(width() / 2 - m_timerLabel->boundingRect().width() / 2, 40);
 
+    m_teamLeftLabel->setHtml("<b><font color='blue' size='6'>Team Blue</font></b>");
+    m_teamRightLabel->setHtml("<b><font color='red' size='6'>Team Red</font></b>");
+
 
     generatePolygon(pen.width());
 }
+
+
+void Field::initializeTimer(int time)
+{
+    m_timer = new Timer(time, this);
+    m_timerLabel->setPlainText(m_timer->getFormattedTime());
+
+    connect(m_timer, &Timer::timeUpdated, this, &Field::updateTimerLabel);
+    connect(m_timer, &Timer::timeOver, this, &Field::endGame);
+
+    m_timer->start();
+}
+void Field::updateTimerLabel(const QString& time)
+{
+    m_timerLabel->setPlainText(time);
+}
+
+void Field::endGame()
+{
+
+    QGraphicsTextItem* gameOverLabel = new QGraphicsTextItem("Game over");
+    QFont font;
+    font.setPointSize(30);
+    gameOverLabel->setFont(font);
+    gameOverLabel->setDefaultTextColor(Qt::red);
+    gameOverLabel->setPos(width()/2 - gameOverLabel->boundingRect().width()/2, height()/2 - gameOverLabel->boundingRect().height()/2);
+
+    addItem(gameOverLabel);
+}
+
+
 
 void Field::generatePolygon(int penWidth)
 {
