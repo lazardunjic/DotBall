@@ -37,7 +37,7 @@ protected:
     void addPlayers();
     //void updateBestPlayers(BestPlayers bp); to implement;
 
-
+    //void setTimerLabel(QString& time);
 private:
 
     Field* m_field;

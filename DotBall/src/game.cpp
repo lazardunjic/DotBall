@@ -91,7 +91,6 @@ void Game::playGame()
                     setBallHolder(m_teams.second);
                 });
             }
-            qDebug() << "Gool prvi tim";
         }
         else if(isGoal() == SECOND_TEAM_SCORED){
             static bool procesingSecondTeamGoal = false;
@@ -110,11 +109,10 @@ void Game::playGame()
                     setBallHolder(m_teams.first);
                 });
             }
-            qDebug() << "Gool drugi tim";
         }
         else{
-            qDebug() << m_teams.first->getGoalNum() << " : " << m_teams.second->getGoalNum();
-            qDebug() << "No goal";
+            QString newScore = QString::number(m_teams.first->getGoalNum()) + " : " + QString::number(m_teams.second->getGoalNum());
+            m_field->setScoreText(newScore);
         }
 
 
