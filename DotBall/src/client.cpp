@@ -144,17 +144,14 @@ void Client::onReadyRead(){
     }
 }
 
-void Client::sendData(const QJsonObject &data, const QString &type){
+void Client::sendData(const QJsonObject &data){
     if (data.isEmpty())
         return;
 
     QDataStream clientStream(m_socket);
     clientStream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
-    QJsonObject msg;
-    msg["type"] = type;
-    msg["text"] = data;
 
-    clientStream << QJsonDocument(msg).toJson(QJsonDocument::Compact);
+    clientStream << QJsonDocument(data).toJson(QJsonDocument::Compact);
 }
 
 
@@ -163,13 +160,15 @@ void Client::setLobbyWindow(LobbyWindow *lobbyWindow) {
     m_lobbyWindow = lobbyWindow;
 }
 
+
+//ove dve su potencijalni visak, pokusacu da objedinim update u jedno
 void Client::addPlayerToTeam(const QString &team, const QString &username) {
     QJsonObject request;
     request["type"] = "add_player";
     request["team"] = team;
     request["username"] = username;
 
-    sendData(request, "add_player");
+    //sendData(request, "add_player");
 }
 
 void Client::removePlayerFromTeam(const QString &team, const QString &username){
@@ -178,5 +177,5 @@ void Client::removePlayerFromTeam(const QString &team, const QString &username){
     request["team"] = team;
     request["username"] = username;
 
-    sendData(request, "remove_player");
+    //sendData(request, "remove_player");
 }

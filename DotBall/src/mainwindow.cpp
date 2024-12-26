@@ -14,6 +14,7 @@
 #include <QMediaPlayer>
 #include <QAudioOutput>
 #include <QMessageBox>
+#include <QJsonArray>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -408,7 +409,16 @@ QString MainWindow::getGameCode() const {
 }
 
 void MainWindow::onLobbyChanged() {
-    //todo
+    if(m_isHost){
+        //todo
+    }else{
+        QJsonObject request;
+        request["type"] = "update_lobby_request";
+        request["redTeam"] = QJsonArray::fromStringList(m_lobbyWindow->getRedTeam());
+        request["blueTeam"] = QJsonArray::fromStringList(m_lobbyWindow->getBlueTeam());
+
+        m_client->sendData(request);
+    }
 }
 
 void MainWindow::onHostLeft() {

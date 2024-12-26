@@ -125,50 +125,31 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
         }
 
         sendJson(sender, response);
+    }else if(messageType == "update_lobby_request") {
+        qDebug() << "lobby update recieved from client";
 
-    }else if(messageType == "add_player") {
-        QString team = json["team"].toString();
-        QString username = json["username"].toString();
+        QJsonArray redTeam = json["redTeam"].toArray();
+        QJsonArray blueTeam = json["blueTeam"].toArray();
 
-        bool success = false;
-        if (team == "red") {
-            success = m_lobbyWindow->addPlayerToRedTeam(username);
-        } else if (team == "blue") {
-            success = m_lobbyWindow->addPlayerToBlueTeam(username);
+        QList<QString> redTeamList;
+        QList<QString> blueTeamList;
+
+        for (const QJsonValue &value : redTeam) {
+            redTeamList.append(value.toString());
         }
+
+        for (const QJsonValue &value : blueTeam) {
+            blueTeamList.append(value.toString());
+        }
+
+        //m_lobbyWindow->updateLobbyFromServer(redTeamList, blueTeamList); //ovde crashuje
 
         QJsonObject response;
-        response["type"] = "add_player_status";
-        response["status"] = success ? "success" : "failure";
-        response["message"] = success ? "Player added successfully." : "Failed to add player.";
+        response["type"] = "lobby_update";
+        response["redTeam"] = redTeam;
+        response["blueTeam"] = blueTeam;
 
-        sendJson(sender, response);
-
-        if (success) {
-            //updateLobby();
-        }
-
-    }else if(messageType == "remove_player"){
-        QString team = json["team"].toString();
-        QString username = json["username"].toString();
-
-        bool success = false;
-        if (team == "red") {
-            success = m_lobbyWindow->removePlayer(username);
-        } else if (team == "blue") {
-            success = m_lobbyWindow->removePlayer(username);
-        }
-
-        QJsonObject response;
-        response["type"] = "remove_player_status";
-        response["status"] = success ? "success" : "failure";
-        response["message"] = success ? "Player added successfully." : "Failed to add player.";
-
-        sendJson(sender, response);
-
-        if (success) {
-            //updateLobby();
-        }
+        broadcast(response, nullptr);
     }
 }
 
