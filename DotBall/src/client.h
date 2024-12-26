@@ -44,6 +44,7 @@ private:
     bool m_hostLeft;
     void jsonReceived(const QJsonObject &doc); //obrada podataka sa servera
     void addPlayerToTeam(const QString &team, const QString &username);
+    void removePlayerFromTeam(const QString &team, const QString &username);
     LobbyWindow *m_lobbyWindow;
 
 };

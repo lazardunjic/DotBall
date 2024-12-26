@@ -102,21 +102,21 @@ void Client::jsonReceived(const QJsonObject &doc) {
         QJsonArray redTeamArray = doc["red_team"].toArray();
         QJsonArray blueTeamArray = doc["blue_team"].toArray();
 
-        QList<Player> redTeam;
-        QList<Player> blueTeam;
+        QList<QString> redTeam;
+        QList<QString> blueTeam;
 
         for (const QJsonValue &value : redTeamArray) {
             QJsonObject playerObject = value.toObject();
-            redTeam.append(Player(playerObject["username"].toString()));
+            redTeam.append(playerObject["username"].toString());
         }
 
         for (const QJsonValue &value : blueTeamArray) {
             QJsonObject playerObject = value.toObject();
-            blueTeam.append(Player(playerObject["username"].toString()));
+            blueTeam.append(playerObject["username"].toString());
         }
 
         if (m_lobbyWindow) {
-            m_lobbyWindow->updateLobbyFromServer(redTeam, blueTeam);
+            //m_lobbyWindow->updateLobbyFromServer(redTeam, blueTeam);
         }
     }
 }
@@ -170,4 +170,13 @@ void Client::addPlayerToTeam(const QString &team, const QString &username) {
     request["username"] = username;
 
     sendData(request, "add_player");
+}
+
+void Client::removePlayerFromTeam(const QString &team, const QString &username){
+    QJsonObject request;
+    request["type"] = "remove_player";
+    request["team"] = team;
+    request["username"] = username;
+
+    sendData(request, "remove_player");
 }

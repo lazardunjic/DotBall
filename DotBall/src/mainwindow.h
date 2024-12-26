@@ -30,6 +30,7 @@ public:
     QString getPlayerUsername() const;
     QString getGameCode() const;
     void startGame();
+    void removeListItem(QListWidget *listWidget, const QString &text);
 
 protected:
     void paintEvent(QPaintEvent *event) override; // Deklaracija paintEvent funkcije
@@ -63,11 +64,9 @@ private slots:
     //server client deo
     void onHostLeft();
     void attemptConnection();
-    void connectedToServer();
     bool attemptJoin(const QString &username, const QString &code);
     void joinedIn(const QString &username);
     void joinFailed(const QString &reason);
-    void disconnectedFromServer();
     void playerLeft(const QString &username);
 
 private:

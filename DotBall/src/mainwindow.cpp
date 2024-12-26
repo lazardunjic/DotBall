@@ -41,15 +41,16 @@ MainWindow::MainWindow(QWidget *parent)
         qDebug() << "Failed to cast QWidget to LobbyWindow";
     }
 
-    m_server->setLobbyWindow(m_lobbyWindow);
-    m_client->setLobbyWindow(m_lobbyWindow);
-
+    //ovo NE DIRAJ, mora ovde!
+    connect(m_lobbyWindow, &LobbyWindow::lobbyChanged, this, &MainWindow::onLobbyChanged);
+    connect(m_lobbyWindow, &LobbyWindow::gameReady, this, &MainWindow::onGameReady);
 }
 
 MainWindow::~MainWindow()
 {
     delete ui;
 }
+
 void MainWindow::setUpAudio() {
     player->setAudioOutput(audioOutput);
     player->setSource(QUrl("qrc:/sounds/AylexEnergizer.mp3"));
@@ -74,14 +75,8 @@ void MainWindow::setUpConnections() {
     connect(m_timer, &Timer::timeUpdated, this, &MainWindow::updateTimerDisplay);
     connect(m_timer, &Timer::timeOver, this, &MainWindow::handleGameOver);
 
-    connect(m_lobbyWindow, &LobbyWindow::gameReady, this, &MainWindow::onGameReady);
-
-    connect(m_lobbyWindow, &LobbyWindow::lobbyChanged, this, &MainWindow::onLobbyChanged);
-
     //server
-    connect(m_client, &Client::connectedToServer, this, &MainWindow::connectedToServer);
     connect(m_client, &Client::joinError, this, &MainWindow::joinFailed);
-    connect(m_client, &Client::disconnectedFromServer, this, &MainWindow::disconnectedFromServer);
     connect(m_client, &Client::hostLeft, this, &MainWindow::onHostLeft);
     connect(m_client, &Client::playerJoined, this, &MainWindow::joinedIn);
     connect(m_client, &Client::playerLeft, this, &MainWindow::playerLeft);
@@ -95,7 +90,6 @@ void MainWindow::onGameReady()
 
    // ui->stackedWidget->setCurrentWidget(ui->gamePage); // Prikazivanje stranice sa igrom
 }
-
 
 void MainWindow::startGame()
 {
@@ -139,7 +133,7 @@ void MainWindow::openHelpWindow(){
     helpWindow.exec();
 }
 
-void MainWindow :: openNewGameWindow(){
+void MainWindow::openNewGameWindow(){
     ui->stackedWidget->setCurrentWidget(ui->createpage); // Prikazuje stranicu "createpage"
 
 }
@@ -227,8 +221,6 @@ void MainWindow::handleJoinRoomClicked(){
 
 void MainWindow::handleHostClicked()
 {
-    ui->stackedWidget->setCurrentWidget(ui->lobby);
-
      if(!ui->line_username_cg->text().isEmpty() && !ui->line_code_cg->text().isEmpty()){
 
         QString hostUsername = ui->line_username_cg->text();
@@ -255,6 +247,8 @@ void MainWindow::handleHostClicked()
         m_isHost = true;
 
         ui->stackedWidget->setCurrentWidget(ui->lobby);
+        //m_server->setLobbyWindow(m_lobbyWindow);
+
         m_server->sendCode(m_settings.generatedCode());
 
     }else{
@@ -277,7 +271,6 @@ void MainWindow::handleHostClicked()
 }
 
 void MainWindow::handleLeaveLobbyClicked(){
-
     if(m_isHost && m_server){
         qDebug() << "Host left the game.";
         m_server->notifyHostLeft();
@@ -286,6 +279,12 @@ void MainWindow::handleLeaveLobbyClicked(){
         ui->line_code_cg->clear();
         ui->line_username_cg->clear();
 
+        if(m_lobbyWindow->getRedTeam().contains(m_settings.username()) && m_lobbyWindow->removePlayer(m_settings.username()))
+            removeListItem(ui->list_redTeam_lobby, m_settings.username());
+        else if(m_lobbyWindow->getBlueTeam().contains(m_settings.username()) && m_lobbyWindow->removePlayer(m_settings.username())){
+            removeListItem(ui->list_blueTeam_lobby, m_settings.username());
+        }
+
         ui->stackedWidget->setCurrentWidget(ui->firstpage);
     }else{
         QString username = ui->line_username_jr->text();
@@ -293,10 +292,22 @@ void MainWindow::handleLeaveLobbyClicked(){
         ui->line_code_jr->clear();
         ui->line_username_jr->clear();
 
+        if(m_lobbyWindow->getRedTeam().contains(username) && m_lobbyWindow->removePlayer(username))
+            removeListItem(ui->list_redTeam_lobby, username);
+        else if(m_lobbyWindow->getBlueTeam().contains(username) && m_lobbyWindow->removePlayer(username)){
+            removeListItem(ui->list_blueTeam_lobby, username);
+        }
+
         ui->stackedWidget->setCurrentWidget(ui->firstpage);
     }
+}
 
-
+void MainWindow::removeListItem(QListWidget *listWidget, const QString &text)
+{
+    QList<QListWidgetItem *> items = listWidget->findItems(text, Qt::MatchExactly);
+    if (!items.isEmpty()) {
+        delete listWidget->takeItem(listWidget->row(items.first()));
+    }
 }
 
 void MainWindow::handleJoinBackClicked()
@@ -315,19 +326,27 @@ void MainWindow::handleCreateBackClicked()
 
 }
 
-
 void MainWindow::handleRedLobbyClicked()
 {
-    QString hostName=m_settings.username();
+    QString hostName = m_settings.username();
     QString playerName = getPlayerUsername();
 
     if (!playerName.isEmpty()) {
         if(m_lobbyWindow->addPlayerToRedTeam(playerName))
             ui->list_redTeam_lobby->addItem(playerName);
-
-    }else {//onda je host
+        else if(m_lobbyWindow->getBlueTeam().contains(playerName) && m_lobbyWindow->removePlayer(playerName)){
+            removeListItem(ui->list_blueTeam_lobby, playerName);
+            if(m_lobbyWindow->addPlayerToRedTeam(playerName))
+                ui->list_redTeam_lobby->addItem(playerName);
+        }
+    }else { //onda je host
         if(m_lobbyWindow->addPlayerToRedTeam(hostName)) //ako je dodat u listu, dodaj ga u listvidzet u lobiju
-            ui->list_redTeam_lobby->addItem(hostName);
+             ui->list_redTeam_lobby->addItem(hostName);
+        else if(m_lobbyWindow->getBlueTeam().contains(hostName) && m_lobbyWindow->removePlayer(hostName)){
+            removeListItem(ui->list_blueTeam_lobby, hostName);
+            if(m_lobbyWindow->addPlayerToRedTeam(hostName))
+                ui->list_redTeam_lobby->addItem(hostName);
+        }
     }
 }
 
@@ -340,9 +359,20 @@ void MainWindow::handleBlueLobbyClicked()
         if(m_lobbyWindow->addPlayerToBlueTeam(playerName))
             ui->list_blueTeam_lobby->addItem(playerName);
 
+        else if(m_lobbyWindow->getRedTeam().contains(playerName) && m_lobbyWindow->removePlayer(playerName)){
+            removeListItem(ui->list_redTeam_lobby, playerName);
+            if(m_lobbyWindow->addPlayerToBlueTeam(playerName))
+                ui->list_blueTeam_lobby->addItem(playerName);
+        }
+
     }else {//onda je host
         if(m_lobbyWindow->addPlayerToBlueTeam(hostName)) //ako je dodat u listu, dodaj ga u listvidzet u lobiju
             ui->list_blueTeam_lobby->addItem(hostName);
+        else if(m_lobbyWindow->getRedTeam().contains(hostName) && m_lobbyWindow->removePlayer(hostName)){
+            removeListItem(ui->list_redTeam_lobby, hostName);
+            if(m_lobbyWindow->addPlayerToBlueTeam(hostName))
+                ui->list_blueTeam_lobby->addItem(hostName);
+        }
     }
 }
 
@@ -369,7 +399,6 @@ void MainWindow::openBestPlayers()
     dialog.exec();
 }
 
-
 QString MainWindow::getPlayerUsername() const {
     return ui->line_username_jr->text();
 }
@@ -379,17 +408,7 @@ QString MainWindow::getGameCode() const {
 }
 
 void MainWindow::onLobbyChanged() {
-
-    ui->list_redTeam_lobby->clear();
-    ui->list_blueTeam_lobby->clear();
-
-    for (const Player &player : m_lobbyWindow->getRedTeam()) {
-        ui->list_redTeam_lobby->addItem(player.username());
-    }
-
-    for (const Player &player : m_lobbyWindow->getBlueTeam()) {
-        ui->list_blueTeam_lobby->addItem(player.username());
-    }
+    //todo
 }
 
 void MainWindow::onHostLeft() {
@@ -399,7 +418,6 @@ void MainWindow::onHostLeft() {
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
 }
 
-
 void MainWindow::start_server(quint16 port){
 
     if (m_server->startServer(port)) {
@@ -408,7 +426,6 @@ void MainWindow::start_server(quint16 port){
         qDebug() << "Failed to start server.";
     }
 }
-
 
 void MainWindow::attemptConnection(){
     const QString username = ui->line_username_jr->text();
@@ -448,16 +465,7 @@ void MainWindow::joinFailed(const QString &reason) {
     qDebug() << "Join failed! Reason: " << reason;
 }
 
-void MainWindow::connectedToServer() {
-}
-
-void MainWindow::disconnectedFromServer() {
-}
-
 void MainWindow::playerLeft(const QString &username){
     m_client->disconnectFromServer();
     qDebug() << "Player " << username << " left the game.";
 }
-
-
-

@@ -25,9 +25,9 @@ public:
     ~Server();
     void notifyHostLeft();
     void setLobbyWindow(LobbyWindow *lobbyWindow);
-    void addPlayerToLobby(const QString &username);
-    void removePlayerFromLobby(const QString &username);
-    void updateLobby(QList<Player> &red, QList<Player> &blue);
+    //void addPlayerToLobby(const QString &username);
+    //void removePlayerFromLobby(const QString &username);
+    void updateLobby(QList<QString> &red, QList<QString> &blue);
 
 protected:
     void incomingConnection(qintptr socketDescriptor) override;

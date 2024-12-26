@@ -8,6 +8,10 @@ LobbyWindow::LobbyWindow(QWidget *parent)
 {
 }
 
+LobbyWindow::~LobbyWindow()
+{
+}
+
 void LobbyWindow::setMaxPlayersPerTeam(int maxPlayers)
 {
     m_maxPlayersPerTeam = maxPlayers;
@@ -15,20 +19,11 @@ void LobbyWindow::setMaxPlayersPerTeam(int maxPlayers)
 
 bool LobbyWindow::addPlayerToRedTeam(const QString& playerName)
 {
-    Player newPlayer(playerName);
-
     bool added = false;
-    if (!m_redTeamList.contains(newPlayer) && !m_blueTeamList.contains(newPlayer) && m_redTeamList.size() < m_maxPlayersPerTeam) {
-        m_redTeamList.append(newPlayer); // Dodaj u crveni tim
+    if (!m_redTeamList.contains(playerName) && !m_blueTeamList.contains(playerName) && m_redTeamList.size() < m_maxPlayersPerTeam) {
+        m_redTeamList.append(playerName);
             added=true; //dodato je i vracam info u main da bi list widget dodao
-
-            //qDebug() << newPlayer.username();
-            //emit lobbyChanged();
-    }
-
-    if (m_redTeamList.size() == m_maxPlayersPerTeam && m_blueTeamList.size() == m_maxPlayersPerTeam) {
-        emit gameReady();//ako su liste pune saljem signal da igra moze da pocne
-
+            emit lobbyChanged();
     }
 
     return added;
@@ -36,17 +31,11 @@ bool LobbyWindow::addPlayerToRedTeam(const QString& playerName)
 
 bool LobbyWindow::addPlayerToBlueTeam(const QString& playerName)
 {
-    Player newPlayer(playerName);
     bool added=false;
-    if (!m_redTeamList.contains(newPlayer) && !m_blueTeamList.contains(newPlayer) && m_blueTeamList.size() < m_maxPlayersPerTeam) {
-        m_blueTeamList.append(newPlayer); // Dodaj u plavi tim
+    if (!m_redTeamList.contains(playerName) && !m_blueTeamList.contains(playerName) && m_blueTeamList.size() < m_maxPlayersPerTeam) {
+        m_blueTeamList.append(playerName); // Dodaj u plavi tim
             added=true;
-
             emit lobbyChanged();
-    }
-
-    if (m_redTeamList.size() == m_maxPlayersPerTeam && m_blueTeamList.size() == m_maxPlayersPerTeam) {
-        emit gameReady();
     }
 
     return added;
@@ -56,11 +45,9 @@ void LobbyWindow::clearLobby()
 {
     m_redTeamList.clear();
     m_blueTeamList.clear();
-
-    emit lobbyChanged();
 }
 
-void LobbyWindow::updateLobbyFromServer(const QList<Player> &redTeam, const QList<Player> &blueTeam) {
+void LobbyWindow::updateLobbyFromServer(const QList<QString> &redTeam, const QList<QString> &blueTeam) {
     m_redTeamList = redTeam;
     m_blueTeamList = blueTeam;
 
@@ -78,19 +65,28 @@ bool LobbyWindow::containsString(QListWidget* listWidget, const QString& searchS
     return false;
 }
 
-const QList<Player>& LobbyWindow::getRedTeam() const
+const QList<QString>& LobbyWindow::getRedTeam() const
 {
     return m_redTeamList;
 }
 
-const QList<Player>& LobbyWindow::getBlueTeam() const
+const QList<QString>& LobbyWindow::getBlueTeam() const
 {
     return m_blueTeamList;
 }
 
 bool LobbyWindow::removePlayer(const QString &username) {
-    return true;
+    if(m_redTeamList.contains(username)){
+        m_redTeamList.removeOne(username);
+        emit lobbyChanged();
+        return true;
+
+    }else if(m_blueTeamList.contains(username)){
+        m_blueTeamList.removeOne(username);
+        emit lobbyChanged();
+        return true;
+
+    }else{
+        return false;
+    }
 }
-
-
-

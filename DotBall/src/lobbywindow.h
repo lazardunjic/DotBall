@@ -11,15 +11,16 @@ class LobbyWindow : public QWidget
 
 public:
     LobbyWindow(QWidget *parent = nullptr);
+    ~LobbyWindow();
 
     bool addPlayerToRedTeam(const QString& playerName);
     bool addPlayerToBlueTeam(const QString& playerName);
     void clearLobby();
     bool containsString(QListWidget* listWidget, const QString& searchString);
     void setMaxPlayersPerTeam(int maxPlayers);
-    void updateLobbyFromServer(const QList<Player> &redTeam, const QList<Player> &blueTeam);
-    const QList<Player>& getRedTeam() const;
-    const QList<Player>& getBlueTeam() const;
+    void updateLobbyFromServer(const QList<QString> &redTeam, const QList<QString> &blueTeam);
+    const QList<QString>& getRedTeam() const;
+    const QList<QString>& getBlueTeam() const;
     bool removePlayer(const QString &username);
 
 signals:
@@ -28,8 +29,8 @@ signals:
 
 
 private:
-    QList<Player> m_redTeamList; // Lista za crveni tim
-    QList<Player> m_blueTeamList; // Lista za plavi tim
+    QList<QString> m_redTeamList; // Lista za crveni tim
+    QList<QString> m_blueTeamList; // Lista za plavi tim
     int m_maxPlayersPerTeam=1; //default neka bude 1
 
 };

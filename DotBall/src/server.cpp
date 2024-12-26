@@ -147,6 +147,28 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
         if (success) {
             //updateLobby();
         }
+
+    }else if(messageType == "remove_player"){
+        QString team = json["team"].toString();
+        QString username = json["username"].toString();
+
+        bool success = false;
+        if (team == "red") {
+            success = m_lobbyWindow->removePlayer(username);
+        } else if (team == "blue") {
+            success = m_lobbyWindow->removePlayer(username);
+        }
+
+        QJsonObject response;
+        response["type"] = "remove_player_status";
+        response["status"] = success ? "success" : "failure";
+        response["message"] = success ? "Player added successfully." : "Failed to add player.";
+
+        sendJson(sender, response);
+
+        if (success) {
+            //updateLobby();
+        }
     }
 }
 
@@ -165,19 +187,19 @@ void Server::setLobbyWindow(LobbyWindow *lobbyWindow) {
     m_lobbyWindow = lobbyWindow;
 }
 
-void Server::updateLobby(QList<Player> &red, QList<Player> &blue) {
+void Server::updateLobby(QList<QString> &red, QList<QString> &blue) {
     QJsonObject lobbyState;
     QJsonArray redTeamArray, blueTeamArray;
 
-    for (const Player &player : red) {
+    for (const QString &player : red) {
         QJsonObject playerObject;
-        playerObject["username"] = player.username();
+        playerObject["username"] = player;
         redTeamArray.append(playerObject);
     }
 
-    for (const Player &player : blue) {
+    for (const QString &player : blue) {
         QJsonObject playerObject;
-        playerObject["username"] = player.username();
+        playerObject["username"] = player;
         blueTeamArray.append(playerObject);
     }
 
