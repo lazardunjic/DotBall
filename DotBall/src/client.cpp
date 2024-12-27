@@ -119,6 +119,10 @@ void Client::jsonReceived(const QJsonObject &doc) {
             //m_lobbyWindow->updateLobbyFromServer(redTeam, blueTeam);
         }
     }
+    else if (messageType == "start_game") {
+        qDebug() << "Server signaled that the game is starting!";
+    }
+
 }
 
 void Client::onReadyRead(){
@@ -178,4 +182,18 @@ void Client::removePlayerFromTeam(const QString &team, const QString &username){
     request["username"] = username;
 
     //sendData(request, "remove_player");
+}
+void Client::sendReadySignal() {
+
+    if (m_readySent) {
+        qDebug() << "Ready signal already sent, ignoring...";
+        return; // Signal je već poslat, ignorisi dalje akcije.
+    }
+    if (m_socket->state() == QAbstractSocket::ConnectedState) {
+        QJsonObject readyMessage;
+        readyMessage["type"] = "ready";
+        sendData(readyMessage); // Koristimo već postojeću metodu za slanje JSON podataka
+        qDebug() << "Ready signal sent to server.";
+        m_readySent=true;
+    }
 }

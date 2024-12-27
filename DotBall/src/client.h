@@ -15,6 +15,8 @@ public:
     ~Client();
     bool getJoinedStatus();
     void setLobbyWindow(LobbyWindow *lobbyWindow);
+    void sendReadySignal();
+
 
 public slots:
     void connectToServer(const QHostAddress &address, int port);
@@ -46,6 +48,7 @@ private:
     void addPlayerToTeam(const QString &team, const QString &username);
     void removePlayerFromTeam(const QString &team, const QString &username);
     LobbyWindow *m_lobbyWindow;
+    bool m_readySent = false; // Praćenje da li je klijent već poslao signal "ready"
 
 };
 

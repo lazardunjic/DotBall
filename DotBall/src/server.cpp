@@ -10,7 +10,7 @@
 Server::Server(QObject *parent)
     : QTcpServer(parent)
 {
-
+    m_requiredReadyCount=m_settings.numOfPlayers();
 }
 
 Server::~Server()
@@ -151,6 +151,17 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
 
         broadcast(response, nullptr);
     }
+    else if (messageType == "ready") {
+        m_readyCount++;
+        qDebug() << "Ready signal received. Current count:" << m_readyCount;
+
+        // Proveri da li su svi igrači spremni
+        if (m_readyCount >= m_requiredReadyCount) {
+
+            startNewGame();
+        }
+    }
+
 }
 
 void Server::sendCode(const QString &code){
@@ -189,5 +200,15 @@ void Server::updateLobby(QList<QString> &red, QList<QString> &blue) {
     lobbyState["blue_team"] = blueTeamArray;
 
     broadcast(lobbyState, nullptr);
+}
+void Server::startNewGame() {
+    QJsonObject startMessage;
+    startMessage["type"] = "start_game";
+    startMessage["message"] = "Game is starting!";
+    broadcast(startMessage, nullptr); // Pošalji svim klijentima
+
+    qDebug() << "Game is starting!";
+    // Resetuj brojač za narednu igru
+    m_readyCount = 0;
 }
 

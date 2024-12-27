@@ -45,6 +45,7 @@ MainWindow::MainWindow(QWidget *parent)
     //ovo NE DIRAJ, mora ovde!
     connect(m_lobbyWindow, &LobbyWindow::lobbyChanged, this, &MainWindow::onLobbyChanged);
     connect(m_lobbyWindow, &LobbyWindow::gameReady, this, &MainWindow::onGameReady);
+
 }
 
 MainWindow::~MainWindow()
@@ -81,6 +82,10 @@ void MainWindow::setUpConnections() {
     connect(m_client, &Client::hostLeft, this, &MainWindow::onHostLeft);
     connect(m_client, &Client::playerJoined, this, &MainWindow::joinedIn);
     connect(m_client, &Client::playerLeft, this, &MainWindow::playerLeft);
+    connect(ui->pushButton_ready_lobby, &QPushButton::clicked, [this]() {
+        m_client->sendReadySignal();
+    });
+
 }
 
 void MainWindow::onGameReady()
