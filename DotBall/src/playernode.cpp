@@ -26,6 +26,9 @@ PlayerNode::PlayerNode(QGraphicsItem *parent, Player* player, QColor color, floa
 
     connect(m_timer, &QTimer::timeout, this, &PlayerNode::timerOutEvent);
 
+    m_kickSound.setSource(QUrl::fromLocalFile(":/sounds/ballKick.wav"));
+    m_kickSound.setVolume(1);
+
 }
 
 
@@ -250,7 +253,11 @@ void PlayerNode::timerOutEvent()
                 m_pressedKeys.remove(Qt::Key_Space);
 
                 QTimer::singleShot(500, this, [this](){m_shotPossible = true;});
+                m_kickSound.play();
+
             }
+
+
         }
     }else if(!m_pressedKeys.contains(Qt::Key_Space))
     {

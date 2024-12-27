@@ -42,6 +42,7 @@ set(PROJECT_SOURCES
         images/pitch.png
 
         sounds/AylexEnergizer.mp3
+        sounds/ballKick.wav
 
         src/bestPlayers.h
         src/bestPlayers.cpp

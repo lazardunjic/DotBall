@@ -4,6 +4,7 @@
 #include <QGraphicsItem>
 #include <QKeyEvent>
 #include <QPen>
+#include <QSoundEffect>
 #include "player.h"
 #include "ballnode.h"
 
@@ -36,6 +37,8 @@ private:
     void addSpeed(float x, float y);
     void scaleSpeed();
     void move();
+    QSoundEffect m_kickSound;
+
 
 
 
