@@ -59,7 +59,10 @@ private slots:
     void handleCreateBackClicked();
     void handleHostClicked();
     void handleLeaveLobbyClicked();
-    void onLobbyChanged();
+
+    void onLobbyChanged(const QList<QString> &redTeam, const QList<QString> &blueTeam);
+    void onPlayerSelectedTeam(const QString &username, const QString &team);
+    void onPlayerLeftTeam(const QString &username, const QString &team);
 
     //server client deo
     void onHostLeft();

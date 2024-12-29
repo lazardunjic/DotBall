@@ -99,6 +99,7 @@ void Client::jsonReceived(const QJsonObject &doc) {
         }
 
     }else if (messageType == "lobby_update") {
+        qDebug() << "received update from server";
         QJsonArray redTeamArray = doc["red_team"].toArray();
         QJsonArray blueTeamArray = doc["blue_team"].toArray();
 
@@ -108,16 +109,16 @@ void Client::jsonReceived(const QJsonObject &doc) {
         for (const QJsonValue &value : redTeamArray) {
             QJsonObject playerObject = value.toObject();
             redTeam.append(playerObject["username"].toString());
+            qDebug() << "from server red: " << playerObject["username"].toString();
         }
 
         for (const QJsonValue &value : blueTeamArray) {
             QJsonObject playerObject = value.toObject();
             blueTeam.append(playerObject["username"].toString());
+            qDebug() << "from server blue: " << playerObject["username"].toString();
         }
 
-        if (m_lobbyWindow) {
-            //m_lobbyWindow->updateLobbyFromServer(redTeam, blueTeam);
-        }
+        emit lobbyUpdated(redTeam, blueTeam);
     }
     else if (messageType == "start_game") {
         qDebug() << "Server signaled that the game is starting!";

@@ -26,6 +26,8 @@ public:
 signals:
     void gameReady();
     void lobbyChanged();
+    void playerSelectedTeam(const QString &username, const QString &team);
+    void playerLeftTeam(const QString &username, const QString &team);
 
 
 private:

@@ -22,8 +22,10 @@ bool LobbyWindow::addPlayerToRedTeam(const QString& playerName)
     bool added = false;
     if (!m_redTeamList.contains(playerName) && !m_blueTeamList.contains(playerName) && m_redTeamList.size() < m_maxPlayersPerTeam) {
         m_redTeamList.append(playerName);
-        added=true; //dodato je i vracam info u main da bi list widget dodao
-        emit lobbyChanged();
+        added=true;
+
+        emit playerSelectedTeam(playerName, "red");
+        //emit lobbyChanged();
     }
 
     return added;
@@ -33,9 +35,11 @@ bool LobbyWindow::addPlayerToBlueTeam(const QString& playerName)
 {
     bool added=false;
     if (!m_redTeamList.contains(playerName) && !m_blueTeamList.contains(playerName) && m_blueTeamList.size() < m_maxPlayersPerTeam) {
-        m_blueTeamList.append(playerName); // Dodaj u plavi tim
+        m_blueTeamList.append(playerName);
         added=true;
-        emit lobbyChanged();
+
+        emit playerSelectedTeam(playerName, "blue");
+        //emit lobbyChanged();
     }
 
     return added;
@@ -49,8 +53,12 @@ void LobbyWindow::clearLobby()
 
 void LobbyWindow::updateLobbyFromServer(const QList<QString> &redTeam, const QList<QString> &blueTeam) {
     clearLobby();
-    m_redTeamList = redTeam;
-    m_blueTeamList = blueTeam;
+    for (const QString& player : redTeam) {
+        m_redTeamList.append(player);
+    }
+    for (const QString& player : blueTeam) {
+        m_blueTeamList.append(player);
+    }
 }
 
 
@@ -77,11 +85,15 @@ const QList<QString>& LobbyWindow::getBlueTeam() const
 bool LobbyWindow::removePlayer(const QString &username) {
     if(m_redTeamList.contains(username) || m_blueTeamList.contains(username)){
 
-        if(m_redTeamList.contains(username))
+        if(m_redTeamList.contains(username)){
             m_redTeamList.removeOne(username);
+            emit playerLeftTeam(username, "red");
+        }
 
-        if(m_blueTeamList.contains(username))
+        if(m_blueTeamList.contains(username)){
             m_blueTeamList.removeOne(username);
+            emit playerLeftTeam(username, "blue");
+        }
 
         return true;
         emit lobbyChanged();

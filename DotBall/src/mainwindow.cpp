@@ -43,7 +43,13 @@ MainWindow::MainWindow(QWidget *parent)
     }
 
     //ovo NE DIRAJ, mora ovde!
-    connect(m_lobbyWindow, &LobbyWindow::lobbyChanged, this, &MainWindow::onLobbyChanged);
+    //connect(m_lobbyWindow, &LobbyWindow::lobbyChanged, this, &MainWindow::onLobbyChanged);
+
+    connect(m_lobbyWindow, &LobbyWindow::playerSelectedTeam, this, &MainWindow::onPlayerSelectedTeam);
+    connect(m_lobbyWindow, &LobbyWindow::playerLeftTeam, this, &MainWindow::onPlayerLeftTeam);
+    connect(m_server, &Server::lobbyUpdated, this, &MainWindow::onLobbyChanged);
+    connect(m_client, &Client::lobbyUpdated, this, &MainWindow::onLobbyChanged);
+
     connect(m_lobbyWindow, &LobbyWindow::gameReady, this, &MainWindow::onGameReady);
 
 }
@@ -56,7 +62,7 @@ MainWindow::~MainWindow()
 void MainWindow::setUpAudio() {
     player->setAudioOutput(audioOutput);
     player->setSource(QUrl("qrc:/sounds/AylexEnergizer.mp3"));
-    audioOutput->setVolume(0.3); // 30% jačina zvuka
+    audioOutput->setVolume(0.1); // 30% jačina zvuka
     player->play();
 }
 
@@ -413,18 +419,59 @@ QString MainWindow::getGameCode() const {
     return ui->line_code_cg->text();
 }
 
-void MainWindow::onLobbyChanged() {
+void MainWindow::onLobbyChanged(const QList<QString> &redTeam, const QList<QString> &blueTeam) {
+    ui->list_redTeam_lobby->clear();
+    ui->list_blueTeam_lobby->clear();
+
+    for (const QString &player : redTeam) {
+        ui->list_redTeam_lobby->addItem(player);
+    }
+
+    for (const QString &player : blueTeam) {
+        ui->list_blueTeam_lobby->addItem(player);
+    }
+}
+
+
+void MainWindow::onPlayerSelectedTeam(const QString &username, const QString &team){
+    QList<QString> red = m_lobbyWindow->getRedTeam();
+    QList<QString> blue = m_lobbyWindow->getBlueTeam();
+
     if(m_isHost){
-        //todo
+        m_server->updateLobby(red, blue);
+
     }else{
         QJsonObject request;
-        request["type"] = "update_lobby_request";
-        request["redTeam"] = QJsonArray::fromStringList(m_lobbyWindow->getRedTeam());
-        request["blueTeam"] = QJsonArray::fromStringList(m_lobbyWindow->getBlueTeam());
+
+        QJsonArray redArray;
+        for (const QString &player : red) {
+            redArray.append(player);
+        }
+
+        QJsonArray blueArray;
+        for (const QString &player : blue) {
+            blueArray.append(player);
+        }
+
+        request["type"] = "team_selection";
+        request["username"] = username;
+        request["team"] = team;
+        request["redTeam"] = redArray;
+        request["blueTeam"] = blueArray;
 
         m_client->sendData(request);
     }
 }
+
+void MainWindow::onPlayerLeftTeam(const QString &username, const QString &team){
+    QJsonObject request;
+    request["type"] = "remove_from_team";
+    request["username"] = username;
+    request["team"] = team;
+
+    m_client->sendData(request);
+}
+
 
 void MainWindow::onHostLeft() {
     ui->line_code_jr->clear();

@@ -34,6 +34,7 @@ protected:
 
 signals:
     void logMessage(const QString &msg);
+    void lobbyUpdated(const QList<QString> &redTeam, const QList<QString> &blueTeam);
 
 public slots:
     bool startServer(quint16 port);
@@ -57,7 +58,6 @@ private:
     LobbyWindow *m_lobbyWindow;
     int m_readyCount = 0;
     int m_requiredReadyCount = 0;
-
 };
 
 #endif // SERVER_H

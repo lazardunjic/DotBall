@@ -38,7 +38,7 @@ signals:
     void playerJoined(const QString &username);
     void playerLeft(const QString &username);
     void joinedStatusChanged(bool joined);
-    void lobbyUpdated();
+    void lobbyUpdated(const QList<QString> &redTeam, const QList<QString> &blueTeam);
 
 private:
     QTcpSocket *m_socket;
