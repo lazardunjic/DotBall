@@ -53,6 +53,9 @@
       <height>800</height>
      </rect>
     </property>
+    <property name="autoFillBackground">
+     <bool>false</bool>
+    </property>
     <property name="styleSheet">
      <string notr="true">font: 500 20pt &quot;Horta&quot;;
 height: 50px;
@@ -604,7 +607,7 @@ border: none;</string>
     </widget>
     <widget class="LobbyWindow" name="lobby">
      <property name="styleSheet">
-      <string notr="true">background-image: url(:/images/lobby1.png);</string>
+      <string notr="true"/>
      </property>
      <widget class="QListWidget" name="list_redTeam_lobby">
       <property name="geometry">

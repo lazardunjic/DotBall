@@ -158,9 +158,6 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
         QString username = json["username"].toString();
         QString team = json["team"].toString();
 
-        qDebug() << "Client " << username <<  " left " << team << " team.";
-
-
         QList<QString> redTeam;
         QJsonArray redArray = json["redTeam"].toArray();
         for (const QJsonValue &value : redArray) {
@@ -170,7 +167,7 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
         QList<QString> blueTeam;
         QJsonArray blueArray = json["blueTeam"].toArray();
         for (const QJsonValue &value : blueArray) {
-            redTeam.append(value.toString());
+            blueTeam.append(value.toString());
         }
 
         if (team == "red") {

@@ -159,31 +159,11 @@ void Client::sendData(const QJsonObject &data){
     clientStream << QJsonDocument(data).toJson(QJsonDocument::Compact);
 }
 
-
 //Lobby
 void Client::setLobbyWindow(LobbyWindow *lobbyWindow) {
     m_lobbyWindow = lobbyWindow;
 }
 
-
-//ove dve su potencijalni visak, pokusacu da objedinim update u jedno
-void Client::addPlayerToTeam(const QString &team, const QString &username) {
-    QJsonObject request;
-    request["type"] = "add_player";
-    request["team"] = team;
-    request["username"] = username;
-
-    //sendData(request, "add_player");
-}
-
-void Client::removePlayerFromTeam(const QString &team, const QString &username){
-    QJsonObject request;
-    request["type"] = "remove_player";
-    request["team"] = team;
-    request["username"] = username;
-
-    //sendData(request, "remove_player");
-}
 void Client::sendReadySignal() {
 
     if (m_readySent) {

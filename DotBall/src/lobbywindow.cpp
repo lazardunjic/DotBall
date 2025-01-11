@@ -25,7 +25,6 @@ bool LobbyWindow::addPlayerToRedTeam(const QString& playerName)
         added=true;
 
         emit playerSelectedTeam(playerName, "red");
-        //emit lobbyChanged();
     }
 
     return added;
@@ -39,7 +38,6 @@ bool LobbyWindow::addPlayerToBlueTeam(const QString& playerName)
         added=true;
 
         emit playerSelectedTeam(playerName, "blue");
-        //emit lobbyChanged();
     }
 
     return added;

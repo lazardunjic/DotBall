@@ -42,9 +42,6 @@ MainWindow::MainWindow(QWidget *parent)
         qDebug() << "Failed to cast QWidget to LobbyWindow";
     }
 
-    //ovo NE DIRAJ, mora ovde!
-    //connect(m_lobbyWindow, &LobbyWindow::lobbyChanged, this, &MainWindow::onLobbyChanged);
-
     connect(m_lobbyWindow, &LobbyWindow::playerSelectedTeam, this, &MainWindow::onPlayerSelectedTeam);
     connect(m_lobbyWindow, &LobbyWindow::playerLeftTeam, this, &MainWindow::onPlayerLeftTeam);
     connect(m_server, &Server::lobbyUpdated, this, &MainWindow::onLobbyChanged);
@@ -167,19 +164,19 @@ void MainWindow::paintEvent(QPaintEvent *event)
     painter.drawPixmap(this->rect(), background);
 
     // Provera trenutne stranice u stackedWidget-u
-    if (ui->stackedWidget->currentWidget() == ui->joinpage) {
-        //  Randomizovana pozadina za "joinpage"
+    if (ui->stackedWidget->currentWidget() == ui->joinpage) { //Randomizovana pozadina za "joinpage"
         int randomNum = QRandomGenerator::global()->bounded(2) + 1;
         QPixmap backgroundJoinPage(":/images/lobby" + QString::number(randomNum) + ".png");
         painter.drawPixmap(ui->joinpage->geometry(), backgroundJoinPage);
-    } else if (ui->stackedWidget->currentWidget() == ui->createpage) {
-        // Randomizovana pozadina za "createpage"
+
+    } else if (ui->stackedWidget->currentWidget() == ui->createpage) { //Randomizovana pozadina za "createpage"
         int randomNum = QRandomGenerator::global()->bounded(2) + 1;
         QPixmap backgroundCreatePage(":/images/lobby" + QString::number(randomNum) + ".png");
         painter.drawPixmap(ui->createpage->geometry(), backgroundCreatePage);
+
     }else if (ui->stackedWidget->currentWidget() == ui->lobby) {
         QPixmap backgroundLobby(":/images/lobby1.png");
-        painter.drawPixmap(ui->createpage->geometry(), backgroundLobby);
+        painter.drawPixmap(ui->lobby->geometry() , backgroundLobby);
     }
 }
 
@@ -300,17 +297,23 @@ void MainWindow::handleLeaveLobbyClicked(){
         ui->stackedWidget->setCurrentWidget(ui->firstpage);
     }else{
         QString username = ui->line_username_jr->text();
-        playerLeft(username);
+        QString team;
         ui->line_code_jr->clear();
         ui->line_username_jr->clear();
 
-        if(m_lobbyWindow->getRedTeam().contains(username) && m_lobbyWindow->removePlayer(username))
+        if(m_lobbyWindow->getRedTeam().contains(username) && m_lobbyWindow->removePlayer(username)){
             removeListItem(ui->list_redTeam_lobby, username);
-        else if(m_lobbyWindow->getBlueTeam().contains(username) && m_lobbyWindow->removePlayer(username)){
+            team = "red";
+        }else if(m_lobbyWindow->getBlueTeam().contains(username) && m_lobbyWindow->removePlayer(username)){
             removeListItem(ui->list_blueTeam_lobby, username);
+            team = "blue";
         }
 
-        ui->stackedWidget->setCurrentWidget(ui->firstpage);
+        onPlayerLeftTeam(username, team);
+        removeListItem((team == "blue" ? ui->list_blueTeam_lobby : ui->list_redTeam_lobby), username);
+        playerLeft(username);
+
+        ui->stackedWidget->setCurrentWidget(ui->firstpage);        
     }
 }
 
@@ -364,7 +367,7 @@ void MainWindow::handleRedLobbyClicked()
 
 void MainWindow::handleBlueLobbyClicked()
 {
-    QString hostName=m_settings.username();
+    QString hostName = m_settings.username();
     QString playerName = getPlayerUsername();
 
     if (!playerName.isEmpty()) {
@@ -470,6 +473,7 @@ void MainWindow::onPlayerLeftTeam(const QString &username, const QString &team){
     request["team"] = team;
 
     m_client->sendData(request);
+    qDebug() << username << "left" << team;
 }
 
 
