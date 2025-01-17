@@ -71,6 +71,7 @@ private slots:
     void joinedIn(const QString &username);
     void joinFailed(const QString &reason);
     void playerLeft(const QString &username);
+    void syncTeamLists();
 
 private:
     Ui::MainWindow *ui;

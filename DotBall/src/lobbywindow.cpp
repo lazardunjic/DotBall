@@ -45,16 +45,24 @@ void LobbyWindow::clearLobby()
     m_blueTeamList.clear();
 }
 
-void LobbyWindow::updateLobbyFromServer(const QList<QString> &redTeam, const QList<QString> &blueTeam) {
-    clearLobby();
+void LobbyWindow::updateLobbyFromServer(const QList<QString>& redTeam, const QList<QString>& blueTeam) {
+    // Dodavanje novih igrača u crveni tim
     for (const QString& player : redTeam) {
-        m_redTeamList.append(player);
+        if (!m_redTeamList.contains(player)) {
+            m_redTeamList.append(player);
+            emit playerSelectedTeam(player, "red");
+        }
     }
-    for (const QString& player : blueTeam) {
-        m_blueTeamList.append(player);
-    }
-}
 
+    // Dodavanje novih igrača u plavi tim
+    for (const QString& player : blueTeam) {
+        if (!m_blueTeamList.contains(player)) {
+            m_blueTeamList.append(player);
+            emit playerSelectedTeam(player, "blue");
+        }
+    }
+
+}
 
 bool LobbyWindow::containsString(QListWidget* listWidget, const QString& searchString)
 {
@@ -82,11 +90,14 @@ bool LobbyWindow::removePlayer(const QString &username) {
         if(m_redTeamList.contains(username)){
             m_redTeamList.removeOne(username);
             emit playerLeftTeam(username, "red");
+            updateLobbyFromServer(m_redTeamList,m_blueTeamList);
         }
 
         if(m_blueTeamList.contains(username)){
             m_blueTeamList.removeOne(username);
             emit playerLeftTeam(username, "blue");
+            updateLobbyFromServer(m_redTeamList,m_blueTeamList);
+
         }
 
         return true;

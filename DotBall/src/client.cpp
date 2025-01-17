@@ -124,6 +124,7 @@ void Client::jsonReceived(const QJsonObject &doc) {
 
 }
 
+
 void Client::onReadyRead(){
     QByteArray jsonData;
     QDataStream socketStream(m_socket);
