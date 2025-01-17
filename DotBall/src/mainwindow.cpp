@@ -44,6 +44,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     connect(m_lobbyWindow, &LobbyWindow::playerSelectedTeam, this, &MainWindow::onPlayerSelectedTeam);
     connect(m_lobbyWindow, &LobbyWindow::playerLeftTeam, this, &MainWindow::onPlayerLeftTeam);
+
     connect(m_server, &Server::lobbyUpdated, this, &MainWindow::onLobbyChanged);
     connect(m_client, &Client::lobbyUpdated, this, &MainWindow::onLobbyChanged);
 
@@ -288,11 +289,9 @@ void MainWindow::handleLeaveLobbyClicked(){
         ui->line_code_cg->clear();
         ui->line_username_cg->clear();
 
-        if(m_lobbyWindow->getRedTeam().contains(m_settings.username()) && m_lobbyWindow->removePlayer(m_settings.username()))
-            removeListItem(ui->list_redTeam_lobby, m_settings.username());
-        else if(m_lobbyWindow->getBlueTeam().contains(m_settings.username()) && m_lobbyWindow->removePlayer(m_settings.username())){
-            removeListItem(ui->list_blueTeam_lobby, m_settings.username());
-        }
+        m_lobbyWindow->clearLobby();
+        ui->list_redTeam_lobby->clear();
+        ui->list_blueTeam_lobby->clear();
 
         ui->stackedWidget->setCurrentWidget(ui->firstpage);
     }else{
@@ -310,7 +309,6 @@ void MainWindow::handleLeaveLobbyClicked(){
         }
 
         onPlayerLeftTeam(username, team);
-        removeListItem((team == "blue" ? ui->list_blueTeam_lobby : ui->list_redTeam_lobby), username);
         playerLeft(username);
 
         ui->stackedWidget->setCurrentWidget(ui->firstpage);        
@@ -343,10 +341,9 @@ void MainWindow::handleCreateBackClicked()
 
 void MainWindow::handleRedLobbyClicked()
 {
-    QString hostName = m_settings.username();
-    QString playerName = getPlayerUsername();
+    if (!m_isHost) {
+        QString playerName = getPlayerUsername();
 
-    if (!playerName.isEmpty()) {
         if(m_lobbyWindow->addPlayerToRedTeam(playerName))
             ui->list_redTeam_lobby->addItem(playerName);
         else if(m_lobbyWindow->getBlueTeam().contains(playerName) && m_lobbyWindow->removePlayer(playerName)){
@@ -355,6 +352,8 @@ void MainWindow::handleRedLobbyClicked()
                 ui->list_redTeam_lobby->addItem(playerName);
         }
     }else { //onda je host
+        QString hostName = m_settings.username();
+
         if(m_lobbyWindow->addPlayerToRedTeam(hostName)) //ako je dodat u listu, dodaj ga u listvidzet u lobiju
              ui->list_redTeam_lobby->addItem(hostName);
         else if(m_lobbyWindow->getBlueTeam().contains(hostName) && m_lobbyWindow->removePlayer(hostName)){
@@ -367,10 +366,9 @@ void MainWindow::handleRedLobbyClicked()
 
 void MainWindow::handleBlueLobbyClicked()
 {
-    QString hostName = m_settings.username();
-    QString playerName = getPlayerUsername();
+    if (!m_isHost) {
+        QString playerName = getPlayerUsername();
 
-    if (!playerName.isEmpty()) {
         if(m_lobbyWindow->addPlayerToBlueTeam(playerName))
             ui->list_blueTeam_lobby->addItem(playerName);
 
@@ -381,6 +379,8 @@ void MainWindow::handleBlueLobbyClicked()
         }
 
     }else {//onda je host
+        QString hostName = m_settings.username();
+
         if(m_lobbyWindow->addPlayerToBlueTeam(hostName)) //ako je dodat u listu, dodaj ga u listvidzet u lobiju
             ui->list_blueTeam_lobby->addItem(hostName);
         else if(m_lobbyWindow->getRedTeam().contains(hostName) && m_lobbyWindow->removePlayer(hostName)){
@@ -423,28 +423,46 @@ QString MainWindow::getGameCode() const {
 }
 
 void MainWindow::onLobbyChanged(const QList<QString> &redTeam, const QList<QString> &blueTeam) {
-    ui->list_redTeam_lobby->clear();
-    ui->list_blueTeam_lobby->clear();
-
-    for (const QString &player : redTeam) {
-        ui->list_redTeam_lobby->addItem(player);
+    for(const QString &player : redTeam){
+        if(ui->list_redTeam_lobby->findItems(player, Qt::MatchExactly).isEmpty()){
+            ui->list_redTeam_lobby->addItem(player);
+        }
     }
 
-    for (const QString &player : blueTeam) {
-        ui->list_blueTeam_lobby->addItem(player);
+    for (int i = 0; i < ui->list_redTeam_lobby->count(); ++i){
+        QListWidgetItem *item = ui->list_redTeam_lobby->item(i);
+        if (!redTeam.contains(item->text())){
+            delete ui->list_redTeam_lobby->takeItem(i);
+            --i;
+        }
+    }
+
+    for(const QString &player : blueTeam){
+        if(ui->list_blueTeam_lobby->findItems(player, Qt::MatchExactly).isEmpty()){
+            ui->list_blueTeam_lobby->addItem(player);
+        }
+    }
+
+    for(int i = 0; i < ui->list_blueTeam_lobby->count(); ++i){
+        QListWidgetItem *item = ui->list_blueTeam_lobby->item(i);
+        if (!blueTeam.contains(item->text())) {
+            delete ui->list_blueTeam_lobby->takeItem(i);
+            --i;
+        }
     }
 }
-
 
 void MainWindow::onPlayerSelectedTeam(const QString &username, const QString &team){
     QList<QString> red = m_lobbyWindow->getRedTeam();
     QList<QString> blue = m_lobbyWindow->getBlueTeam();
 
     if(m_isHost){
-        m_server->updateLobby(red, blue);
-
+        m_server->updateLobby(red, blue, "host");
     }else{
         QJsonObject request;
+        request["type"] = "team_selection";
+        request["username"] = username;
+        request["team"] = team;
 
         QJsonArray redArray;
         for (const QString &player : red) {
@@ -456,9 +474,6 @@ void MainWindow::onPlayerSelectedTeam(const QString &username, const QString &te
             blueArray.append(player);
         }
 
-        request["type"] = "team_selection";
-        request["username"] = username;
-        request["team"] = team;
         request["redTeam"] = redArray;
         request["blueTeam"] = blueArray;
 

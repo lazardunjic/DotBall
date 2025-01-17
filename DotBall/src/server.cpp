@@ -6,6 +6,9 @@
 #include <QJsonValue>
 #include <QJsonArray>
 #include <QTimer>
+#include <QSet>
+#include <QList>
+#include <QString>
 
 Server::Server(QObject *parent)
     : QTcpServer(parent)
@@ -126,11 +129,8 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
         sendJson(sender, response);
 
     }else if(messageType == "team_selection") {
-
         QString username = json["username"].toString();
         QString team = json["team"].toString();
-
-        qDebug() << "Client " << username <<  " selected " << team << " team.";
 
         QList<QString> redTeam;
         QJsonArray redArray = json["redTeam"].toArray();
@@ -150,7 +150,7 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
             blueTeam.append(username);
         }
 
-        updateLobby(redTeam, blueTeam);
+        updateLobby(redTeam, blueTeam, "client");
 
     }else if(messageType == "remove_from_team") {
 
@@ -175,7 +175,7 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
             blueTeam.removeIf([&username](const QString &player) {  return player == username;  });
         }
 
-        updateLobby(redTeam, blueTeam);
+        updateLobby(redTeam, blueTeam, "client");
 
     }else if (messageType == "ready") {
         m_readyCount++;
@@ -201,7 +201,7 @@ void Server::sendCode(const QString &code){
 }
 
 //Lobby
-void Server::updateLobby(QList<QString> &red, QList<QString> &blue) {
+void Server::updateLobby(QList<QString> &red, QList<QString> &blue, const QString from) {
     QJsonObject lobbyState;
     QJsonArray redTeamArray, blueTeamArray;
 
@@ -222,7 +222,9 @@ void Server::updateLobby(QList<QString> &red, QList<QString> &blue) {
     lobbyState["blue_team"] = blueTeamArray;
 
     broadcast(lobbyState, nullptr);
-    emit lobbyUpdated(red, blue);
+
+    if(from == "client")
+        emit lobbyUpdated(red, blue);
 }
 
 void Server::startNewGame() {

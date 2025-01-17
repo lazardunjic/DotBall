@@ -109,13 +109,11 @@ void Client::jsonReceived(const QJsonObject &doc) {
         for (const QJsonValue &value : redTeamArray) {
             QJsonObject playerObject = value.toObject();
             redTeam.append(playerObject["username"].toString());
-            qDebug() << "from server red: " << playerObject["username"].toString();
         }
 
         for (const QJsonValue &value : blueTeamArray) {
             QJsonObject playerObject = value.toObject();
             blueTeam.append(playerObject["username"].toString());
-            qDebug() << "from server blue: " << playerObject["username"].toString();
         }
 
         emit lobbyUpdated(redTeam, blueTeam);

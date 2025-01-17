@@ -24,7 +24,7 @@ public:
     explicit Server(QObject *parent = nullptr);
     ~Server();
     void notifyHostLeft();
-    void updateLobby(QList<QString> &red, QList<QString> &blue);
+    void updateLobby(QList<QString> &red, QList<QString> &blue, const QString from);
     void startNewGame();
 
 protected:

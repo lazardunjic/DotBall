@@ -19,28 +19,24 @@ void LobbyWindow::setMaxPlayersPerTeam(int maxPlayers)
 
 bool LobbyWindow::addPlayerToRedTeam(const QString& playerName)
 {
-    bool added = false;
     if (!m_redTeamList.contains(playerName) && !m_blueTeamList.contains(playerName) && m_redTeamList.size() < m_maxPlayersPerTeam) {
         m_redTeamList.append(playerName);
-        added=true;
-
         emit playerSelectedTeam(playerName, "red");
+        return true;
     }
 
-    return added;
+    return false;
 }
 
 bool LobbyWindow::addPlayerToBlueTeam(const QString& playerName)
 {
-    bool added=false;
     if (!m_redTeamList.contains(playerName) && !m_blueTeamList.contains(playerName) && m_blueTeamList.size() < m_maxPlayersPerTeam) {
         m_blueTeamList.append(playerName);
-        added=true;
-
         emit playerSelectedTeam(playerName, "blue");
+        return true;
     }
 
-    return added;
+    return false;
 }
 
 void LobbyWindow::clearLobby()
