@@ -26,7 +26,6 @@ bool Server::startServer(quint16 port){
     qDebug() << "Server started on port" << port;
     m_isRunning = true;
 
-    setLobbyWindow(m_lobbyWindow);
     return true;
 }
 
@@ -142,7 +141,7 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
         QList<QString> blueTeam;
         QJsonArray blueArray = json["blueTeam"].toArray();
         for (const QJsonValue &value : blueArray) {
-            redTeam.append(value.toString());
+            blueTeam.append(value.toString());
         }
 
         if (team == "red") {
@@ -202,10 +201,6 @@ void Server::sendCode(const QString &code){
 }
 
 //Lobby
-void Server::setLobbyWindow(LobbyWindow *lobbyWindow) {
-    m_lobbyWindow = lobbyWindow;
-}
-
 void Server::updateLobby(QList<QString> &red, QList<QString> &blue) {
     QJsonObject lobbyState;
     QJsonArray redTeamArray, blueTeamArray;

@@ -24,11 +24,9 @@ public:
     explicit Server(QObject *parent = nullptr);
     ~Server();
     void notifyHostLeft();
-    void setLobbyWindow(LobbyWindow *lobbyWindow);
-    //void addPlayerToLobby(const QString &username);
-    //void removePlayerFromLobby(const QString &username);
     void updateLobby(QList<QString> &red, QList<QString> &blue);
     void startNewGame();
+
 protected:
     void incomingConnection(qintptr socketDescriptor) override;
 
@@ -55,7 +53,6 @@ private:
     QVector<Controller *> m_clients;
     NewGameSettings m_settings;
     bool m_isRunning = false;
-    LobbyWindow *m_lobbyWindow;
     int m_readyCount = 0;
     int m_requiredReadyCount = 0;
 };

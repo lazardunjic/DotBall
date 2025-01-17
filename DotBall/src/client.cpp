@@ -160,10 +160,6 @@ void Client::sendData(const QJsonObject &data){
 }
 
 //Lobby
-void Client::setLobbyWindow(LobbyWindow *lobbyWindow) {
-    m_lobbyWindow = lobbyWindow;
-}
-
 void Client::sendReadySignal() {
 
     if (m_readySent) {

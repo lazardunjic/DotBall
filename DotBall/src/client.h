@@ -5,7 +5,6 @@
 #include <QTcpSocket>
 #include <QJsonObject>
 
-#include "lobbywindow.h"
 class Client : public QObject {
     Q_OBJECT
     Q_DISABLE_COPY(Client)
@@ -14,7 +13,6 @@ public:
     explicit Client(QObject *parent = nullptr);
     ~Client();
     bool getJoinedStatus();
-    void setLobbyWindow(LobbyWindow *lobbyWindow);
     void sendReadySignal();
 
 
@@ -34,7 +32,7 @@ signals:
     void hostLeft();
     void joined();
     void joinError(const QString &msg);
-    void dataReceived(const QString &sender); //client prima podatke, izvuci podatke iz jsona i proslediti client-u da azurira, nije potpun potpis, TODO: DORADITI
+    void dataReceived(const QString &sender);
     void playerJoined(const QString &username);
     void playerLeft(const QString &username);
     void joinedStatusChanged(bool joined);
@@ -47,7 +45,6 @@ private:
     void jsonReceived(const QJsonObject &doc); //obrada podataka sa servera
     void addPlayerToTeam(const QString &team, const QString &username);
     void removePlayerFromTeam(const QString &team, const QString &username);
-    LobbyWindow *m_lobbyWindow;
     bool m_readySent = false; // Praćenje da li je klijent već poslao signal "ready"
 
 };

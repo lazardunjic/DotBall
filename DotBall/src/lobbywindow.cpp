@@ -94,7 +94,6 @@ bool LobbyWindow::removePlayer(const QString &username) {
         }
 
         return true;
-        emit lobbyChanged();
 
     }else{
         return false;
