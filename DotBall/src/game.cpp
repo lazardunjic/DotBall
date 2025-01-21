@@ -74,15 +74,11 @@ Game::~Game()
 void Game::playGame()
 {
 
-
         if(isGoal() == FIRST_TEAM_SCORED){
             static bool procesingFirstTeamGoal = false;
             if(!procesingFirstTeamGoal){
                 procesingFirstTeamGoal = true;
                 m_ball->setSlowDownFactor(0.86);
-
-
-
                 QTimer::singleShot(1000, this, [this](){
                     m_ball->setSlowDownFactor(0.99);
                     setBeginingPositions();
@@ -90,7 +86,13 @@ void Game::playGame()
                     procesingFirstTeamGoal = false;
                     setBallHolder(m_teams.second);
                 });
+
+                for(auto player : m_teams.second->playerNodes()){
+                    player->setDissalowedLine(m_field->middleLine());
+                    player->setDissalowedCircle(m_field->middleCircle());
+                }
             }
+
         }
         else if(isGoal() == SECOND_TEAM_SCORED){
             static bool procesingSecondTeamGoal = false;
@@ -108,13 +110,17 @@ void Game::playGame()
                     procesingSecondTeamGoal = false;
                     setBallHolder(m_teams.first);
                 });
+
+                for(auto player : m_teams.first->playerNodes()){
+                    player->setDissalowedLine(m_field->middleLine());
+                    player->setDissalowedCircle(m_field->middleCircle());
+                }
             }
         }
         else{
             QString newScore = QString::number(m_teams.first->getGoalNum()) + " : " + QString::number(m_teams.second->getGoalNum());
             m_field->setScoreText(newScore);
         }
-
 
 }
 
