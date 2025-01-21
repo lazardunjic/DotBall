@@ -86,7 +86,6 @@ void Game::playGame()
                     procesingFirstTeamGoal = false;
                     setBallHolder(m_teams.second);
                 });
-
                 for(auto player : m_teams.second->playerNodes()){
                     player->setDissalowedLine(m_field->middleLine());
                     player->setDissalowedCircle(m_field->middleCircle());
@@ -120,6 +119,13 @@ void Game::playGame()
         else{
             QString newScore = QString::number(m_teams.first->getGoalNum()) + " : " + QString::number(m_teams.second->getGoalNum());
             m_field->setScoreText(newScore);
+        }
+
+        if(m_ball->speed().x() != 0 || m_ball->speed().y() != 0){
+            for(auto player : m_field->players()){
+                player->setDissalowedLine(nullptr);
+                player->setDissalowedCircle(nullptr);
+            }
         }
 
 }
