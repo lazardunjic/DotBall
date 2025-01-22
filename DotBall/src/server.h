@@ -3,9 +3,6 @@
 
 #include "controller.h"
 #include "newGameSettings.h"
-#include "player.h"
-#include "lobbywindow.h"
-
 
 #include <QTcpServer>
 #include <QTcpSocket>
@@ -26,6 +23,8 @@ public:
     void notifyHostLeft();
     void updateLobby(QList<QString> &red, QList<QString> &blue, const QString from);
     void startNewGame();
+    void setSettings(NewGameSettings &settings);
+    void updateSettings();
 
 protected:
     void incomingConnection(qintptr socketDescriptor) override;

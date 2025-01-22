@@ -76,6 +76,7 @@ private slots:
 private:
     Ui::MainWindow *ui;
     NewGameSettings m_settings;
+    NewGameSettings m_clientSettings;
     QMediaPlayer *player;
     QAudioOutput *audioOutput;
     Timer *m_timer;

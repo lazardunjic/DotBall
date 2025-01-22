@@ -1,5 +1,10 @@
 #include "newGameSettings.h"
 
+NewGameSettings::~NewGameSettings()
+{
+
+}
+
 void NewGameSettings::setUsername(const QString &newUsername)
 {
     m_username = newUsername;

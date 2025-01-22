@@ -78,9 +78,8 @@ void Server::userError(Controller *sender)
     emit logMessage(QString("Error: "));
 }
 
-
-//Communication
 void Server::broadcast(const QJsonObject &message, Controller *exclude) {
+    //qDebug() << "Broadcasting message:" << QJsonDocument(message).toJson(QJsonDocument::Compact);
     for (Controller *worker : m_clients) {
         if (worker == exclude)
             continue;
@@ -111,7 +110,6 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
         QString receivedCode = json["code"].toString();
 
         QString hostCode = m_settings.generatedCode();
-        qDebug() << "Host code:" << hostCode << ", Received code:" << receivedCode;
 
         QJsonObject response;
 
@@ -119,7 +117,10 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
             response["type"] = "join_status";
             response["status"] = "accepted";
             response["message"] = "Successfully joined the game!";
+            //response["red_team"]
+            //response["blue_team"]
             sender->setUsername(username);
+            updateSettings();
         } else {
             response["type"] = "join_status";
             response["status"] = "rejected";
@@ -238,3 +239,16 @@ void Server::startNewGame() {
     m_readyCount = 0;
 }
 
+void Server::setSettings(NewGameSettings &settings) {
+    m_settings = settings;
+}
+
+void Server::updateSettings(){
+    QJsonObject settingsMessage;
+    settingsMessage["type"] = "settings_update";
+    settingsMessage["players_per_team"] = m_settings.numOfPlayers();
+    settingsMessage["max_goals"] = m_settings.maxGoals();
+    settingsMessage["time_limit"] = m_settings.timeLimit();
+
+    broadcast(settingsMessage, nullptr);
+}

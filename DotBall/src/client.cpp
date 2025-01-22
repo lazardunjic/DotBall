@@ -98,6 +98,20 @@ void Client::jsonReceived(const QJsonObject &doc) {
             qDebug() << "Join failed:" << message;
         }
 
+    }else if (messageType == "settings_update"){
+        int playersPerTeam = doc["players_per_team"].toInt();
+        //int maxGoals = doc["max_goals"].toInt();
+        //int timeLimit = doc["time_limit"].toInt();
+        //QString gameMode = doc["game_mode"].toString();
+        m_settings.setNumOfPlayers(playersPerTeam);
+
+
+        //if (gameMode == "timer") {
+        //    m_settings.setTimerMode(timeLimit);
+        //} else if (gameMode == "goals") {
+        //    m_settings.setGoalLimitMode(maxGoals);
+        //}
+
     }else if (messageType == "lobby_update") {
         qDebug() << "received update from server";
         QJsonArray redTeamArray = doc["red_team"].toArray();
@@ -120,10 +134,11 @@ void Client::jsonReceived(const QJsonObject &doc) {
     }
     else if (messageType == "start_game") {
         qDebug() << "Server signaled that the game is starting!";
+    }else {
+        qDebug() << "Unknown message type received:" << messageType;
     }
 
 }
-
 
 void Client::onReadyRead(){
     QByteArray jsonData;
@@ -140,9 +155,7 @@ void Client::onReadyRead(){
                 if (jsonDoc.isObject())
                     jsonReceived(jsonDoc.object());
             }
-            // citaj jos datoteka ako ima
         } else {
-            //neuspelo citanje
             break;
         }
     }
@@ -158,18 +171,21 @@ void Client::sendData(const QJsonObject &data){
     clientStream << QJsonDocument(data).toJson(QJsonDocument::Compact);
 }
 
-//Lobby
 void Client::sendReadySignal() {
 
     if (m_readySent) {
         qDebug() << "Ready signal already sent, ignoring...";
-        return; // Signal je već poslat, ignorisi dalje akcije.
+        return;
     }
     if (m_socket->state() == QAbstractSocket::ConnectedState) {
         QJsonObject readyMessage;
         readyMessage["type"] = "ready";
-        sendData(readyMessage); // Koristimo već postojeću metodu za slanje JSON podataka
+        sendData(readyMessage);
         qDebug() << "Ready signal sent to server.";
         m_readySent=true;
     }
+}
+
+NewGameSettings& Client::getSettings(){
+    return m_settings;
 }

@@ -23,6 +23,7 @@ private:
 
 public:
     NewGameSettings();
+    ~NewGameSettings();
     NewGameSettings(const QString &username, int numOfPlayers, const QString &generatedCode, int maxGoals = 3, int timeLimit = 3);
 
     void setTimerMode(int timeLimit);

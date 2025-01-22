@@ -5,6 +5,8 @@
 #include <QTcpSocket>
 #include <QJsonObject>
 
+#include "newGameSettings.h"
+
 class Client : public QObject {
     Q_OBJECT
     Q_DISABLE_COPY(Client)
@@ -13,6 +15,7 @@ public:
     explicit Client(QObject *parent = nullptr);
     ~Client();
     bool getJoinedStatus();
+    NewGameSettings& getSettings();
     void sendReadySignal();
 
 
@@ -40,6 +43,7 @@ signals:
 
 private:
     QTcpSocket *m_socket;
+    NewGameSettings m_settings;
     bool m_joined;
     bool m_hostLeft;
     void jsonReceived(const QJsonObject &doc); //obrada podataka sa servera
