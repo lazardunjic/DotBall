@@ -86,7 +86,7 @@ void Game::playGame()
                     procesingFirstTeamGoal = false;
                     setBallHolder(m_teams.second);
                 });
-                for(auto player : m_teams.second->playerNodes()){
+                for(auto player : m_teams.first->playerNodes()){
                     player->setDissalowedLine(m_field->middleLine());
                     player->setDissalowedCircle(m_field->middleCircle());
                 }
@@ -110,7 +110,7 @@ void Game::playGame()
                     setBallHolder(m_teams.first);
                 });
 
-                for(auto player : m_teams.first->playerNodes()){
+                for(auto player : m_teams.second->playerNodes()){
                     player->setDissalowedLine(m_field->middleLine());
                     player->setDissalowedCircle(m_field->middleCircle());
                 }
