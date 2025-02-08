@@ -21,10 +21,12 @@ public:
     explicit Server(QObject *parent = nullptr);
     ~Server();
     void notifyHostLeft();
-    void updateLobby(QList<QString> &red, QList<QString> &blue, const QString from);
+    void updateLobby(QList<QString> &red, QList<QString> &blue, const QString from, Controller *excludeClient);
     void startNewGame();
     void setSettings(NewGameSettings &settings);
-    void updateSettings();
+    void updateClientSettings();
+    void notifyPlayerJoined(const QString &username);
+    void notifyPlayerLeftGame(const QString &username, const QString &team);
 
 protected:
     void incomingConnection(qintptr socketDescriptor) override;
@@ -32,11 +34,12 @@ protected:
 signals:
     void logMessage(const QString &msg);
     void lobbyUpdated(const QList<QString> &redTeam, const QList<QString> &blueTeam);
+    void playerJoined(const QString &username);
+    void playerLeftGame(const QString &username, const QString &team);
 
 public slots:
     bool startServer(quint16 port);
     void stopServer();
-    void sendCode(const QString &code);
 
 private slots:
     void broadcast(const QJsonObject &msg, Controller *exclude);
@@ -48,12 +51,15 @@ private:
     void dataReceived(Controller *sender, const QJsonObject &doc);
     void sendJson(Controller *dest, const QJsonObject &msg);
     void sendGameCodeToClient();
+    void removeFromList(QList<QString> &list, const QString &value);
 
     QVector<Controller *> m_clients;
     NewGameSettings m_settings;
     bool m_isRunning = false;
     int m_readyCount = 0;
     int m_requiredReadyCount = 0;
+    QList<QString> m_redTeam;
+    QList<QString> m_blueTeam;
 };
 
 #endif // SERVER_H

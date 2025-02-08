@@ -94,7 +94,6 @@ void Server::notifyHostLeft() {
     broadcast(msg, nullptr);
 }
 
-
 void Server::sendJson(Controller *destination, const QJsonObject &message) {
     Q_ASSERT(destination);
     destination->sendJson(message);
@@ -105,22 +104,36 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
 
     QString messageType = json["type"].toString();
 
-    if (messageType == "join") {
+    if (messageType == "join_game") {
         QString username = json["username"].toString();
         QString receivedCode = json["code"].toString();
-
-        QString hostCode = m_settings.generatedCode();
-
         QJsonObject response;
 
-        if (hostCode == receivedCode) {
+        if (m_settings.generatedCode() == receivedCode) {
             response["type"] = "join_status";
+            response["username"] = username;
             response["status"] = "accepted";
             response["message"] = "Successfully joined the game!";
-            //response["red_team"]
-            //response["blue_team"]
+
+            QJsonArray redTeamArray;
+            QJsonArray blueTeamArray;
+
+            for (const QString &player : m_redTeam) {
+                redTeamArray.append(player);
+            }
+
+            for (const QString &player : m_blueTeam) {
+                blueTeamArray.append(player);
+            }
+
+            //response["red_team"] = redTeamArray;
+            //response["blue_team"] = blueTeamArray;
+
             sender->setUsername(username);
-            updateSettings();
+            updateClientSettings();
+            notifyPlayerJoined(username);
+            emit playerJoined(username);
+
         } else {
             response["type"] = "join_status";
             response["status"] = "rejected";
@@ -128,6 +141,19 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
         }
 
         sendJson(sender, response);
+
+    }else if(messageType == "leave_notification"){
+        QString username = json["username"].toString();
+        QString team = json["team"].toString();
+
+        if(team == "red"){
+            m_redTeam.removeIf([&username](const QString &player) {  return player == username;  });
+        }else if(team == "blue"){
+            m_blueTeam.removeIf([&username](const QString &player) {  return player == username;  });
+        }
+
+        notifyPlayerLeftGame(username, team);
+        emit playerLeftGame(username, team);
 
     }else if(messageType == "team_selection") {
         QString username = json["username"].toString();
@@ -145,16 +171,17 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
             blueTeam.append(value.toString());
         }
 
-        if (team == "red") {
+        if (team == "red" && !redTeam.contains(username)) {
             redTeam.append(username);
-        }else if (team == "blue") {
+        } else if (team == "blue" && !blueTeam.contains(username)) {
             blueTeam.append(username);
         }
 
-        updateLobby(redTeam, blueTeam, "client");
+        //m_redTeam = redTeam;
+        //m_blueTeam = blueTeam;
+        updateLobby(redTeam, blueTeam, "client", sender);
 
     }else if(messageType == "remove_from_team") {
-
         QString username = json["username"].toString();
         QString team = json["team"].toString();
 
@@ -176,7 +203,9 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
             blueTeam.removeIf([&username](const QString &player) {  return player == username;  });
         }
 
-        updateLobby(redTeam, blueTeam, "client");
+        //m_redTeam = redTeam;
+        //m_blueTeam = blueTeam;
+        updateLobby(redTeam, blueTeam, "client", sender);
 
     }else if (messageType == "ready") {
         m_readyCount++;
@@ -184,25 +213,13 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
 
         // Proveri da li su svi igrači spremni
         if (m_readyCount >= m_requiredReadyCount) {
-
             startNewGame();
         }
     }
 
 }
 
-void Server::sendCode(const QString &code){
-    m_settings.setGeneratedKey(code);
-
-    QJsonObject msg;
-    msg["type"] = "code_update";
-    msg["code"] = code;
-
-    broadcast(msg, nullptr);
-}
-
-//Lobby
-void Server::updateLobby(QList<QString> &red, QList<QString> &blue, const QString from) {
+void Server::updateLobby(QList<QString> &red, QList<QString> &blue, const QString from, Controller *excludeClient) {
     QJsonObject lobbyState;
     QJsonArray redTeamArray, blueTeamArray;
 
@@ -222,10 +239,12 @@ void Server::updateLobby(QList<QString> &red, QList<QString> &blue, const QStrin
     lobbyState["red_team"] = redTeamArray;
     lobbyState["blue_team"] = blueTeamArray;
 
-    broadcast(lobbyState, nullptr);
+    if(from == "host"){ //from host => broadcast to clients
+        broadcast(lobbyState, nullptr);
 
-    if(from == "client")
+    }else if(from == "client"){ //from client => emit signal to host
         emit lobbyUpdated(red, blue);
+    }
 }
 
 void Server::startNewGame() {
@@ -243,12 +262,36 @@ void Server::setSettings(NewGameSettings &settings) {
     m_settings = settings;
 }
 
-void Server::updateSettings(){
+void Server::updateClientSettings(){
     QJsonObject settingsMessage;
     settingsMessage["type"] = "settings_update";
     settingsMessage["players_per_team"] = m_settings.numOfPlayers();
-    settingsMessage["max_goals"] = m_settings.maxGoals();
-    settingsMessage["time_limit"] = m_settings.timeLimit();
+    if(m_settings.getMode()->getModeInfo() == "Timer Mode"){
+        settingsMessage["mode"] = "time";
+        settingsMessage["limit"] = m_settings.timeLimit();
+    }else{
+        settingsMessage["mode"] = "goals";
+        settingsMessage["limit"] = m_settings.maxGoals();
+    }
 
     broadcast(settingsMessage, nullptr);
+}
+
+void Server::notifyPlayerJoined(const QString &username){
+    QJsonObject msg;
+    msg["type"] = "join_notification";
+    msg["message"] = "Player " + username + " joined game!";
+    broadcast(msg, nullptr);
+}
+
+void Server::notifyPlayerLeftGame(const QString &username, const QString &team) {
+    QJsonObject msg;
+    msg["type"] = "leave_game";
+    msg["username"] = username;
+    if(team != "")
+        msg["team"] = team;
+    else
+        msg["team"] = "not_selected";
+
+    broadcast(msg, nullptr);
 }

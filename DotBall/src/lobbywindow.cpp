@@ -19,6 +19,9 @@ void LobbyWindow::setMaxPlayersPerTeam(int maxPlayers)
 
 bool LobbyWindow::addPlayerToRedTeam(const QString& playerName)
 {
+    if(m_redTeamList.size() == 1)
+        return false;
+
     if (!m_redTeamList.contains(playerName) && !m_blueTeamList.contains(playerName) && m_redTeamList.size() < m_maxPlayersPerTeam) {
         m_redTeamList.append(playerName);
         emit playerSelectedTeam(playerName, "red");
@@ -30,6 +33,9 @@ bool LobbyWindow::addPlayerToRedTeam(const QString& playerName)
 
 bool LobbyWindow::addPlayerToBlueTeam(const QString& playerName)
 {
+    if(m_blueTeamList.size() == 1)
+        return false;
+
     if (!m_redTeamList.contains(playerName) && !m_blueTeamList.contains(playerName) && m_blueTeamList.size() < m_maxPlayersPerTeam) {
         m_blueTeamList.append(playerName);
         emit playerSelectedTeam(playerName, "blue");
@@ -46,11 +52,12 @@ void LobbyWindow::clearLobby()
 }
 
 void LobbyWindow::updateLobbyFromServer(const QList<QString>& redTeam, const QList<QString>& blueTeam) {
+
     // Dodavanje novih igrača u crveni tim
     for (const QString& player : redTeam) {
         if (!m_redTeamList.contains(player)) {
             m_redTeamList.append(player);
-            emit playerSelectedTeam(player, "red");
+            //emit playerSelectedTeam(player, "red"); visak
         }
     }
 
@@ -58,7 +65,7 @@ void LobbyWindow::updateLobbyFromServer(const QList<QString>& redTeam, const QLi
     for (const QString& player : blueTeam) {
         if (!m_blueTeamList.contains(player)) {
             m_blueTeamList.append(player);
-            emit playerSelectedTeam(player, "blue");
+            //emit playerSelectedTeam(player, "blue"); visak
         }
     }
 
@@ -85,24 +92,18 @@ const QList<QString>& LobbyWindow::getBlueTeam() const
 }
 
 bool LobbyWindow::removePlayer(const QString &username) {
-    if(m_redTeamList.contains(username) || m_blueTeamList.contains(username)){
+    QString team;
 
-        if(m_redTeamList.contains(username)){
-            m_redTeamList.removeOne(username);
-            emit playerLeftTeam(username, "red");
-            updateLobbyFromServer(m_redTeamList,m_blueTeamList);
-        }
-
-        if(m_blueTeamList.contains(username)){
-            m_blueTeamList.removeOne(username);
-            emit playerLeftTeam(username, "blue");
-            updateLobbyFromServer(m_redTeamList,m_blueTeamList);
-
-        }
-
-        return true;
-
-    }else{
+    if(m_redTeamList.removeOne(username)) {
+        qDebug() << "Host je uklonjen iz crvenog tima, emituj playerLeftTeam!";
+        team = "red";
+    }else if(m_blueTeamList.removeOne(username)) {
+        team = "blue";
+    }else {
         return false;
     }
+
+    emit playerLeftTeam(username, team);
+    return true;
 }
+

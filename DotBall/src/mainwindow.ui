@@ -104,7 +104,7 @@ text-align: center;</string>
       <property name="geometry">
        <rect>
         <x>470</x>
-        <y>370</y>
+        <y>270</y>
         <width>301</width>
         <height>41</height>
        </rect>
@@ -119,97 +119,11 @@ text-align: center;</string>
        <string>CHOOSE GAME MODE:</string>
       </property>
      </widget>
-     <widget class="QLabel" name="label_numOfPlayers_cg">
-      <property name="geometry">
-       <rect>
-        <x>440</x>
-        <y>190</y>
-        <width>301</width>
-        <height>41</height>
-       </rect>
-      </property>
-      <property name="styleSheet">
-       <string notr="true">font: 500 20pt &quot;Horta&quot;;
-height: 50px;
-background: transparent;
-text-align: center;</string>
-      </property>
-      <property name="text">
-       <string>CHOOSE NUMBR OF PLAYERS:</string>
-      </property>
-     </widget>
-     <widget class="QWidget" name="formLayoutWidget">
-      <property name="geometry">
-       <rect>
-        <x>500</x>
-        <y>240</y>
-        <width>101</width>
-        <height>113</height>
-       </rect>
-      </property>
-      <layout class="QFormLayout" name="formLayout">
-       <item row="1" column="1">
-        <widget class="QRadioButton" name="radioButton_2v2_cg">
-         <property name="styleSheet">
-          <string notr="true">QRadioButton {
-    color: white;
-	background-color: rgb(153, 193, 241);
-}
-
-QRadioButton::indicator {
-    width: 20px;
-    height: 20px;
-    border: 2px solid black;
-    border-radius: 10px; 
-    background-color: lightgray;  
-}
-
-QRadioButton::indicator:checked {
-    background-color: rgb(26, 95, 180); 
-}
-</string>
-         </property>
-         <property name="text">
-          <string>2v2</string>
-         </property>
-        </widget>
-       </item>
-       <item row="0" column="1">
-        <widget class="QRadioButton" name="radioButton_1v1_cg">
-         <property name="styleSheet">
-          <string notr="true">QRadioButton {
-    color: white;
-	background-color: rgb(153, 193, 241);
-}
-
-QRadioButton::indicator {
-    width: 20px;
-    height: 20px;
-    border: 2px solid black;
-    border-radius: 10px; 
-    background-color: lightgray;  
-}
-
-QRadioButton::indicator:checked {
-    background-color: rgb(26, 95, 180); 
-}
-</string>
-         </property>
-         <property name="text">
-          <string>1v1</string>
-         </property>
-         <property name="checked">
-          <bool>true</bool>
-         </property>
-        </widget>
-       </item>
-      </layout>
-     </widget>
      <widget class="QWidget" name="formLayoutWidget_2">
       <property name="geometry">
        <rect>
         <x>420</x>
-        <y>410</y>
+        <y>320</y>
         <width>261</width>
         <height>121</height>
        </rect>
@@ -720,12 +634,53 @@ border: none;</string>
        <string>LEAVE</string>
       </property>
      </widget>
+     <widget class="QPushButton" name="pushButton_leave_red">
+      <property name="geometry">
+       <rect>
+        <x>360</x>
+        <y>60</y>
+        <width>41</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: rgb(246, 245, 244);
+color: rgb(192, 28, 40);
+background:transparent;
+background-color: rgb(224, 27, 36);
+</string>
+      </property>
+      <property name="text">
+       <string>X</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pushButton_leave_blue">
+      <property name="geometry">
+       <rect>
+        <x>640</x>
+        <y>60</y>
+        <width>41</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: rgb(28, 113, 216);
+background:transparent;
+background-color: rgb(98, 160, 234);
+</string>
+      </property>
+      <property name="text">
+       <string>X</string>
+      </property>
+     </widget>
      <zorder>list_redTeam_lobby</zorder>
      <zorder>pushButton_red_lobby</zorder>
      <zorder>pushButton_blue_lobby</zorder>
      <zorder>pushButton_ready_lobby</zorder>
      <zorder>pushButton_leave_lobby</zorder>
      <zorder>list_blueTeam_lobby</zorder>
+     <zorder>pushButton_leave_red</zorder>
+     <zorder>pushButton_leave_blue</zorder>
     </widget>
    </widget>
   </widget>

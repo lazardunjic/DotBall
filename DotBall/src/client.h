@@ -17,7 +17,7 @@ public:
     bool getJoinedStatus();
     NewGameSettings& getSettings();
     void sendReadySignal();
-
+    void leaveGame(const QString &username, const QString &team);
 
 public slots:
     void connectToServer(const QHostAddress &address, int port);
@@ -27,7 +27,7 @@ public slots:
     void error(QAbstractSocket::SocketError socketError);
 
 private slots:
-    void onReadyRead(); //ako ima podataka za preuzimanje, preuzima ih
+    void onReadyRead();
 
 signals:
     void connectedToServer();
@@ -38,6 +38,7 @@ signals:
     void dataReceived(const QString &sender);
     void playerJoined(const QString &username);
     void playerLeft(const QString &username);
+    void playerLeftGame(const QString &username, const QString &team);
     void joinedStatusChanged(bool joined);
     void lobbyUpdated(const QList<QString> &redTeam, const QList<QString> &blueTeam);
 

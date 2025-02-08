@@ -1,5 +1,4 @@
 #include "client.h"
-#include "player.h"
 #include <QJsonDocument>
 #include <QJsonArray>
 #include <QDebug>
@@ -59,13 +58,12 @@ void Client::error(QAbstractSocket::SocketError socketError) {
     }
 }
 
-//Join game
 void Client::joinGame(const QString &username, const QString &code){
     if (m_socket->state() == QAbstractSocket::ConnectedState) {
         QDataStream clientStream(m_socket);
         clientStream.setVersion(QDataStream::Qt_DefaultCompiledVersion);
         QJsonObject message;
-        message[QStringLiteral("type")] = QStringLiteral("join");
+        message[QStringLiteral("type")] = QStringLiteral("join_game");
         message[QStringLiteral("username")] = username;
         message[QStringLiteral("code")] = code;
         clientStream << QJsonDocument(message).toJson(QJsonDocument::Compact);
@@ -76,7 +74,6 @@ bool Client::getJoinedStatus(){
     return m_joined;
 }
 
-//Communication
 void Client::jsonReceived(const QJsonObject &doc) {
     QString messageType = doc["type"].toString();
 
@@ -88,9 +85,33 @@ void Client::jsonReceived(const QJsonObject &doc) {
         QString message = doc["message"].toString();
 
         if (status == "accepted") {
+            QString username = doc["username"].toString();
             m_joined = true;
-            emit joinedStatusChanged(m_joined);
             qDebug() << "Join successful:" << message;
+
+            QStringList redTeam;
+            QJsonArray redTeamArray = doc["red_team"].toArray();
+            for (const QJsonValue &player : redTeamArray) {
+                redTeam.append(player.toString());
+            }
+
+            QStringList blueTeam;
+            QJsonArray blueTeamArray = doc["blue_team"].toArray();
+            for (const QJsonValue &player : blueTeamArray) {
+                blueTeam.append(player.toString());
+            }
+
+            // qDebug() << "Trenutno stanje pri ulasku clienta: ";
+            // qDebug() << "Red Team:";
+            // for(QString &rp: redTeam)
+            //     qDebug() << rp;
+            // qDebug() << "Blue Team:" ;
+            // for(QString &bp: blueTeam)
+            //     qDebug() << bp;
+
+            //emit lobbyUpdated(redTeam, blueTeam);
+            emit playerJoined(username);
+            emit joinedStatusChanged(m_joined);
 
         } else if (status == "rejected") {
             m_joined = false;
@@ -98,22 +119,31 @@ void Client::jsonReceived(const QJsonObject &doc) {
             qDebug() << "Join failed:" << message;
         }
 
+    }else if(messageType == "join_notification"){
+        QString message = doc["message"].toString();
+        qDebug() << message;
+
+    }else if(messageType == "leave_game"){
+        QString username = doc["username"].toString();
+        QString team = doc["team"].toString();
+
+        emit playerLeftGame(username, team);
+
     }else if (messageType == "settings_update"){
         int playersPerTeam = doc["players_per_team"].toInt();
-        //int maxGoals = doc["max_goals"].toInt();
-        //int timeLimit = doc["time_limit"].toInt();
-        //QString gameMode = doc["game_mode"].toString();
         m_settings.setNumOfPlayers(playersPerTeam);
 
+        QString gameMode = doc["mode"].toString();
 
-        //if (gameMode == "timer") {
-        //    m_settings.setTimerMode(timeLimit);
-        //} else if (gameMode == "goals") {
-        //    m_settings.setGoalLimitMode(maxGoals);
-        //}
+        if(gameMode == "time"){
+            int timeLimit = doc["limit"].toInt();
+            m_settings.setTimerMode(timeLimit);
+        }else{
+            int goalLimit = doc["limit"].toInt();
+            m_settings.setGoalLimitMode(goalLimit);
+        }
 
     }else if (messageType == "lobby_update") {
-        qDebug() << "received update from server";
         QJsonArray redTeamArray = doc["red_team"].toArray();
         QJsonArray blueTeamArray = doc["blue_team"].toArray();
 
@@ -131,10 +161,11 @@ void Client::jsonReceived(const QJsonObject &doc) {
         }
 
         emit lobbyUpdated(redTeam, blueTeam);
-    }
-    else if (messageType == "start_game") {
+
+    }else if (messageType == "start_game") {
         qDebug() << "Server signaled that the game is starting!";
-    }else {
+
+    }else{
         qDebug() << "Unknown message type received:" << messageType;
     }
 
@@ -184,6 +215,16 @@ void Client::sendReadySignal() {
         qDebug() << "Ready signal sent to server.";
         m_readySent=true;
     }
+}
+
+void Client::leaveGame(const QString &username, const QString &team) {
+    QJsonObject msg;
+    msg["type"] = "leave_notification";
+    msg["username"] = username;
+    msg["team"] = team;
+
+    sendData(msg);
+    disconnectFromServer();
 }
 
 NewGameSettings& Client::getSettings(){

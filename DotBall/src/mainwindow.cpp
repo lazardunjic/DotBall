@@ -76,19 +76,23 @@ void MainWindow::setUpConnections() {
     connect(ui->pushButton_back_jr, &QPushButton::clicked, this, &MainWindow::handleJoinBackClicked);
     connect(ui->pushButton_back_cg, &QPushButton::clicked, this, &MainWindow::handleCreateBackClicked);
     connect(ui->pushButton_host_cg, &QPushButton::clicked, this, &MainWindow::handleHostClicked);
-    connect(ui->pushButton_leave_lobby,&QPushButton::clicked,this,&MainWindow::handleLeaveLobbyClicked);
+    connect(ui->pushButton_leave_lobby,&QPushButton::clicked,this, &MainWindow::handleLeaveLobbyClicked);
+    connect(ui->pushButton_leave_blue, &QPushButton::clicked, this, &MainWindow::handleLeaveBlue);
+    connect(ui->pushButton_leave_red, &QPushButton::clicked, this, &MainWindow::handleLeaveRed);
+
     connect(m_timer, &Timer::timeUpdated, this, &MainWindow::updateTimerDisplay);
     connect(m_timer, &Timer::timeOver, this, &MainWindow::handleGameOver);
 
     //server
+    connect(m_server, &Server::playerJoined, this, &MainWindow::joinedIn);
+    connect(m_server, &Server::playerLeftGame, this, &MainWindow::playerLeft);
+    connect(m_client, &Client::playerJoined, this, &MainWindow::joinedIn);
     connect(m_client, &Client::joinError, this, &MainWindow::joinFailed);
     connect(m_client, &Client::hostLeft, this, &MainWindow::onHostLeft);
-    connect(m_client, &Client::playerJoined, this, &MainWindow::joinedIn);
-    connect(m_client, &Client::playerLeft, this, &MainWindow::playerLeft);
+    connect(m_client, &Client::playerLeftGame, this, &MainWindow::playerLeft);
     connect(ui->pushButton_ready_lobby, &QPushButton::clicked, [this]() {
         m_client->sendReadySignal();
     });
-
 }
 
 void MainWindow::onGameReady()
@@ -236,28 +240,20 @@ void MainWindow::handleHostClicked()
         m_settings.setUsername(hostUsername);
         m_settings.setGeneratedKey(ui->line_code_cg->text());
 
-        //num of players
-        if(ui->radioButton_1v1_cg->isChecked()){
-            m_settings.setNumOfPlayers(1);
-            m_lobbyWindow->setMaxPlayersPerTeam(1);
-        }else if(ui->radioButton_2v2_cg->isChecked()){
-            m_settings.setNumOfPlayers(2);
-            m_lobbyWindow->setMaxPlayersPerTeam(2);
-        }
+        m_settings.setNumOfPlayers(1);
+        m_lobbyWindow->setMaxPlayersPerTeam(1);
 
-        //mode
         if(ui->radioButton_goals_cg->isChecked()){
             m_settings.setGoalLimitMode(ui->spinBox_goals_cg->value());
         }else if(ui->radioButton_timer_cg->isChecked()){
             m_settings.setTimerMode(ui->spinBox_time_cg->value());
         }
 
+        m_server->setSettings(m_settings);
         start_server(2049);
         m_isHost = true;
 
         ui->stackedWidget->setCurrentWidget(ui->lobby);
-        m_server->setSettings(m_settings);
-        m_server->sendCode(m_settings.generatedCode());
 
     }else{
         if(ui->line_username_cg->text().isEmpty()){
@@ -298,6 +294,7 @@ void MainWindow::handleLeaveLobbyClicked(){
         ui->line_code_jr->clear();
         ui->line_username_jr->clear();
 
+        //azuriraj lokalni prikaz
         if(m_lobbyWindow->getRedTeam().contains(username)){
             removeListItem(ui->list_redTeam_lobby, username);
             m_lobbyWindow->removePlayer(username);
@@ -308,8 +305,8 @@ void MainWindow::handleLeaveLobbyClicked(){
             team = "blue";
         }
 
-        onPlayerLeftTeam(username, team);
-        playerLeft(username);
+        //obavesti server da klijent napusta igru
+        m_client->leaveGame(username, team);
 
         ui->stackedWidget->setCurrentWidget(ui->firstpage);        
     }
@@ -346,37 +343,25 @@ void MainWindow::handleRedLobbyClicked()
 
         if(m_lobbyWindow->addPlayerToRedTeam(playerName))
             ui->list_redTeam_lobby->addItem(playerName);
-        else if(m_lobbyWindow->getBlueTeam().contains(playerName) && m_lobbyWindow->removePlayer(playerName)){
-            removeListItem(ui->list_blueTeam_lobby, playerName);
 
-            if(m_lobbyWindow->addPlayerToRedTeam(playerName))
-                ui->list_redTeam_lobby->addItem(playerName);
-        }
-    }else { //onda je host
+    }else {
         QString hostName = m_settings.username();
 
+        if(m_lobbyWindow->addPlayerToRedTeam(hostName))
+            ui->list_redTeam_lobby->addItem(hostName);
 
-        if(m_lobbyWindow->addPlayerToRedTeam(hostName)) //ako je dodat u listu, dodaj ga u listvidzet u lobiju
-             ui->list_redTeam_lobby->addItem(hostName);
-        else if(m_lobbyWindow->getBlueTeam().contains(hostName) && m_lobbyWindow->removePlayer(hostName)){
-            removeListItem(ui->list_blueTeam_lobby, hostName);
-
-            if(m_lobbyWindow->addPlayerToRedTeam(hostName))
-                ui->list_redTeam_lobby->addItem(hostName);
-        }
     }
 
-    QList<QString> crveni=m_lobbyWindow->getRedTeam();
-    QList<QString> plavi=m_lobbyWindow->getBlueTeam();
+    // QList<QString> crveni=m_lobbyWindow->getRedTeam();
+    // QList<QString> plavi=m_lobbyWindow->getBlueTeam();
 
-    qDebug() << "crveni: ";
-    for (const QString &rec : crveni)
-        qDebug() << rec << ' ' ;
+    // qDebug() << "crveni: ";
+    // for (const QString &rec : crveni)
+    //     qDebug() << rec << ' ' ;
 
-    qDebug() << "plavi: ";
-    for (const QString &rec1 : plavi)
-        qDebug() << rec1 << ' ' ;
-
+    // qDebug() << "plavi: ";
+    // for (const QString &rec1 : plavi)
+    //     qDebug() << rec1 << ' ' ;
 
 }
 
@@ -388,36 +373,54 @@ void MainWindow::handleBlueLobbyClicked()
         if(m_lobbyWindow->addPlayerToBlueTeam(playerName))
             ui->list_blueTeam_lobby->addItem(playerName);
 
-        else if(m_lobbyWindow->getRedTeam().contains(playerName) && m_lobbyWindow->removePlayer(playerName)){
-            removeListItem(ui->list_redTeam_lobby, playerName);
-
-            if(m_lobbyWindow->addPlayerToBlueTeam(playerName))
-                ui->list_blueTeam_lobby->addItem(playerName);
-        }
-
-    }else {//onda je host
+    }else {
         QString hostName = m_settings.username();
 
-        if(m_lobbyWindow->addPlayerToBlueTeam(hostName)) //ako je dodat u listu, dodaj ga u listvidzet u lobiju
+        if(m_lobbyWindow->addPlayerToBlueTeam(hostName))
             ui->list_blueTeam_lobby->addItem(hostName);
-        else if(m_lobbyWindow->getRedTeam().contains(hostName) && m_lobbyWindow->removePlayer(hostName)){
-            removeListItem(ui->list_redTeam_lobby, hostName);
 
-            if(m_lobbyWindow->addPlayerToBlueTeam(hostName))
-                ui->list_blueTeam_lobby->addItem(hostName);
-        }
     }
-    QList<QString> crveni=m_lobbyWindow->getRedTeam();
-    QList<QString> plavi=m_lobbyWindow->getBlueTeam();
+    // QList<QString> crveni=m_lobbyWindow->getRedTeam();
+    // QList<QString> plavi=m_lobbyWindow->getBlueTeam();
 
-    qDebug() << "crveni: ";
-    for (const QString &rec : crveni)
-        qDebug() << rec << ' ' ;
+    // qDebug() << "crveni: ";
+    // for (const QString &rec : crveni)
+    //     qDebug() << rec << ' ' ;
 
-    qDebug() << "plavi: ";
-    for (const QString &rec1 : plavi)
-        qDebug() << rec1 << ' ' ;
+    // qDebug() << "plavi: ";
+    // for (const QString &rec1 : plavi)
+    //     qDebug() << rec1 << ' ' ;
 
+}
+
+void MainWindow::handleLeaveRed() {
+    if (!m_isHost) {
+        QString playerName = getPlayerUsername();
+
+        if(m_lobbyWindow->getRedTeam().contains(playerName) && m_lobbyWindow->removePlayer(playerName))
+            removeListItem(ui->list_redTeam_lobby, playerName);
+
+    }else {
+        QString hostName = m_settings.username();
+
+        if(m_lobbyWindow->getRedTeam().contains(hostName) && m_lobbyWindow->removePlayer(hostName))
+            removeListItem(ui->list_redTeam_lobby, hostName);
+    }
+}
+
+void MainWindow::handleLeaveBlue(){
+    if (!m_isHost) {
+        QString playerName = getPlayerUsername();
+
+        if(m_lobbyWindow->getBlueTeam().contains(playerName) && m_lobbyWindow->removePlayer(playerName))
+            removeListItem(ui->list_blueTeam_lobby, playerName);
+
+    }else {
+        QString hostName = m_settings.username();
+
+        if(m_lobbyWindow->getBlueTeam().contains(hostName) && m_lobbyWindow->removePlayer(hostName))
+            removeListItem(ui->list_blueTeam_lobby, hostName);
+    }
 }
 
 void MainWindow::handleCreateCodeClicked()
@@ -453,7 +456,20 @@ QString MainWindow::getGameCode() const {
 
 void MainWindow::onLobbyChanged(const QList<QString> &redTeam, const QList<QString> &blueTeam) {
     m_lobbyWindow->updateLobbyFromServer(redTeam,blueTeam);
-    syncTeamLists();
+    for(const QString &qs: redTeam)
+        qDebug() << (qs == "" ? "prazan" : qs);
+
+    for(const QString &qs: blueTeam)
+        qDebug() << (qs == "" ? "prazan" : qs);
+
+    qDebug() << '\n';
+
+    syncTeamLists(redTeam, blueTeam);
+}
+
+void MainWindow::onLobbyChangedClient(const QList<QString> &redTeam, const QList<QString> &blueTeam) {
+    m_lobbyWindow->updateLobbyFromServer(redTeam,blueTeam);
+    syncTeamLists(redTeam, blueTeam);
 }
 
 void MainWindow::onPlayerSelectedTeam(const QString &username, const QString &team){
@@ -461,7 +477,7 @@ void MainWindow::onPlayerSelectedTeam(const QString &username, const QString &te
     QList<QString> blue = m_lobbyWindow->getBlueTeam();
 
     if(m_isHost){
-        m_server->updateLobby(red, blue, "host");
+        m_server->updateLobby(red, blue, "host", nullptr);
     }else{
         QJsonObject request;
         request["type"] = "team_selection";
@@ -486,13 +502,32 @@ void MainWindow::onPlayerSelectedTeam(const QString &username, const QString &te
 }
 
 void MainWindow::onPlayerLeftTeam(const QString &username, const QString &team){
-    QJsonObject request;
-    request["type"] = "remove_from_team";
-    request["username"] = username;
-    request["team"] = team;
+    QList<QString> red = m_lobbyWindow->getRedTeam();
+    QList<QString> blue = m_lobbyWindow->getBlueTeam();
 
-    m_client->sendData(request);
-    qDebug() << username << "left" << team;
+    if(m_isHost){
+        m_server->updateLobby(red, blue, "host", nullptr);
+    }else{
+        QJsonObject request;
+        request["type"] = "remove_from_team";
+        request["username"] = username;
+        request["team"] = team;
+
+        QJsonArray redArray;
+        for (const QString &player : red) {
+            redArray.append(player);
+        }
+
+        QJsonArray blueArray;
+        for (const QString &player : blue) {
+            blueArray.append(player);
+        }
+
+        request["redTeam"] = redArray;
+        request["blueTeam"] = blueArray;
+
+        m_client->sendData(request);
+    }
 }
 
 void MainWindow::onHostLeft() {
@@ -522,7 +557,6 @@ void MainWindow::attemptConnection(){
     m_client->connectToServer(QHostAddress::LocalHost, 2049);
 
     if(attemptJoin(username, code)){
-        joinedIn(username);
         ui->stackedWidget->setCurrentWidget(ui->lobby);
     }else{
         m_client->disconnectFromServer();
@@ -544,33 +578,49 @@ bool MainWindow::attemptJoin(const QString &username, const QString &code) {
     }
 }
 
-void MainWindow::joinedIn(const QString &username) {
-    qDebug() << "Player " << username << " joined game.";
-    m_settings.setNumOfPlayers(m_client->getSettings().numOfPlayers());
-    m_lobbyWindow->setMaxPlayersPerTeam(m_settings.numOfPlayers());
-    //dohvatiti trenutne timove, zatim azurirati
-    //m_lobbyWindow->updateLobbyFromServer(redTeam,blueTeam);
-    //syncTeamLists();
+void MainWindow::joinedIn(const QString &username){
+    qDebug() << "Player " << username << "joined game.";
+    if(!m_isHost){
+        m_settings.setNumOfPlayers(m_client->getSettings().numOfPlayers());
+        m_lobbyWindow->setMaxPlayersPerTeam(m_settings.numOfPlayers());
+
+        if(m_client->getSettings().getMode()->getModeInfo() == "Timer mode"){
+            m_settings.setTimerMode(m_client->getSettings().timeLimit());
+        }else{
+            m_settings.setGoalLimitMode(m_client->getSettings().maxGoals());
+        }
+    }
+
+    //dohvati timove poslate klijentu
+    //QString<QList> currentRed = m_client->getRedTeam();
+    //QString<QList> currentBlue = m_client->getBlueTeam();
+
+    //azuriraj ui
+    //syncTeamLists(currentRed, currentBlue);
 }
 
 void MainWindow::joinFailed(const QString &reason) {
     qDebug() << "Join failed! Reason: " << reason;
 }
 
-void MainWindow::playerLeft(const QString &username){
-    m_client->disconnectFromServer();
+void MainWindow::playerLeft(const QString &username, const QString &team){
+    if(team == "red")
+        removeListItem(ui->list_redTeam_lobby, username);
+    else if(team == "blue")
+        removeListItem(ui->list_blueTeam_lobby, username);
+
     qDebug() << "Player " << username << " left the game.";
 }
-void MainWindow::syncTeamLists() {
-    // Sinhronizacija crvenog tima
+
+void MainWindow::syncTeamLists(const QList<QString> &redTeam, const QList<QString> &blueTeam) {
     ui->list_redTeam_lobby->clear();
-    for (const QString& player : m_lobbyWindow->getRedTeam()) {
+    ui->list_blueTeam_lobby->clear();
+
+    for (const QString& player : redTeam) {
         ui->list_redTeam_lobby->addItem(player);
     }
 
-    // Sinhronizacija plavog tima
-    ui->list_blueTeam_lobby->clear();
-    for (const QString& player : m_lobbyWindow->getBlueTeam()) {
+    for (const QString& player : blueTeam) {
         ui->list_blueTeam_lobby->addItem(player);
     }
 }

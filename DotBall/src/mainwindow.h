@@ -39,7 +39,6 @@ public slots:
     void start_server(quint16 port);
 
 private slots:
-
     void openGameSettings();
     void openJoinGame();
     void openBestPlayers();
@@ -59,10 +58,14 @@ private slots:
     void handleCreateBackClicked();
     void handleHostClicked();
     void handleLeaveLobbyClicked();
+    void handleLeaveRed();
+    void handleLeaveBlue();
 
     void onLobbyChanged(const QList<QString> &redTeam, const QList<QString> &blueTeam);
+    void onLobbyChangedClient(const QList<QString> &redTeam, const QList<QString> &blueTeam);
     void onPlayerSelectedTeam(const QString &username, const QString &team);
     void onPlayerLeftTeam(const QString &username, const QString &team);
+
 
     //server client deo
     void onHostLeft();
@@ -70,8 +73,8 @@ private slots:
     bool attemptJoin(const QString &username, const QString &code);
     void joinedIn(const QString &username);
     void joinFailed(const QString &reason);
-    void playerLeft(const QString &username);
-    void syncTeamLists();
+    void playerLeft(const QString &username, const QString &team);
+    void syncTeamLists(const QList<QString> &redTeam, const QList<QString> &blueTeam);
 
 private:
     Ui::MainWindow *ui;
