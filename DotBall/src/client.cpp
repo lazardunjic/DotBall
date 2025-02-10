@@ -101,15 +101,7 @@ void Client::jsonReceived(const QJsonObject &doc) {
                 blueTeam.append(player.toString());
             }
 
-            // qDebug() << "Trenutno stanje pri ulasku clienta: ";
-            // qDebug() << "Red Team:";
-            // for(QString &rp: redTeam)
-            //     qDebug() << rp;
-            // qDebug() << "Blue Team:" ;
-            // for(QString &bp: blueTeam)
-            //     qDebug() << bp;
-
-            //emit lobbyUpdated(redTeam, blueTeam);
+            emit lobbyUpdated(redTeam, blueTeam);
             emit playerJoined(username);
             emit joinedStatusChanged(m_joined);
 

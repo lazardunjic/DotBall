@@ -79,7 +79,6 @@ void Server::userError(Controller *sender)
 }
 
 void Server::broadcast(const QJsonObject &message, Controller *exclude) {
-    //qDebug() << "Broadcasting message:" << QJsonDocument(message).toJson(QJsonDocument::Compact);
     for (Controller *worker : m_clients) {
         if (worker == exclude)
             continue;
@@ -126,8 +125,8 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
                 blueTeamArray.append(player);
             }
 
-            //response["red_team"] = redTeamArray;
-            //response["blue_team"] = blueTeamArray;
+            response["red_team"] = redTeamArray;
+            response["blue_team"] = blueTeamArray;
 
             sender->setUsername(username);
             updateClientSettings();
@@ -177,8 +176,6 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
             blueTeam.append(username);
         }
 
-        //m_redTeam = redTeam;
-        //m_blueTeam = blueTeam;
         updateLobby(redTeam, blueTeam, "client", sender);
 
     }else if(messageType == "remove_from_team") {
@@ -203,15 +200,12 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
             blueTeam.removeIf([&username](const QString &player) {  return player == username;  });
         }
 
-        //m_redTeam = redTeam;
-        //m_blueTeam = blueTeam;
         updateLobby(redTeam, blueTeam, "client", sender);
 
     }else if (messageType == "ready") {
         m_readyCount++;
         qDebug() << "Ready signal received. Current count:" << m_readyCount;
 
-        // Proveri da li su svi igrači spremni
         if (m_readyCount >= m_requiredReadyCount) {
             startNewGame();
         }
@@ -238,6 +232,9 @@ void Server::updateLobby(QList<QString> &red, QList<QString> &blue, const QStrin
     lobbyState["type"] = "lobby_update";
     lobbyState["red_team"] = redTeamArray;
     lobbyState["blue_team"] = blueTeamArray;
+
+    m_redTeam = red;
+    m_blueTeam = blue;
 
     if(from == "host"){ //from host => broadcast to clients
         broadcast(lobbyState, nullptr);

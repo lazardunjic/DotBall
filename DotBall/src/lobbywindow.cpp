@@ -52,24 +52,18 @@ void LobbyWindow::clearLobby()
 }
 
 void LobbyWindow::updateLobbyFromServer(const QList<QString>& redTeam, const QList<QString>& blueTeam) {
+    m_redTeamList.clear();
+    m_blueTeamList.clear();
 
-    // Dodavanje novih igrača u crveni tim
     for (const QString& player : redTeam) {
-        if (!m_redTeamList.contains(player)) {
-            m_redTeamList.append(player);
-            //emit playerSelectedTeam(player, "red"); visak
-        }
+        m_redTeamList.append(player);
     }
 
-    // Dodavanje novih igrača u plavi tim
     for (const QString& player : blueTeam) {
-        if (!m_blueTeamList.contains(player)) {
-            m_blueTeamList.append(player);
-            //emit playerSelectedTeam(player, "blue"); visak
-        }
+        m_blueTeamList.append(player);
     }
-
 }
+
 
 bool LobbyWindow::containsString(QListWidget* listWidget, const QString& searchString)
 {
@@ -95,7 +89,6 @@ bool LobbyWindow::removePlayer(const QString &username) {
     QString team;
 
     if(m_redTeamList.removeOne(username)) {
-        qDebug() << "Host je uklonjen iz crvenog tima, emituj playerLeftTeam!";
         team = "red";
     }else if(m_blueTeamList.removeOne(username)) {
         team = "blue";

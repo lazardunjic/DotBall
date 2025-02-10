@@ -59,7 +59,7 @@ MainWindow::~MainWindow()
 void MainWindow::setUpAudio() {
     player->setAudioOutput(audioOutput);
     player->setSource(QUrl("qrc:/sounds/AylexEnergizer.mp3"));
-    audioOutput->setVolume(0.1); // 30% jačina zvuka
+    audioOutput->setVolume(0.001);
     player->play();
 }
 
@@ -138,7 +138,7 @@ void MainWindow::updateTimerDisplay(QString time)
 void MainWindow::handleGameOver()
 {
     QMessageBox::information(this, "Game Over", "Time is up!");
-    ui->stackedWidget->setCurrentWidget(ui->firstpage); // Vraća korisnika na glavni meni
+    ui->stackedWidget->setCurrentWidget(ui->firstpage);
 }
 
 void MainWindow::openHelpWindow(){
@@ -147,33 +147,29 @@ void MainWindow::openHelpWindow(){
 }
 
 void MainWindow::openNewGameWindow(){
-    ui->stackedWidget->setCurrentWidget(ui->createpage); // Prikazuje stranicu "createpage"
+    ui->stackedWidget->setCurrentWidget(ui->createpage);
 
 }
 void MainWindow::backToMainMenu()
 {
-    ui->stackedWidget->setCurrentWidget(ui->firstpage); // Vraća na glavnu stranicu
+    ui->stackedWidget->setCurrentWidget(ui->firstpage);
 }
 
 void MainWindow::paintEvent(QPaintEvent *event)
 {
-    // Pozivanje originalnog paintEvent-a
     QMainWindow::paintEvent(event);
 
-    // Inicijalizacija glavnog painter-a
     QPainter painter(this);
 
-    // Postavljanje osnovne pozadine
     QPixmap background(":/images/background.jpeg");
     painter.drawPixmap(this->rect(), background);
 
-    // Provera trenutne stranice u stackedWidget-u
-    if (ui->stackedWidget->currentWidget() == ui->joinpage) { //Randomizovana pozadina za "joinpage"
+    if (ui->stackedWidget->currentWidget() == ui->joinpage) {
         int randomNum = QRandomGenerator::global()->bounded(2) + 1;
         QPixmap backgroundJoinPage(":/images/lobby" + QString::number(randomNum) + ".png");
         painter.drawPixmap(ui->joinpage->geometry(), backgroundJoinPage);
 
-    } else if (ui->stackedWidget->currentWidget() == ui->createpage) { //Randomizovana pozadina za "createpage"
+    } else if (ui->stackedWidget->currentWidget() == ui->createpage) {
         int randomNum = QRandomGenerator::global()->bounded(2) + 1;
         QPixmap backgroundCreatePage(":/images/lobby" + QString::number(randomNum) + ".png");
         painter.drawPixmap(ui->createpage->geometry(), backgroundCreatePage);
@@ -204,7 +200,7 @@ void MainWindow::openGameSettings() {
 
 void MainWindow::openJoinGame() {
 
-    ui->stackedWidget->setCurrentWidget(ui->joinpage); // Prikazuje stranicu "joinpage"
+    ui->stackedWidget->setCurrentWidget(ui->joinpage);
 }
 
 
@@ -294,7 +290,6 @@ void MainWindow::handleLeaveLobbyClicked(){
         ui->line_code_jr->clear();
         ui->line_username_jr->clear();
 
-        //azuriraj lokalni prikaz
         if(m_lobbyWindow->getRedTeam().contains(username)){
             removeListItem(ui->list_redTeam_lobby, username);
             m_lobbyWindow->removePlayer(username);
@@ -305,7 +300,6 @@ void MainWindow::handleLeaveLobbyClicked(){
             team = "blue";
         }
 
-        //obavesti server da klijent napusta igru
         m_client->leaveGame(username, team);
 
         ui->stackedWidget->setCurrentWidget(ui->firstpage);        
@@ -351,18 +345,6 @@ void MainWindow::handleRedLobbyClicked()
             ui->list_redTeam_lobby->addItem(hostName);
 
     }
-
-    // QList<QString> crveni=m_lobbyWindow->getRedTeam();
-    // QList<QString> plavi=m_lobbyWindow->getBlueTeam();
-
-    // qDebug() << "crveni: ";
-    // for (const QString &rec : crveni)
-    //     qDebug() << rec << ' ' ;
-
-    // qDebug() << "plavi: ";
-    // for (const QString &rec1 : plavi)
-    //     qDebug() << rec1 << ' ' ;
-
 }
 
 void MainWindow::handleBlueLobbyClicked()
@@ -380,17 +362,6 @@ void MainWindow::handleBlueLobbyClicked()
             ui->list_blueTeam_lobby->addItem(hostName);
 
     }
-    // QList<QString> crveni=m_lobbyWindow->getRedTeam();
-    // QList<QString> plavi=m_lobbyWindow->getBlueTeam();
-
-    // qDebug() << "crveni: ";
-    // for (const QString &rec : crveni)
-    //     qDebug() << rec << ' ' ;
-
-    // qDebug() << "plavi: ";
-    // for (const QString &rec1 : plavi)
-    //     qDebug() << rec1 << ' ' ;
-
 }
 
 void MainWindow::handleLeaveRed() {
@@ -456,14 +427,6 @@ QString MainWindow::getGameCode() const {
 
 void MainWindow::onLobbyChanged(const QList<QString> &redTeam, const QList<QString> &blueTeam) {
     m_lobbyWindow->updateLobbyFromServer(redTeam,blueTeam);
-    for(const QString &qs: redTeam)
-        qDebug() << (qs == "" ? "prazan" : qs);
-
-    for(const QString &qs: blueTeam)
-        qDebug() << (qs == "" ? "prazan" : qs);
-
-    qDebug() << '\n';
-
     syncTeamLists(redTeam, blueTeam);
 }
 
@@ -555,6 +518,8 @@ void MainWindow::attemptConnection(){
     const QString code = ui->line_code_jr->text();
 
     m_client->connectToServer(QHostAddress::LocalHost, 2049);
+    //m_client->connectToServer(QHostAddress("192.168.1.100"), 2049); LAN
+
 
     if(attemptJoin(username, code)){
         ui->stackedWidget->setCurrentWidget(ui->lobby);
