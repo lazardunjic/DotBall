@@ -206,7 +206,7 @@ void MainWindow::openJoinGame() {
 
 void MainWindow::handleJoinRoomClicked(){
 
-    if(!ui->line_username_jr->text().isEmpty() && !ui->line_code_jr->text().isEmpty()){
+    if(!ui->line_username_jr->text().isEmpty() && !ui->line_code_jr->text().isEmpty() && !ui->line_ip_jr->text().isEmpty()){
         attemptConnection();
     }else{
         if(ui->line_username_jr->text().isEmpty()){
@@ -222,6 +222,13 @@ void MainWindow::handleJoinRoomClicked(){
             QPalette palette = ui->line_code_jr->palette();
             palette.setColor(QPalette::PlaceholderText, Qt::red);
             ui->line_code_jr->setPalette(palette);
+            ui->stackedWidget->setCurrentWidget(ui->joinpage);
+        }
+        if(ui->line_ip_jr->text().isEmpty()){
+            ui->line_ip_jr->setPlaceholderText("Ip Adresa nije uneta!");
+            QPalette palette = ui->line_ip_jr->palette();
+            palette.setColor(QPalette::PlaceholderText, Qt::red);
+            ui->line_ip_jr->setPalette(palette);
             ui->stackedWidget->setCurrentWidget(ui->joinpage);
         }
     }
@@ -517,9 +524,11 @@ void MainWindow::attemptConnection(){
     const QString username = ui->line_username_jr->text();
     const QString code = ui->line_code_jr->text();
 
-    m_client->connectToServer(QHostAddress::LocalHost, 2049);
-    //m_client->connectToServer(QHostAddress("192.168.1.100"), 2049); LAN
+   // m_client->connectToServer(QHostAddress::LocalHost, 2049);
 
+    QString ipAddressStr = ui->line_ip_jr->text(); // QLineEdit za unos IP adrese
+    QHostAddress serverAddress(ipAddressStr);
+    m_client->connectToServer(serverAddress, 2049);
 
     if(attemptJoin(username, code)){
         ui->stackedWidget->setCurrentWidget(ui->lobby);
@@ -527,6 +536,8 @@ void MainWindow::attemptConnection(){
         m_client->disconnectFromServer();
         return;
     }
+
+
 }
 
 bool MainWindow::attemptJoin(const QString &username, const QString &code) {

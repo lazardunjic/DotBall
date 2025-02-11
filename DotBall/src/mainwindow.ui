@@ -62,7 +62,7 @@ height: 50px;
 background: transparent;</string>
     </property>
     <property name="currentIndex">
-     <number>3</number>
+     <number>1</number>
     </property>
     <widget class="QWidget" name="createpage">
      <widget class="QLineEdit" name="line_username_cg">
@@ -349,7 +349,7 @@ text-align: center;</string>
       <property name="geometry">
        <rect>
         <x>490</x>
-        <y>230</y>
+        <y>190</y>
         <width>171</width>
         <height>41</height>
        </rect>
@@ -367,7 +367,7 @@ background: transparent;</string>
       <property name="geometry">
        <rect>
         <x>390</x>
-        <y>270</y>
+        <y>230</y>
         <width>301</width>
         <height>51</height>
        </rect>
@@ -414,6 +414,37 @@ border: none;</string>
       </property>
       <property name="text">
        <string>BACK</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_ip_jr">
+      <property name="geometry">
+       <rect>
+        <x>470</x>
+        <y>320</y>
+        <width>171</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font: 500 20pt &quot;Horta&quot;;
+height: 50px;
+background: transparent;</string>
+      </property>
+      <property name="text">
+       <string>ENTER IP ADRESS:</string>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="line_ip_jr">
+      <property name="geometry">
+       <rect>
+        <x>390</x>
+        <y>360</y>
+        <width>301</width>
+        <height>51</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: rgb(153, 193, 241);</string>
       </property>
      </widget>
     </widget>

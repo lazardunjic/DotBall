@@ -9,7 +9,7 @@
 #include <QSet>
 #include <QList>
 #include <QString>
-
+#include <QNetworkInterface>
 Server::Server(QObject *parent)
     : QTcpServer(parent)
 {
@@ -28,6 +28,16 @@ bool Server::startServer(quint16 port){
     }
     qDebug() << "Server started on port" << port;
     m_isRunning = true;
+
+
+    QList<QHostAddress> addressList = QNetworkInterface::allAddresses();
+    qDebug() << "Server available IP addresses:";
+    for (const QHostAddress &address : addressList) {
+        if (address.protocol() == QAbstractSocket::IPv4Protocol &&
+            address != QHostAddress(QHostAddress::LocalHost)) {
+            qDebug() << address.toString();
+        }
+    }
 
     return true;
 }
