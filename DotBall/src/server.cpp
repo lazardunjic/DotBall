@@ -10,6 +10,7 @@
 #include <QList>
 #include <QString>
 #include <QNetworkInterface>
+
 Server::Server(QObject *parent)
     : QTcpServer(parent)
 {
@@ -246,10 +247,10 @@ void Server::updateLobby(QList<QString> &red, QList<QString> &blue, const QStrin
     m_redTeam = red;
     m_blueTeam = blue;
 
-    if(from == "host"){ //from host => broadcast to clients
+    if(from == "host"){
         broadcast(lobbyState, nullptr);
 
-    }else if(from == "client"){ //from client => emit signal to host
+    }else if(from == "client"){
         emit lobbyUpdated(red, blue);
     }
 }
@@ -258,10 +259,9 @@ void Server::startNewGame() {
     QJsonObject startMessage;
     startMessage["type"] = "start_game";
     startMessage["message"] = "Game is starting!";
-    broadcast(startMessage, nullptr); // Pošalji svim klijentima
+    broadcast(startMessage, nullptr);
 
     qDebug() << "Game is starting!";
-    // Resetuj brojač za narednu igru
     m_readyCount = 0;
 }
 

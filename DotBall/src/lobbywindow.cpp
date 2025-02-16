@@ -64,17 +64,6 @@ void LobbyWindow::updateLobbyFromServer(const QList<QString>& redTeam, const QLi
     }
 }
 
-
-bool LobbyWindow::containsString(QListWidget* listWidget, const QString& searchString)
-{
-    for (int i = 0; i < listWidget->count(); ++i) {
-        if (listWidget->item(i)->text() == searchString) {
-            return true;
-        }
-    }
-    return false;
-}
-
 const QList<QString>& LobbyWindow::getRedTeam() const
 {
     return m_redTeamList;

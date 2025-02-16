@@ -16,7 +16,6 @@ public:
     bool addPlayerToRedTeam(const QString& playerName);
     bool addPlayerToBlueTeam(const QString& playerName);
     void clearLobby();
-    bool containsString(QListWidget* listWidget, const QString& searchString);
     void setMaxPlayersPerTeam(int maxPlayers);
     void updateLobbyFromServer(const QList<QString> &redTeam, const QList<QString> &blueTeam);
     const QList<QString>& getRedTeam() const;

@@ -90,18 +90,16 @@ void MainWindow::setUpConnections() {
     connect(m_client, &Client::joinError, this, &MainWindow::joinFailed);
     connect(m_client, &Client::hostLeft, this, &MainWindow::onHostLeft);
     connect(m_client, &Client::playerLeftGame, this, &MainWindow::playerLeft);
-    connect(ui->pushButton_ready_lobby, &QPushButton::clicked, [this]() {
-        m_client->sendReadySignal();
-    });
+    connect(ui->pushButton_ready_lobby, &QPushButton::clicked, this, [this]() { m_client->sendReadySignal(); });
 }
 
 void MainWindow::onGameReady()
 {
+
     qDebug() << "Igra je spremna!";
-
-    //cisto za sad neka ostane ovako
-
-   // ui->stackedWidget->setCurrentWidget(ui->gamePage); // Prikazivanje stranice sa igrom
+    //pokupiti podatke
+    //kreirati novi prozor u kom se iscrtavaju teren i igraci
+    // ui->stackedWidget->setCurrentWidget(ui->gamePage); // Prikazivanje stranice sa igrom
 }
 
 void MainWindow::startGame()
@@ -406,7 +404,6 @@ void MainWindow::handleCreateCodeClicked()
     QString code;
     QString allowedChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuwxyz";
 
-    // Dužina generisanog koda
     const int codeLength = 6;
 
     for (int i = 0; i < codeLength; ++i) {
@@ -566,13 +563,6 @@ void MainWindow::joinedIn(const QString &username){
             m_settings.setGoalLimitMode(m_client->getSettings().maxGoals());
         }
     }
-
-    //dohvati timove poslate klijentu
-    //QString<QList> currentRed = m_client->getRedTeam();
-    //QString<QList> currentBlue = m_client->getBlueTeam();
-
-    //azuriraj ui
-    //syncTeamLists(currentRed, currentBlue);
 }
 
 void MainWindow::joinFailed(const QString &reason) {
