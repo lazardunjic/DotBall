@@ -12,6 +12,7 @@
 #include "timer.h"
 #include "goalLimit.h"
 #include "lobbywindow.h"
+#include <QSoundEffect>
 
 
 QT_BEGIN_NAMESPACE

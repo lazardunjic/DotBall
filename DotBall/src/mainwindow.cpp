@@ -15,15 +15,15 @@
 #include <QAudioOutput>
 #include <QMessageBox>
 #include <QJsonArray>
+#include <QSoundEffect>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
-    , player(new QMediaPlayer(this))
-    , audioOutput(new QAudioOutput(this))
+    //, player(new QMediaPlayer(this)) curenje memorije
+    //, audioOutput(new QAudioOutput(this)) curenje memorije
     , m_currentMode(nullptr)
-    , m_timer(new Timer(0,this))
-    , m_lobbyWindow(new LobbyWindow(this))
+    , m_timer(new Timer(0, this))
     , m_server(new Server(this))
     , m_isHost(false)
     , m_client(new Client(this))
@@ -33,7 +33,7 @@ MainWindow::MainWindow(QWidget *parent)
     ui->setupUi(this);
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
 
-    setUpAudio();
+    //setUpAudio();
     setUpConnections();
 
     m_lobbyWindow = qobject_cast<LobbyWindow*>(ui->lobby);
@@ -49,18 +49,20 @@ MainWindow::MainWindow(QWidget *parent)
     connect(m_client, &Client::lobbyUpdated, this, &MainWindow::onLobbyChanged);
 
     connect(m_lobbyWindow, &LobbyWindow::gameReady, this, &MainWindow::onGameReady);
+
 }
 
 MainWindow::~MainWindow()
 {
+    delete m_timer;
     delete ui;
 }
 
 void MainWindow::setUpAudio() {
-    player->setAudioOutput(audioOutput);
-    player->setSource(QUrl("qrc:/sounds/AylexEnergizer.mp3"));
-    audioOutput->setVolume(0.001);
-    player->play();
+    // player->setAudioOutput(audioOutput);
+    // player->setSource(QUrl("qrc:/sounds/AylexEnergizer.mp3"));
+    // audioOutput->setVolume(0.3);
+    // player->play();
 }
 
 void MainWindow::setUpConnections() {
