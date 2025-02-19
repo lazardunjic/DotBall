@@ -39,6 +39,10 @@ Game::Game(): QGraphicsView(){
 
 
     PlayerNode* player = m_teams.first->player();
+    PlayerNode* player2_ = m_teams.second->player();
+
+    m_field->addPlayer(player);
+    m_field->addPlayer(player2_);
 
     player->setFlag(QGraphicsItem::ItemIsFocusable);
     player->setFocus();
@@ -85,11 +89,11 @@ void Game::playGame()
                     m_teams.first->increaseScore();
                     procesingFirstTeamGoal = false;
                     setBallHolder(m_teams.second);
-                });
                 for(auto player : m_teams.first->playerNodes()){
                     player->setDissalowedLine(m_field->middleLine());
                     player->setDissalowedCircle(m_field->middleCircle());
                 }
+                });
             }
 
         }
@@ -108,12 +112,12 @@ void Game::playGame()
                     m_teams.second->increaseScore();
                     procesingSecondTeamGoal = false;
                     setBallHolder(m_teams.first);
-                });
-
                 for(auto player : m_teams.second->playerNodes()){
                     player->setDissalowedLine(m_field->middleLine());
                     player->setDissalowedCircle(m_field->middleCircle());
                 }
+                });
+
             }
         }
         else{
