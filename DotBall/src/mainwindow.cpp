@@ -20,8 +20,8 @@
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
-    //, player(new QMediaPlayer(this)) curenje memorije
-    //, audioOutput(new QAudioOutput(this)) curenje memorije
+    , player(new QMediaPlayer(this))  /// curenje memorije zbog biblioteke QMediaPlayer
+    , audioOutput(new QAudioOutput(this)) /// curenje memorije zbog biblioteke QMediaPlayer
     , m_currentMode(nullptr)
     , m_timer(new Timer(0, this))
     , m_server(new Server(this))
@@ -33,7 +33,7 @@ MainWindow::MainWindow(QWidget *parent)
     ui->setupUi(this);
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
 
-    //setUpAudio();
+    setUpAudio();
     setUpConnections();
 
     m_lobbyWindow = qobject_cast<LobbyWindow*>(ui->lobby);
@@ -54,15 +54,14 @@ MainWindow::MainWindow(QWidget *parent)
 
 MainWindow::~MainWindow()
 {
-    delete m_timer;
     delete ui;
 }
 
 void MainWindow::setUpAudio() {
-    // player->setAudioOutput(audioOutput);
-    // player->setSource(QUrl("qrc:/sounds/AylexEnergizer.mp3"));
-    // audioOutput->setVolume(0.3);
-    // player->play();
+    player->setAudioOutput(audioOutput);
+    player->setSource(QUrl("qrc:/sounds/AylexEnergizer.mp3"));
+    audioOutput->setVolume(0.3);
+    player->play();
 }
 
 void MainWindow::setUpConnections() {
