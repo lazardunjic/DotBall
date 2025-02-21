@@ -1,5 +1,8 @@
-# DotBall
+<p align="center">
+  <img src="DotBall/images/banner.gif">
+</p>
 
+---
 Fudbalska multiplayer igrica u 2D. Igrači se kreću po terenu, mogu da dodaju loptu i da šutnu. Imaće 2 moda, vremenski i do određenog broja golova.
 
 Članovi:
