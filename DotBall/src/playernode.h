@@ -32,6 +32,10 @@ public:
 
     void increaseScore();
 
+    QGraphicsLineItem *getDissalowedLine() const;
+
+    QGraphicsEllipseItem *getDissalowedCircle() const;
+
 private:
     void keyPressEvent(QKeyEvent* event) override;
     void keyReleaseEvent(QKeyEvent* event) override;

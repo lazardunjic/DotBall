@@ -270,6 +270,16 @@ void PlayerNode::timerOutEvent()
 
 }
 
+QGraphicsEllipseItem *PlayerNode::getDissalowedCircle() const
+{
+    return m_dissalowedCircle;
+}
+
+QGraphicsLineItem *PlayerNode::getDissalowedLine() const
+{
+    return m_dissalowedLine;
+}
+
 void PlayerNode::setSpeed(const QVector2D &newSpeed)
 {
     m_speed = newSpeed;

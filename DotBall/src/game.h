@@ -3,13 +3,13 @@
 
 #include <QGraphicsView>
 #include "field.h"
-#include "team.h"
 #include "newGameSettings.h"
 #include <QTimer>
+#include "playernode.h"
 
 enum Goal{
-    FIRST_TEAM_SCORED,
-    SECOND_TEAM_SCORED,
+    LEFT_PLAYER_SCORED,
+    RIGHT_PLAYER_SCORED,
     NO_GOAL
 };
 
@@ -21,8 +21,9 @@ public:
 
     void beginGame();
     void endGame();
-    void setBallHolder(Team *newBallHolder);
     void kickOff();
+    void setMovementLimits(PlayerNode* player);
+    void eraseMovementLimits();
 
 
 
@@ -30,7 +31,6 @@ protected:
     void closeEvent(QCloseEvent *event) override;
     void playGame();
     bool gameEnded();
-    void setBallHolder(const Team &newBallHolder);
     std::pair<int,int> getCurrentResult();
     Goal isGoal();
     void setBeginingPositions();

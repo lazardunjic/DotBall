@@ -62,35 +62,50 @@ Game::~Game()
     delete m_timer;
 }
 
+void Game::setMovementLimits(PlayerNode *player)
+{
+    player->setDissalowedLine(m_field->middleLine());
+    player->setDissalowedCircle(m_field->middleCircle());
+}
+
+void Game::eraseMovementLimits()
+{
+    if(m_ball->speed().x() != 0 || m_ball->speed().y() != 0){
+        for(auto player : m_field->players()){
+            player->setDissalowedLine(nullptr);
+            player->setDissalowedCircle(nullptr);
+        }
+    }
+}
+
 
 
 
 void Game::playGame()
 {
 
-        if(isGoal() == FIRST_TEAM_SCORED){
-            static bool procesingFirstTeamGoal = false;
-            if(!procesingFirstTeamGoal){
-                procesingFirstTeamGoal = true;
+        if(isGoal() == LEFT_PLAYER_SCORED){
+            static bool procesingLeftPlayerGoal = false;
+            if(!procesingLeftPlayerGoal){
+                procesingLeftPlayerGoal = true;
                 m_ball->setSlowDownFactor(0.86);
                 QTimer::singleShot(1000, this, [this](){
                     m_ball->setSlowDownFactor(0.99);
                     setBeginingPositions();
                     playerNode1->increaseScore();
-                    procesingFirstTeamGoal = false;
+                    procesingLeftPlayerGoal = false;
 
-                    playerNode1->setDissalowedLine(m_field->middleLine());
-                    playerNode1->setDissalowedCircle(m_field->middleCircle());
+                    setMovementLimits(playerNode1);
                 });
             }
 
         }
-        else if(isGoal() == SECOND_TEAM_SCORED){
-            static bool procesingSecondTeamGoal = false;
+        else if(isGoal() == RIGHT_PLAYER_SCORED){
+            static bool procesingRightPlayerGoal = false;
             m_ball->setSlowDownFactor(0.86);
 
-            if(!procesingSecondTeamGoal){
-                procesingSecondTeamGoal = true;
+            if(!procesingRightPlayerGoal){
+                procesingRightPlayerGoal = true;
 
 
                 QTimer::singleShot(1000, this, [this](){
@@ -98,10 +113,9 @@ void Game::playGame()
                     m_ball->setSlowDownFactor(0.99);
                     setBeginingPositions();
                     playerNode2->increaseScore();
-                    procesingSecondTeamGoal = false;
+                    procesingRightPlayerGoal = false;
 
-                    playerNode2->setDissalowedLine(m_field->middleLine());
-                    playerNode2->setDissalowedCircle(m_field->middleCircle());
+                    setMovementLimits(playerNode2);
                 });
 
             }
@@ -111,12 +125,12 @@ void Game::playGame()
             m_field->setScoreText(newScore);
         }
 
-        if(m_ball->speed().x() != 0 || m_ball->speed().y() != 0){
-            for(auto player : m_field->players()){
-                player->setDissalowedLine(nullptr);
-                player->setDissalowedCircle(nullptr);
-            }
+        if(playerNode1->getDissalowedLine() != nullptr || playerNode1->getDissalowedCircle() != nullptr
+            || playerNode2->getDissalowedLine() != nullptr || playerNode2->getDissalowedCircle() != nullptr)
+        {
+            eraseMovementLimits();
         }
+
 
 }
 
@@ -136,10 +150,10 @@ bool Game::gameEnded()
 Goal Game::isGoal()
 {
     if(m_ball->collidesWithItem(m_field->goalLeft(), Qt::ContainsItemShape)){
-        return SECOND_TEAM_SCORED;
+        return RIGHT_PLAYER_SCORED;
     }
     else if(m_ball->collidesWithItem(m_field->goalRight(), Qt::ContainsItemShape)){
-        return FIRST_TEAM_SCORED;
+        return LEFT_PLAYER_SCORED;
     }else{
         return NO_GOAL;
     }
