@@ -32,6 +32,8 @@ public:
 
     void increaseScore();
 
+    void processGoal();
+
     QGraphicsLineItem *getDissalowedLine() const;
 
     QGraphicsEllipseItem *getDissalowedCircle() const;
@@ -53,7 +55,8 @@ private:
 private slots:
     void timerOutEvent();
 
-
+//razmisliti o dodavanju polja field u playerNode da bi mogli da implemntiramo
+//f-ju setMovementLimits ovde
 private:
     QGraphicsEllipseItem* m_shotCircle = nullptr;
     QGraphicsPolygonItem* m_allowedArea;

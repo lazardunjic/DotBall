@@ -90,9 +90,9 @@ void Game::playGame()
                 procesingLeftPlayerGoal = true;
                 m_ball->setSlowDownFactor(0.86);
                 QTimer::singleShot(1000, this, [this](){
-                    m_ball->setSlowDownFactor(0.99);
+
+                    playerNode1->processGoal();
                     setBeginingPositions();
-                    playerNode1->increaseScore();
                     procesingLeftPlayerGoal = false;
 
                     setMovementLimits(playerNode1);
@@ -110,9 +110,8 @@ void Game::playGame()
 
                 QTimer::singleShot(1000, this, [this](){
 
-                    m_ball->setSlowDownFactor(0.99);
+                    playerNode2->processGoal();
                     setBeginingPositions();
-                    playerNode2->increaseScore();
                     procesingRightPlayerGoal = false;
 
                     setMovementLimits(playerNode2);

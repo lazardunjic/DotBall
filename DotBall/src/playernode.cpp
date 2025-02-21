@@ -295,8 +295,11 @@ void PlayerNode::increaseScore()
     m_player->increaseScore();
 }
 
-
-
+void PlayerNode::processGoal()
+{
+    m_ball->setSlowDownFactor(0.99);
+    this->increaseScore();
+}
 
 bool PlayerNode::moving() const
 {
