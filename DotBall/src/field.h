@@ -32,15 +32,16 @@ public:
 
     float playerHeight() const;
 
-    QList<QPointF> firstTeamStartingPos() const;
-
-    QList<QPointF> secondTeamStartingPos() const;
 
     void setScoreText(const QString& newScore);
     void setTimerLabelVisibility(const Mode* mode);
 
 
     QGraphicsTextItem *getTimerLabel() const;
+
+    QPointF firstPlayerStartingPos() const;
+
+    QPointF secondPlayerStartingPos() const;
 
 private:
     void generateField();
@@ -62,8 +63,8 @@ private:
     QList<QPointF> m_goalPosts;
     float m_playerWidth = 100;
     float m_playerHeight = 100;
-    QList<QPointF> m_firstTeamStartingPos = {{0,0},{0,0}};
-    QList<QPointF> m_secondTeamStartingPos = {{0,0},{0,0}};
+    QPointF m_firstPlayerStartingPos = {0,0};
+    QPointF m_secondPlayerStartingPos = {0,0};
 
     QGraphicsTextItem *m_teamLeftLabel;
     QGraphicsTextItem *m_teamRightLabel;

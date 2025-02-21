@@ -24,10 +24,7 @@ public:
     void addPlayer(Player* player);
     void increaseScore();
     void chooseTeam();
-    void generateNodes(Field* field, BallNode* ball);
-    void setStartingPos(QList<QPointF> positions);
     PlayerNode* player();
-    void generateShootCircles(Field* field);
     int getGoalNum() const;
     QList<PlayerNode *> playerNodes() const;
 };

@@ -34,7 +34,6 @@ protected:
     std::pair<int,int> getCurrentResult();
     Goal isGoal();
     void setBeginingPositions();
-    void addPlayers();
     //void updateBestPlayers(BestPlayers bp); to implement;
 
     //void setTimerLabel(QString& time);
@@ -42,10 +41,11 @@ private:
 
     Field* m_field;
     BallNode* m_ball;
-    std::pair<Team*, Team*> m_teams;
-    Team* m_ballHolder;
     QTimer *m_timer = nullptr;
     NewGameSettings m_settings;
+    PlayerNode* playerNode1;
+    PlayerNode* playerNode2;
+
 };
 
 #endif // GAME_H

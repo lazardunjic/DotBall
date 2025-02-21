@@ -97,6 +97,7 @@ void PlayerNode::handleCollisions()
         {
             setPos(m_oldPos);
             moveShotCircle();
+            m_hitBounds = true;
             m_moving = false;
 
             return;
@@ -272,6 +273,16 @@ void PlayerNode::timerOutEvent()
 void PlayerNode::setSpeed(const QVector2D &newSpeed)
 {
     m_speed = newSpeed;
+}
+
+int PlayerNode::goalNum()
+{
+    return m_player->getGoalNum();
+}
+
+void PlayerNode::increaseScore()
+{
+    m_player->increaseScore();
 }
 
 

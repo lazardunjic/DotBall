@@ -20,32 +20,23 @@ Game::Game(): QGraphicsView(){
     Player* player1 = new Player();
     Player* player2 = new Player();
 
+    playerNode1 = new PlayerNode(nullptr, player1, QColor(71, 156, 252), m_field->playerWidth(),
+                                             m_field->playerHeight(), m_field->fullField(), m_ball);
 
-    std::list<Player*> team1 = {player1};
-    std::list<Player*> team2 = {player2};
-    m_teams.first = new Team(team1, QColor(71, 156, 252));
-    m_teams.second = new Team(team2, QColor(255, 78, 78));
+    playerNode2 = new PlayerNode(nullptr, player2, QColor(255, 78, 78), m_field->playerWidth(),
+                                             m_field->playerHeight(), m_field->fullField(), m_ball);
 
-    m_teams.first->generateNodes(m_field, m_ball);
-    m_teams.second->generateNodes(m_field, m_ball);
+    playerNode1->setPos(m_field->firstPlayerStartingPos());
+    playerNode2->setPos(m_field->secondPlayerStartingPos());
 
-    m_teams.first->setStartingPos(m_field->firstTeamStartingPos());
-    m_teams.second->setStartingPos(m_field->secondTeamStartingPos());
+    playerNode1->setShotCircle(m_field);
+    playerNode2->setShotCircle(m_field);
 
-    m_teams.first->generateShootCircles(m_field);
-    m_teams.second->generateShootCircles(m_field);
+    m_field->addPlayer(playerNode1);
+    m_field->addPlayer(playerNode2);
 
-    addPlayers();
-
-
-    PlayerNode* player = m_teams.first->player();
-    PlayerNode* player2_ = m_teams.second->player();
-
-    m_field->addPlayer(player);
-    m_field->addPlayer(player2_);
-
-    player->setFlag(QGraphicsItem::ItemIsFocusable);
-    player->setFocus();
+    playerNode1->setFlag(QGraphicsItem::ItemIsFocusable);
+    playerNode1->setFocus();
 
     setFixedSize(1260, 730);
     setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -68,8 +59,7 @@ Game::~Game()
 {
     delete m_ball;
     delete m_field;
-    delete m_teams.first;
-    delete m_teams.second;
+    delete m_timer;
 }
 
 
@@ -86,13 +76,11 @@ void Game::playGame()
                 QTimer::singleShot(1000, this, [this](){
                     m_ball->setSlowDownFactor(0.99);
                     setBeginingPositions();
-                    m_teams.first->increaseScore();
+                    playerNode1->increaseScore();
                     procesingFirstTeamGoal = false;
-                    setBallHolder(m_teams.second);
-                for(auto player : m_teams.first->playerNodes()){
-                    player->setDissalowedLine(m_field->middleLine());
-                    player->setDissalowedCircle(m_field->middleCircle());
-                }
+
+                    playerNode1->setDissalowedLine(m_field->middleLine());
+                    playerNode1->setDissalowedCircle(m_field->middleCircle());
                 });
             }
 
@@ -109,19 +97,17 @@ void Game::playGame()
 
                     m_ball->setSlowDownFactor(0.99);
                     setBeginingPositions();
-                    m_teams.second->increaseScore();
+                    playerNode2->increaseScore();
                     procesingSecondTeamGoal = false;
-                    setBallHolder(m_teams.first);
-                for(auto player : m_teams.second->playerNodes()){
-                    player->setDissalowedLine(m_field->middleLine());
-                    player->setDissalowedCircle(m_field->middleCircle());
-                }
+
+                    playerNode2->setDissalowedLine(m_field->middleLine());
+                    playerNode2->setDissalowedCircle(m_field->middleCircle());
                 });
 
             }
         }
         else{
-            QString newScore = QString::number(m_teams.first->getGoalNum()) + " : " + QString::number(m_teams.second->getGoalNum());
+            QString newScore = QString::number(playerNode1->goalNum()) + " : " + QString::number(playerNode2->goalNum());
             m_field->setScoreText(newScore);
         }
 
@@ -145,10 +131,7 @@ bool Game::gameEnded()
     return false;
 };
 
-void Game::setBallHolder(Team *newBallHolder)
-{
-    m_ballHolder = newBallHolder;
-}
+
 
 Goal Game::isGoal()
 {
@@ -166,23 +149,14 @@ void Game::setBeginingPositions()
 {
     m_ball->setPos(m_field->width()/2 - m_ball->rect().width()/2, m_field->height()/2 - m_ball->rect().height()/2);
     m_ball->setSpeed({0,0});
-    m_teams.first->setStartingPos(m_field->firstTeamStartingPos());
-    m_teams.second->setStartingPos(m_field->secondTeamStartingPos());
+    playerNode1->setPos(m_field->firstPlayerStartingPos());
+    playerNode2->setPos(m_field->secondPlayerStartingPos());
 }
 
-void Game::addPlayers()
-{
-    for(auto player : m_teams.first->playerNodes()){
-        m_field->addItem(player);
-    }
-    for(auto player : m_teams.second->playerNodes()){
-        m_field->addItem(player);
-    }
-}
 
 std::pair<int, int> Game::getCurrentResult()
 {
-    return std::make_pair(m_teams.first->getGoalNum(), m_teams.second->getGoalNum());
+    return std::make_pair(playerNode1->goalNum(),playerNode2->goalNum());
 }
 
 void Game::closeEvent(QCloseEvent *event)

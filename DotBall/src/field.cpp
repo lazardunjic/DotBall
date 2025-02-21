@@ -22,8 +22,8 @@ Field::Field(QObject* parent) : QGraphicsScene(parent)
     m_playerWidth = (float)width()/20;
     m_playerHeight = (float)width()/20;
 
-    m_firstTeamStartingPos = {QPointF(width()/5 - m_playerWidth/2, height()/2 - m_playerHeight/2),  QPointF(2*width()/5 - m_playerWidth/2, height()/2 - m_playerHeight/2)};
-    m_secondTeamStartingPos = {QPointF(4*width()/5 - m_playerWidth/2, height()/2 - m_playerHeight/2),  QPointF(3*width()/5 - m_playerWidth/2, height()/2 - m_playerHeight/2)};
+    m_firstPlayerStartingPos = QPointF(width()/5 - m_playerWidth/2, height()/2 - m_playerHeight/2);
+    m_secondPlayerStartingPos = QPointF(4*width()/5 - m_playerWidth/2, height()/2 - m_playerHeight/2);
 
     addItem(m_teamLeftLabel);
     addItem(m_teamRightLabel);
@@ -121,6 +121,16 @@ void Field::endGame()
     addItem(gameOverLabel);
 }
 
+QPointF Field::secondPlayerStartingPos() const
+{
+    return m_secondPlayerStartingPos;
+}
+
+QPointF Field::firstPlayerStartingPos() const
+{
+    return m_firstPlayerStartingPos;
+}
+
 
 
 void Field::generatePolygon(int penWidth)
@@ -160,11 +170,6 @@ QGraphicsTextItem *Field::getTimerLabel() const
 
 
 
-QList<QPointF> Field::secondTeamStartingPos() const
-{
-    return m_secondTeamStartingPos;
-}
-
 void Field::setScoreText(const QString &newScore)
 {
     if(m_scoreLabel){
@@ -185,10 +190,7 @@ void Field::setTimerLabelVisibility(const Mode *mode)
 }
 
 
-QList<QPointF> Field::firstTeamStartingPos() const
-{
-    return m_firstTeamStartingPos;
-}
+
 
 float Field::playerHeight() const
 {

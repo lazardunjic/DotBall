@@ -62,6 +62,16 @@ void Player::setGameSett(const GameSett &newGameSett)
     m_gameSett = newGameSett;
 }
 
+int Player::getGoalNum() const
+{
+    return goalNum;
+}
+
+void Player::increaseScore()
+{
+    ++goalNum;
+}
+
 
 
 

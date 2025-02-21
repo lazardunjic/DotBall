@@ -28,6 +28,10 @@ public:
 
     void setSpeed(const QVector2D &newSpeed);
 
+    int goalNum();
+
+    void increaseScore();
+
 private:
     void keyPressEvent(QKeyEvent* event) override;
     void keyReleaseEvent(QKeyEvent* event) override;
