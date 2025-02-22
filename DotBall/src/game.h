@@ -6,6 +6,7 @@
 #include "newGameSettings.h"
 #include <QTimer>
 #include "playernode.h"
+#include "goalLimit.h"
 
 enum Goal{
     LEFT_PLAYER_SCORED,
@@ -24,7 +25,7 @@ public:
     void kickOff();
     void setMovementLimits(PlayerNode* player);
     void eraseMovementLimits();
-
+    GoalLimit* m_goalLimit;
 
 
 protected:

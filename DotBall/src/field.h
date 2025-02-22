@@ -48,7 +48,6 @@ private:
     void generatePolygon(int penWidth);
     void initializeTimer(int time);
     void updateTimerLabel(const QString& time);
-    void endGame();
 
 private:
     QVector<PlayerNode*> m_players;

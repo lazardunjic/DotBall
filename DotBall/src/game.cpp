@@ -46,12 +46,28 @@ Game::Game(): QGraphicsView(){
     //ovde se zavrsava primer
 
 
+    //primer za vreme
+   /*  m_settings.setTimerMode(20);
+    if (auto timerMode = dynamic_cast<Timer*>(m_settings.getMode())) {
+        timerMode->start();  // Pokreće tajmer
+    }*/
+
+    //primer za golove
+
+   /* m_goalLimit = new GoalLimit(1);
+
+    m_goalLimit->playerNode1 = playerNode1;
+    m_goalLimit->playerNode2 = playerNode2;
+
+
+     m_settings.setGoalLimitMode(1);*/
 
     m_timer = new QTimer();
     m_timer->setInterval(15);
     m_timer->start();
 
     connect(m_timer, &QTimer::timeout, this, &Game::playGame);
+
 
 }
 
@@ -92,6 +108,7 @@ void Game::playGame()
                 QTimer::singleShot(1000, this, [this](){
 
                     playerNode1->processGoal();
+                    m_goalLimit->incrementGoals(playerNode1);
                     setBeginingPositions();
                     procesingLeftPlayerGoal = false;
 
@@ -111,6 +128,7 @@ void Game::playGame()
                 QTimer::singleShot(1000, this, [this](){
 
                     playerNode2->processGoal();
+                    m_goalLimit->incrementGoals(playerNode2);
                     setBeginingPositions();
                     procesingRightPlayerGoal = false;
 
@@ -130,6 +148,12 @@ void Game::playGame()
             eraseMovementLimits();
         }
 
+        if (gameEnded()) {
+            qDebug() << "Game Over!";
+            m_timer->stop();  // Zaustavi igru
+            return;
+        }
+
 
 }
 
@@ -138,10 +162,13 @@ bool Game::gameEnded()
     Mode* mode = m_settings.getMode();
 
     if(mode){
+       //kod golova kada se korsti mode->isGameOver ne radi a m_goalLimit->isGameOver() radi,timer radi nor
         return mode->isGameOver();
-    }
+         //return m_goalLimit->isGameOver();
+      }
 
     return false;
+
 };
 
 

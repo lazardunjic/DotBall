@@ -99,7 +99,6 @@ void Field::initializeTimer(int time)
     m_timerLabel->setPlainText(m_timer->getFormattedTime());
 
     connect(m_timer, &Timer::timeUpdated, this, &Field::updateTimerLabel);
-    connect(m_timer, &Timer::timeOver, this, &Field::endGame);
 
     m_timer->start();
 }
@@ -108,18 +107,7 @@ void Field::updateTimerLabel(const QString& time)
     m_timerLabel->setPlainText(time);
 }
 
-void Field::endGame()
-{
 
-    QGraphicsTextItem* gameOverLabel = new QGraphicsTextItem("Game over");
-    QFont font;
-    font.setPointSize(30);
-    gameOverLabel->setFont(font);
-    gameOverLabel->setDefaultTextColor(Qt::red);
-    gameOverLabel->setPos(width()/2 - gameOverLabel->boundingRect().width()/2, height()/2 - gameOverLabel->boundingRect().height()/2);
-
-    addItem(gameOverLabel);
-}
 
 QPointF Field::secondPlayerStartingPos() const
 {
