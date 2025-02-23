@@ -91,6 +91,13 @@ void Game::eraseMovementLimits()
             player->setDissalowedLine(nullptr);
             player->setDissalowedCircle(nullptr);
         }
+
+        if (!m_timer->isActive() && m_remainingTime > 0) {
+            m_timer->start(m_remainingTime);
+           // qDebug() << "Tajmer nastavlja sa preostalim vremenom: " << m_remainingTime;
+            m_remainingTime = 0; // Resetuj preostalo vreme
+        }
+
     }
 }
 
@@ -105,6 +112,14 @@ void Game::playGame()
             if(!procesingLeftPlayerGoal){
                 procesingLeftPlayerGoal = true;
                 m_ball->setSlowDownFactor(0.86);
+
+                if (m_timer->isActive()) {
+                    m_remainingTime = m_timer->remainingTime();
+                    m_timer->stop();
+                //    qDebug() << "Tajmer pauziran, preostalo vreme: " << m_remainingTime;
+                }
+
+
                 QTimer::singleShot(1000, this, [this](){
 
                     playerNode1->processGoal();
@@ -120,6 +135,14 @@ void Game::playGame()
         else if(isGoal() == RIGHT_PLAYER_SCORED){
             static bool procesingRightPlayerGoal = false;
             m_ball->setSlowDownFactor(0.86);
+
+
+            if (m_timer->isActive()) {
+                m_remainingTime = m_timer->remainingTime();
+                m_timer->stop();
+                //qDebug() << "Tajmer pauziran, preostalo vreme: " << m_remainingTime;
+            }
+
 
             if(!procesingRightPlayerGoal){
                 procesingRightPlayerGoal = true;
@@ -148,11 +171,11 @@ void Game::playGame()
             eraseMovementLimits();
         }
 
-        if (gameEnded()) {
-            qDebug() << "Game Over!";
-            m_timer->stop();  // Zaustavi igru
-            return;
-        }
+        // if (gameEnded()) {
+        //     qDebug() << "Game Over!";
+        //     m_timer->stop();  // Zaustavi igru
+        //     return;
+        // }
 
 
 }

@@ -46,6 +46,7 @@ private:
     NewGameSettings m_settings;
     PlayerNode* playerNode1;
     PlayerNode* playerNode2;
+    int m_remainingTime=0;
 
 };
 
