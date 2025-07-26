@@ -36,6 +36,8 @@ Game::Game(): QGraphicsView(){
     m_field->addPlayer(playerNode2);
 
     playerNode1->setFlag(QGraphicsItem::ItemIsFocusable);
+    playerNode2->setFlag(QGraphicsItem::ItemIsFocusable);
+
     playerNode1->setFocus();
 
     setFixedSize(1260, 730);
@@ -46,21 +48,21 @@ Game::Game(): QGraphicsView(){
     //ovde se zavrsava primer
 
 
-    //primer za vreme
-   /*  m_settings.setTimerMode(20);
-    if (auto timerMode = dynamic_cast<Timer*>(m_settings.getMode())) {
-        timerMode->start();  // Pokreće tajmer
-    }*/
+    // primer za vreme
+    // m_settings.setTimerMode(20);
+    // if (auto timerMode = dynamic_cast<Timer*>(m_settings.getMode())) {
+    //     timerMode->start();  // Pokreće tajmer
+    // }
 
     //primer za golove
 
-   /* m_goalLimit = new GoalLimit(1);
+    // m_goalLimit = new GoalLimit(1);
 
-    m_goalLimit->playerNode1 = playerNode1;
-    m_goalLimit->playerNode2 = playerNode2;
+    // m_goalLimit->playerNode1 = playerNode1;
+    // m_goalLimit->playerNode2 = playerNode2;
 
 
-     m_settings.setGoalLimitMode(1);*/
+    // m_settings.setGoalLimitMode(1);
 
     m_timer = new QTimer();
     m_timer->setInterval(15);
@@ -92,11 +94,11 @@ void Game::eraseMovementLimits()
             player->setDissalowedCircle(nullptr);
         }
 
-        if (!m_timer->isActive() && m_remainingTime > 0) {
-            m_timer->start(m_remainingTime);
-           // qDebug() << "Tajmer nastavlja sa preostalim vremenom: " << m_remainingTime;
-            m_remainingTime = 0; // Resetuj preostalo vreme
-        }
+        // if (!m_timer->isActive() && m_remainingTime > 0) {
+        //     m_timer->start(m_remainingTime);
+        //    // qDebug() << "Tajmer nastavlja sa preostalim vremenom: " << m_remainingTime;
+        //     m_remainingTime = 0; // Resetuj preostalo vreme
+        // }
 
     }
 }
@@ -113,17 +115,17 @@ void Game::playGame()
                 procesingLeftPlayerGoal = true;
                 m_ball->setSlowDownFactor(0.86);
 
-                if (m_timer->isActive()) {
-                    m_remainingTime = m_timer->remainingTime();
-                    m_timer->stop();
-                //    qDebug() << "Tajmer pauziran, preostalo vreme: " << m_remainingTime;
-                }
+                // if (m_timer->isActive()) {
+                //     m_remainingTime = m_timer->remainingTime();
+                //     m_timer->stop();
+                // //    qDebug() << "Tajmer pauziran, preostalo vreme: " << m_remainingTime;
+                // }
 
 
                 QTimer::singleShot(1000, this, [this](){
 
                     playerNode1->processGoal();
-                    m_goalLimit->incrementGoals(playerNode1);
+                    //m_goalLimit->incrementGoals(playerNode1);
                     setBeginingPositions();
                     procesingLeftPlayerGoal = false;
 
@@ -134,24 +136,25 @@ void Game::playGame()
         }
         else if(isGoal() == RIGHT_PLAYER_SCORED){
             static bool procesingRightPlayerGoal = false;
-            m_ball->setSlowDownFactor(0.86);
 
-
-            if (m_timer->isActive()) {
-                m_remainingTime = m_timer->remainingTime();
-                m_timer->stop();
-                //qDebug() << "Tajmer pauziran, preostalo vreme: " << m_remainingTime;
-            }
 
 
             if(!procesingRightPlayerGoal){
                 procesingRightPlayerGoal = true;
+                m_ball->setSlowDownFactor(0.86);
+
+
+                // if (m_timer->isActive()) {
+                //     m_remainingTime = m_timer->remainingTime();
+                //     m_timer->stop();
+                //     //qDebug() << "Tajmer pauziran, preostalo vreme: " << m_remainingTime;
+                // }
 
 
                 QTimer::singleShot(1000, this, [this](){
 
                     playerNode2->processGoal();
-                    m_goalLimit->incrementGoals(playerNode2);
+                    //m_goalLimit->incrementGoals(playerNode2);
                     setBeginingPositions();
                     procesingRightPlayerGoal = false;
 
@@ -165,9 +168,12 @@ void Game::playGame()
             m_field->setScoreText(newScore);
         }
 
+        qDebug() << playerNode1->getDissalowedLine();
         if(playerNode1->getDissalowedLine() != nullptr || playerNode1->getDissalowedCircle() != nullptr
             || playerNode2->getDissalowedLine() != nullptr || playerNode2->getDissalowedCircle() != nullptr)
         {
+
+
             eraseMovementLimits();
         }
 

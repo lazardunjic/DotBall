@@ -11,7 +11,6 @@
 PlayerNode::PlayerNode(QGraphicsItem *parent, Player* player, QColor color, float width, float height, QGraphicsPolygonItem* allowedArea, BallNode* ball)
     :QObject(),QGraphicsEllipseItem(parent), m_player(player), m_allowedArea(allowedArea), m_ball(ball)
 {
-    qDebug() << width << " " << height;
     setRect(0,0, width, height);
     QBrush brush(color);
     setBrush(brush);
@@ -93,7 +92,19 @@ void PlayerNode::handleCollisions()
             setPos(m_oldPos);
             return;
         }
-        if (item == m_dissalowedCircle or item == m_dissalowedLine)
+        if (item == m_dissalowedCircle){
+
+            setPos(m_oldPos);
+            QVector2D fieldCenter = QVector2D(m_dissalowedCircle->pos().x() + m_dissalowedCircle->rect().width()/2,
+                                         m_dissalowedCircle->pos().y() + m_dissalowedCircle->rect().height()/2);
+
+            QVector2D thisPlayerVector = center() - fieldCenter;
+            thisPlayerVector.normalize();
+
+            addSpeed(thisPlayerVector.x()*2, thisPlayerVector.y()*2);
+            return;
+        }
+        if(item == m_dissalowedLine)
         {
             setPos(m_oldPos);
             moveShotCircle();
@@ -111,9 +122,9 @@ void PlayerNode::handleCollisions()
             QVector2D thisPlayerVector = center() - player->center();
             thisPlayerVector.normalize();
 
-            addSpeed(thisPlayerVector.x()*0.5, thisPlayerVector.y()*0.5);
+            addSpeed(thisPlayerVector.x()*2, thisPlayerVector.y()*2);
             if(!player->moving()){
-                player->addSpeed(thisPlayerVector.x()*(-0.5), thisPlayerVector.y()*(-0.5));
+                player->addSpeed(thisPlayerVector.x()*(-2), thisPlayerVector.y()*(-2));
             }
 
 
@@ -297,6 +308,7 @@ void PlayerNode::increaseScore()
 
 void PlayerNode::processGoal()
 {
+    qDebug() << m_player->getGoalNum();
     m_ball->setSlowDownFactor(0.99);
     this->increaseScore();
 }
