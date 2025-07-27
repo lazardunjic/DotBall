@@ -38,9 +38,11 @@ public:
 
     QGraphicsEllipseItem *getDissalowedCircle() const;
 
+    QSet<int>* pressedKeys() const;
+
 private:
-    void keyPressEvent(QKeyEvent* event) override;
-    void keyReleaseEvent(QKeyEvent* event) override;
+    // void keyPressEvent(QKeyEvent* event) override;
+    // void keyReleaseEvent(QKeyEvent* event) override;
     void setOldPos();
     void handleCollisions();
     void moveShotCircle();
@@ -62,7 +64,7 @@ private:
     QGraphicsPolygonItem* m_allowedArea;
     QGraphicsEllipseItem* m_dissalowedCircle = nullptr;
     QGraphicsLineItem* m_dissalowedLine = nullptr;
-    QSet<int> m_pressedKeys;
+    QSet<int>* m_pressedKeys;
     QTimer* m_timer = nullptr;
     Player* m_player;
     BallNode* m_ball;

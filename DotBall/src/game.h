@@ -7,6 +7,7 @@
 #include <QTimer>
 #include "playernode.h"
 #include "goalLimit.h"
+#include "movingcontrol.h"
 
 enum Goal{
     LEFT_PLAYER_SCORED,
@@ -14,8 +15,9 @@ enum Goal{
     NO_GOAL
 };
 
-class Game : public QGraphicsView
+class Game : public QObject
 {
+    Q_OBJECT
 public:
     Game();
     ~Game();
@@ -28,8 +30,12 @@ public:
     GoalLimit* m_goalLimit;
 
 
+    Field *field() const;
+
+
 protected:
-    void closeEvent(QCloseEvent *event) override;
+
+    //void closeEvent(QCloseEvent *event) override;
     void playGame();
     bool gameEnded();
     std::pair<int,int> getCurrentResult();
@@ -39,7 +45,7 @@ protected:
 
     //void setTimerLabel(QString& time);
 private:
-
+    MovingControl* m_control;
     Field* m_field;
     BallNode* m_ball;
     QTimer *m_timer = nullptr;

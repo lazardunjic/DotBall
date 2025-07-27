@@ -18,6 +18,8 @@ PlayerNode::PlayerNode(QGraphicsItem *parent, Player* player, QColor color, floa
     pen.setWidth(1);
     setPen(pen);
 
+    m_pressedKeys = new QSet<int>();
+
 
     m_timer = new QTimer();
     m_timer->setInterval(15);
@@ -27,6 +29,7 @@ PlayerNode::PlayerNode(QGraphicsItem *parent, Player* player, QColor color, floa
 
     m_kickSound.setSource(QUrl::fromLocalFile(":/sounds/ballKick.wav"));
     m_kickSound.setVolume(1);
+
 
 }
 
@@ -47,21 +50,21 @@ void PlayerNode::setOldPos()
 
 
 
-void PlayerNode::keyPressEvent(QKeyEvent *event)
-{
-    if(event->type()==QEvent::KeyPress)
-    {
-        m_pressedKeys.insert(((QKeyEvent*)event)->key());
-    }
-}
+// void PlayerNode::keyPressEvent(QKeyEvent *event)
+// {
+//     if(event->type()==QEvent::KeyPress)
+//     {
+//         m_pressedKeys.insert(((QKeyEvent*)event)->key());
+//     }
+// }
 
-void PlayerNode::keyReleaseEvent(QKeyEvent *event)
-{
-    if(event->type()==QEvent::KeyRelease)
-    {
-        m_pressedKeys.remove(((QKeyEvent*)event)->key());
-    }
-}
+// void PlayerNode::keyReleaseEvent(QKeyEvent *event)
+// {
+//     if(event->type()==QEvent::KeyRelease)
+//     {
+//         m_pressedKeys->remove(((QKeyEvent*)event)->key());
+//     }
+// }
 
 void PlayerNode::handleCollisions()
 {
@@ -211,43 +214,44 @@ void PlayerNode::timerOutEvent()
 {
 
     m_moving = true;
-    if(m_pressedKeys.contains(Qt::Key_Up) and m_pressedKeys.contains(Qt::Key_Left))
+    if(m_pressedKeys->contains(Qt::Key_Up) and m_pressedKeys->contains(Qt::Key_Left))
     {
         addSpeed(-1.0, -1.0);
     }
-    else if(m_pressedKeys.contains(Qt::Key_Up) and m_pressedKeys.contains(Qt::Key_Right))
+    else if(m_pressedKeys->contains(Qt::Key_Up) and m_pressedKeys->contains(Qt::Key_Right))
     {
         addSpeed(1.0, -1.0);
     }
-    else if(m_pressedKeys.contains(Qt::Key_Down) and m_pressedKeys.contains(Qt::Key_Right))
+    else if(m_pressedKeys->contains(Qt::Key_Down) and m_pressedKeys->contains(Qt::Key_Right))
     {
         addSpeed(1.0, 1.0);
     }
-    else if(m_pressedKeys.contains(Qt::Key_Down) and m_pressedKeys.contains(Qt::Key_Left))
+    else if(m_pressedKeys->contains(Qt::Key_Down) and m_pressedKeys->contains(Qt::Key_Left))
     {
         addSpeed(-1.0, 1.0);
 
     }
-    else if(m_pressedKeys.contains(Qt::Key_Up))
+    else if(m_pressedKeys->contains(Qt::Key_Up))
     {
         addSpeed(0, -1.0);
     }
-    else if(m_pressedKeys.contains(Qt::Key_Down))
+    else if(m_pressedKeys->contains(Qt::Key_Down))
     {
         addSpeed(0, 1.0);
     }
-    else if(m_pressedKeys.contains(Qt::Key_Left))
+    else if(m_pressedKeys->contains(Qt::Key_Left))
     {
         addSpeed(-1.0, 0);
     }
-    else if(m_pressedKeys.contains(Qt::Key_Right))
+    else if(m_pressedKeys->contains(Qt::Key_Right))
     {
         addSpeed(1.0, 0);
     }else{
         m_moving = false;
     }
 
-    if(m_pressedKeys.contains(Qt::Key_Space))
+
+    if(m_pressedKeys->contains(Qt::Key_Space))
     {
         if(m_shotPossible)
         {
@@ -262,7 +266,7 @@ void PlayerNode::timerOutEvent()
                 m_ball->setScaledSpeed(m_ball->speed() + BallPlayerVector * QVector2D{1,1}, m_ShotFactor);
                 m_shotPossible = false;
 
-                m_pressedKeys.remove(Qt::Key_Space);
+                m_pressedKeys->remove(Qt::Key_Space);
 
                 QTimer::singleShot(500, this, [this](){m_shotPossible = true;});
                 m_kickSound.play();
@@ -271,7 +275,7 @@ void PlayerNode::timerOutEvent()
 
 
         }
-    }else if(!m_pressedKeys.contains(Qt::Key_Space))
+    }else if(!m_pressedKeys->contains(Qt::Key_Space))
     {
         m_shotCirclePen->setWidth(2);
         m_shotCircle->setPen(*m_shotCirclePen);
@@ -279,6 +283,11 @@ void PlayerNode::timerOutEvent()
     move();
     m_speed *= 0.96;
 
+}
+
+QSet<int>* PlayerNode::pressedKeys() const
+{
+    return m_pressedKeys;
 }
 
 QGraphicsEllipseItem *PlayerNode::getDissalowedCircle() const
@@ -308,7 +317,6 @@ void PlayerNode::increaseScore()
 
 void PlayerNode::processGoal()
 {
-    qDebug() << m_player->getGoalNum();
     m_ball->setSlowDownFactor(0.99);
     this->increaseScore();
 }

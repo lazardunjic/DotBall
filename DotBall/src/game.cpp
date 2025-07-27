@@ -6,11 +6,10 @@
 #include <QTimer>
 #include <QDebug>
 
-Game::Game(): QGraphicsView(){
+Game::Game(){
 
     m_field = new Field();
-    setScene(m_field);
-    setRenderHint(QPainter::Antialiasing);
+
 
     m_ball = new BallNode(nullptr, m_field->width(), m_field->fullField(), m_field->goalPosts());
     m_ball->setPos(m_field->width()/2 - m_ball->rect().width()/2, m_field->height()/2 - m_ball->rect().height()/2);
@@ -35,14 +34,19 @@ Game::Game(): QGraphicsView(){
     m_field->addPlayer(playerNode1);
     m_field->addPlayer(playerNode2);
 
-    playerNode1->setFlag(QGraphicsItem::ItemIsFocusable);
-    playerNode2->setFlag(QGraphicsItem::ItemIsFocusable);
+    // playerNode1->setFlag(QGraphicsItem::ItemIsFocusable);
+    // playerNode2->setFlag(QGraphicsItem::ItemIsFocusable);
 
-    playerNode1->setFocus();
+    // playerNode1->setFocus();
 
-    setFixedSize(1260, 730);
-    setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    m_control = new MovingControl(nullptr, playerNode2->pressedKeys(), playerNode1->pressedKeys());
+    m_field->addItem(m_control);
+
+    m_control->setFlag(QGraphicsItem::ItemIsFocusable);
+    m_control->setFocus();
+
+
+
 
 
     //ovde se zavrsava primer
@@ -68,7 +72,7 @@ Game::Game(): QGraphicsView(){
     m_timer->setInterval(15);
     m_timer->start();
 
-    connect(m_timer, &QTimer::timeout, this, &Game::playGame);
+    m_field->connect(m_timer, &QTimer::timeout, this, &Game::playGame);
 
 
 }
@@ -168,7 +172,6 @@ void Game::playGame()
             m_field->setScoreText(newScore);
         }
 
-        qDebug() << playerNode1->getDissalowedLine();
         if(playerNode1->getDissalowedLine() != nullptr || playerNode1->getDissalowedCircle() != nullptr
             || playerNode2->getDissalowedLine() != nullptr || playerNode2->getDissalowedCircle() != nullptr)
         {
@@ -223,15 +226,24 @@ void Game::setBeginingPositions()
 }
 
 
+
+Field *Game::field() const
+{
+    return m_field;
+}
+
+
+
+
 std::pair<int, int> Game::getCurrentResult()
 {
     return std::make_pair(playerNode1->goalNum(),playerNode2->goalNum());
 }
 
-void Game::closeEvent(QCloseEvent *event)
-{
-    delete this;
+// void Game::closeEvent(QCloseEvent *event)
+// {
+//     delete this;
 
-    event->accept();
-}
+//     event->accept();
+// }
 
