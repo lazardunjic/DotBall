@@ -71,6 +71,16 @@ bool Player::operator==(const Player& other) const
     return m_username == other.m_username;
 }
 
+int Player::getGoalNum() const
+{
+    return goalNum;
+}
+
+void Player::increaseScore()
+{
+    ++goalNum;
+}
+
 
 
 

@@ -61,6 +61,11 @@ private slots:
     void handleLeaveLobbyClicked();
     void handleLeaveRed();
     void handleLeaveBlue();
+    void onRadioButtonTimer(bool checked);
+    void onRadioButtonGoals(bool checked);
+
+    //dasdd
+    //void onGameLaunch();
 
     void onLobbyChanged(const QList<QString> &redTeam, const QList<QString> &blueTeam);
     void onLobbyChangedClient(const QList<QString> &redTeam, const QList<QString> &blueTeam);

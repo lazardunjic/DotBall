@@ -4,8 +4,6 @@
 #include "mode.h"
 #include <QString>
 #include <QColor>
-#include "timer.h"
-#include "goalLimit.h"
 #include <memory.h>
 
 class NewGameSettings

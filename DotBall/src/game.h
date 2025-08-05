@@ -1,31 +1,59 @@
 #ifndef GAME_H
 #define GAME_H
 
-#include "ball.h"
-#include "team.h"
+#include <QGraphicsView>
+#include "field.h"
 #include "newGameSettings.h"
+#include <QTimer>
+#include "playernode.h"
+#include "goalLimit.h"
+#include "movingcontrol.h"
 
-class Game
+enum Goal{
+    LEFT_PLAYER_SCORED,
+    RIGHT_PLAYER_SCORED,
+    NO_GOAL
+};
+
+class Game : public QObject
 {
+    Q_OBJECT
 public:
-    Game(Ball & ball, std::pair<Team,Team> & teams);//NewGameSettings settings);
+    Game();
     ~Game();
 
+    void beginGame();
+    void endGame();
+    void kickOff();
+    void setMovementLimits(PlayerNode* player);
+    void eraseMovementLimits();
+    GoalLimit* m_goalLimit;
+
+
+    Field *field() const;
+
+
+protected:
+
+    //void closeEvent(QCloseEvent *event) override;
     void playGame();
     bool gameEnded();
-    void setBallHolder(const Team &newBallHolder);
     std::pair<int,int> getCurrentResult();
-    int isGoal();
+    Goal isGoal();
+    void setBeginingPositions();
     //void updateBestPlayers(BestPlayers bp); to implement;
 
-
+    //void setTimerLabel(QString& time);
 private:
-    //available players mislim da ne treba ovde da bude kao ni chooseTeam(), takodje i addPlayer()
-
-    Ball& m_ball;
-    std::pair<Team, Team>& m_teams;
-    Team ballHolder;
+    MovingControl* m_control;
+    Field* m_field;
+    BallNode* m_ball;
+    QTimer *m_timer = nullptr;
     NewGameSettings m_settings;
+    PlayerNode* playerNode1;
+    PlayerNode* playerNode2;
+    int m_remainingTime=0;
+
 };
 
 #endif // GAME_H

@@ -22,7 +22,11 @@ public:
     bool operator==(const Player& other) const;
     void setGameSett(const GameSett &newGameSett);
 
+    int getGoalNum() const;
+    void increaseScore();
+
 protected: //changed to protected because of class Host
+    int goalNum = 0;
     QString m_username;
     std::pair<float, float> m_position;
     float m_radius;

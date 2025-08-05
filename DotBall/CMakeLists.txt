@@ -29,18 +29,16 @@ set(PROJECT_SOURCES
         src/mode.h src/mode.cpp
         src/gameSettings.ui
 
-        images/dot.png
-        images/DtBall.gif
-        images/image1.jpeg
         images/background.jpeg
-        images/image3.jpeg
         images/button.png
         images/settings.png
         images/lobby1.png
         images/lobby2.png
         images/help.png
+        images/pitch.png
 
         sounds/AylexEnergizer.mp3
+        sounds/ballKick.wav
 
         src/bestPlayers.h
         src/bestPlayers.cpp
@@ -55,7 +53,9 @@ set(PROJECT_SOURCES
         src/newGameSettings.h src/newGameSettings.cpp
         src/timer.h src/timer.cpp
         src/goalLimit.h src/goalLimit.cpp
-
+        src/field.h src/field.cpp
+        src/playernode.h src/playernode.cpp
+        src/ballnode.h src/ballnode.cpp
         src/server.h src/server.cpp
         src/client.h src/client.cpp
         src/controller.h src/controller.cpp
@@ -69,6 +69,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
         resources.qrc
+        src/movingcontrol.h src/movingcontrol.cpp
     )
 # Define target properties for Android with Qt 6 as:
 #    set_property(TARGET DotBall APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR

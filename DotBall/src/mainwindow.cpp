@@ -5,6 +5,7 @@
 #include "./ui_mainwindow.h"
 #include "gameSettings.h"
 #include "bestPlayers.h"
+#include "game.h"
 
 #include <QPainter>
 #include <QDialog>
@@ -16,6 +17,7 @@
 #include <QMessageBox>
 #include <QJsonArray>
 #include <QSoundEffect>
+#include <QGraphicsView>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -83,6 +85,9 @@ void MainWindow::setUpConnections() {
 
     connect(m_timer, &Timer::timeUpdated, this, &MainWindow::updateTimerDisplay);
     connect(m_timer, &Timer::timeOver, this, &MainWindow::handleGameOver);
+    connect(ui->pushButton_ready_lobby, &QPushButton::clicked, this, &MainWindow::onGameReady);
+    connect(ui->radioButton_goals_cg,&QRadioButton::clicked,this,&MainWindow::onRadioButtonGoals);
+    connect(ui->radioButton_timer_cg,&QRadioButton::clicked,this,&MainWindow::onRadioButtonTimer);
 
     //server
     connect(m_server, &Server::playerJoined, this, &MainWindow::joinedIn);
@@ -96,11 +101,19 @@ void MainWindow::setUpConnections() {
 
 void MainWindow::onGameReady()
 {
+    //samo trenutno je ovako
+    Game* game = new Game();
 
-    qDebug() << "Igra je spremna!";
-    //pokupiti podatke
-    //kreirati novi prozor u kom se iscrtavaju teren i igraci
-    // ui->stackedWidget->setCurrentWidget(ui->gamePage); // Prikazivanje stranice sa igrom
+    QGraphicsView* view1 = new QGraphicsView();
+    view1->setScene(game->field());
+    view1->setRenderHint(QPainter::Antialiasing);
+
+    view1->setFixedSize(1260, 730);
+    view1->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    view1->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    view1->show();
+
+
 }
 
 void MainWindow::startGame()
@@ -149,6 +162,7 @@ void MainWindow::openNewGameWindow(){
     ui->stackedWidget->setCurrentWidget(ui->createpage);
 
 }
+
 void MainWindow::backToMainMenu()
 {
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
@@ -403,7 +417,7 @@ void MainWindow::handleLeaveBlue(){
 void MainWindow::handleCreateCodeClicked()
 {
     QString code;
-    QString allowedChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuwxyz";
+    QString allowedChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
     const int codeLength = 6;
 
@@ -534,9 +548,26 @@ void MainWindow::attemptConnection(){
         m_client->disconnectFromServer();
         return;
     }
-
-
 }
+
+void MainWindow::onRadioButtonTimer(bool checked)
+{
+    if (checked) {
+        ui->spinBox_time_cg->setEnabled(true); //
+    } else {
+        ui->spinBox_time_cg->setEnabled(false); //
+    }
+}
+
+void MainWindow::onRadioButtonGoals(bool checked)
+{
+    if (checked) {
+        ui->spinBox_goals_cg->setEnabled(true); // Omogućava spinbox ako je radio dugme selektovano
+    } else {
+        ui->spinBox_goals_cg->setEnabled(false); // Onemogućava spinbox ako radio dugme nije selektovano
+    }
+}
+
 
 bool MainWindow::attemptJoin(const QString &username, const QString &code) {
     m_client->joinGame(username, code);

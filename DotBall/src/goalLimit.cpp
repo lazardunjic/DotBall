@@ -1,13 +1,13 @@
 #include "goalLimit.h"
 
 GoalLimit::GoalLimit(int g,QObject* parent)
-    : Mode(parent), m_goalLimit(g), m_currentGoals(0)
+    : Mode(), m_goalLimit(g), m_leftPlayerGoals(0),m_rightPlayerGoals(0),playerNode1(nullptr), playerNode2(nullptr)
 {}
 
 
-bool GoalLimit::isGameOver() const
-{
-    return m_currentGoals >= m_goalLimit;
+bool GoalLimit::isGameOver() const {
+
+    return m_leftPlayerGoals >= m_goalLimit || m_rightPlayerGoals >= m_goalLimit;
 }
 
 QString GoalLimit::getModeInfo() const
@@ -18,17 +18,28 @@ QString GoalLimit::getModeInfo() const
 void GoalLimit::setParameters(int param)
 {
     m_goalLimit = param;
-    m_currentGoals = 0;
+    m_leftPlayerGoals = 0;
+    m_rightPlayerGoals = 0;
 }
 
-void GoalLimit::incrementGoals()
+void GoalLimit::incrementGoals(PlayerNode* player)
 {
-    if (m_currentGoals < m_goalLimit) {
-        ++m_currentGoals;
+    if (player == playerNode1) {
+        m_leftPlayerGoals++;
+    }
+    else if (player == playerNode2) {
+        m_rightPlayerGoals++;
     }
 }
 
 int GoalLimit::getGoalLimit()
 {
     return m_goalLimit;
+}
+int GoalLimit::getLeftPlayerGoals() {
+    return m_leftPlayerGoals;
+}
+
+int GoalLimit::getRightPlayerGoals() {
+    return m_rightPlayerGoals;
 }
