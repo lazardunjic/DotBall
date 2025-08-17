@@ -1,6 +1,7 @@
 #include "bestPlayers.h"
 #include "ui_bestPlayers.h"
 #include "QPainter"
+#include <iostream>
 #include <QJsonArray>
 #include <QJsonObject>
 #include <QFile>

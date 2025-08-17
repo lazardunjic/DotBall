@@ -1,7 +1,6 @@
 #ifndef PLAYER_H
 #define PLAYER_H
 
-#include "ball.h"
 #include <QString>
 #include "gameSettings.h"
 
@@ -13,7 +12,6 @@ public:
     Player(QString username, float radius, float shotRadius);
     ~Player();
     void movePlayer(std::pair<float,float> posChange);
-    void shoot(Ball ball);
     QString username() const;
     float speed() const;
     void setSpeed(float newSpeed);

@@ -101,17 +101,19 @@ void MainWindow::setUpConnections() {
 
 void MainWindow::onGameReady()
 {
-    //samo trenutno je ovako
+
+    this->setFixedSize(1260,720);
+
     Game* game = new Game();
 
-    QGraphicsView* view1 = new QGraphicsView();
-    view1->setScene(game->field());
-    view1->setRenderHint(QPainter::Antialiasing);
+    ui->graphicsView->setScene(game->field());
+    ui->graphicsView->setRenderHint(QPainter::Antialiasing);
+    ui->graphicsView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    ui->graphicsView->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
 
-    view1->setFixedSize(1260, 730);
-    view1->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    view1->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    view1->show();
+    ui->stackedWidget->setFixedSize(1260,730);
+
+    ui->stackedWidget->setCurrentWidget(ui->gamewidget);
 
 
 }

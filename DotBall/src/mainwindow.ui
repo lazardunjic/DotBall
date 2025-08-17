@@ -49,7 +49,7 @@
      <rect>
       <x>0</x>
       <y>0</y>
-      <width>1100</width>
+      <width>1260</width>
       <height>800</height>
      </rect>
     </property>
@@ -309,6 +309,21 @@ font: 500 20pt &quot;Horta&quot;;
       </property>
      </widget>
     </widget>
+    <widget class="QWidget" name="gamewidget">
+     <widget class="QGraphicsView" name="graphicsView">
+      <property name="enabled">
+       <bool>true</bool>
+      </property>
+      <property name="geometry">
+       <rect>
+        <x>-1</x>
+        <y>-4</y>
+        <width>1262</width>
+        <height>730</height>
+       </rect>
+      </property>
+     </widget>
+    </widget>
     <widget class="QWidget" name="joinpage">
      <property name="styleSheet">
       <string notr="true"/>
@@ -564,7 +579,7 @@ border: none;</string>
        </rect>
       </property>
       <property name="layoutDirection">
-       <enum>Qt::LayoutDirection::LeftToRight</enum>
+       <enum>Qt::LeftToRight</enum>
       </property>
       <property name="styleSheet">
        <string notr="true">background:transparent;

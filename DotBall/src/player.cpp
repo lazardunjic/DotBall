@@ -27,16 +27,6 @@ void Player::movePlayer(std::pair<float, float> posChange)
     m_position.second += posChange.second;
 }
 
-void Player::shoot(Ball ball){
-    float x_distance = ball.position().first - m_position.first;
-    float y_distance = ball.position().second - m_position.second;
-    float distance = std::sqrt(std::pow(x_distance, 2) + std::pow(y_distance, 2));
-    if (distance < m_shotRadius)
-    {
-        // TODO
-    }
-}
-
 QString Player::username() const
 {
     return m_username;

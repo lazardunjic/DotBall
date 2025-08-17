@@ -23,8 +23,8 @@ set(PROJECT_SOURCES
         src/lobbywindow.cpp
         src/lobbywindow.h
         src/player.h src/player.cpp
-        src/ball.h src/ball.cpp
-        src/team.h src/team.cpp
+
+
         src/gameSettings.h src/gameSettings.cpp
         src/mode.h src/mode.cpp
         src/gameSettings.ui

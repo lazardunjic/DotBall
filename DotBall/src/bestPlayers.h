@@ -7,6 +7,7 @@
 #include <QMultiMap>
 #include "player.h"
 
+
 namespace Ui {
 class BestPlayers;
 }
