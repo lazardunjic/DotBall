@@ -30,6 +30,7 @@ MainWindow::MainWindow(QWidget *parent)
     , m_isHost(false)
     , m_client(new Client(this))
     , m_isClient(false)
+    ,game (new Game)
 
 {
     ui->setupUi(this);
@@ -104,7 +105,7 @@ void MainWindow::onGameReady()
 
     this->setFixedSize(1260,720);
 
-    Game* game = new Game();
+   // Game* game = new Game();
 
     ui->graphicsView->setScene(game->field());
     ui->graphicsView->setRenderHint(QPainter::Antialiasing);
@@ -115,11 +116,14 @@ void MainWindow::onGameReady()
 
     ui->stackedWidget->setCurrentWidget(ui->gamewidget);
 
+    startGame();
 
 }
 
 void MainWindow::startGame()
 {
+    qDebug() << "startGame() pozvan";
+
     // Oslobodi prethodni mod, ako postoji
     if (m_currentMode) {
         delete m_currentMode;
@@ -130,11 +134,13 @@ void MainWindow::startGame()
     if (ui->radioButton_timer_cg->isChecked()) {
         // Kreiraj Timer mod
         int time = ui->spinBox_time_cg->value(); // Uzmi vreme iz spinbox-a
-        m_currentMode = new Timer(time,this);
+        game->field()->initializeTimer(time*60);
+        //m_currentMode = new Timer(time,this);
     } else if (ui->radioButton_goals_cg->isChecked()) {
         // Kreiraj GoalLimit mod
         int goals = ui->spinBox_goals_cg->value(); // Uzmi broj golova iz spinbox-a
         m_currentMode = new GoalLimit(goals,this);
+        game->field()->initializeTimer(300); //stavlja se na 5 min tajmer ako je na goal limit
     }
 
     // Debug informacije

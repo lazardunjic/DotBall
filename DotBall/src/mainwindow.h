@@ -1,6 +1,6 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
-
+#include "game.h"
 #include <QMainWindow>
 #include <QWidget>
 #include <QListWidget>
@@ -99,5 +99,6 @@ private:
     Client *m_client;
     bool m_isHost;
     bool m_isClient;
+    Game* game;
 };
 #endif // MAINWINDOW_H

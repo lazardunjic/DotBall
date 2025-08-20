@@ -43,10 +43,11 @@ public:
 
     QPointF secondPlayerStartingPos() const;
 
+    void initializeTimer(int time);
+
 private:
     void generateField();
     void generatePolygon(int penWidth);
-    void initializeTimer(int time);
     void updateTimerLabel(const QString& time);
 
 private:

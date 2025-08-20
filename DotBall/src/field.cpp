@@ -32,7 +32,8 @@ Field::Field(QObject* parent) : QGraphicsScene(parent)
 
     QPixmap pixmap(":/images/pitch.png");
     setBackgroundBrush(QBrush(pixmap));
-    initializeTimer(120);
+
+    // initializeTimer(120);
 }
 
 Field::~Field()
@@ -95,6 +96,8 @@ void Field::generateField()
 
 void Field::initializeTimer(int time)
 {
+    qDebug() << "Timer initialized with seconds:" << time;
+
     m_timer = new Timer(time, this);
     m_timerLabel->setPlainText(m_timer->getFormattedTime());
 
