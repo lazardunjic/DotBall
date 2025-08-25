@@ -129,6 +129,7 @@ void Client::jsonReceived(const QJsonObject &doc) {
 
         if(gameMode == "time"){
             int timeLimit = doc["limit"].toInt();
+
             m_settings.setTimerMode(timeLimit);
         }else{
             int goalLimit = doc["limit"].toInt();

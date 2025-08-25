@@ -135,7 +135,7 @@ void MainWindow::startGame()
         // Kreiraj Timer mod
         int time = ui->spinBox_time_cg->value(); // Uzmi vreme iz spinbox-a
         game->field()->initializeTimer(time*60);
-        //m_currentMode = new Timer(time,this);
+        m_currentMode = new Timer(time,this);
     } else if (ui->radioButton_goals_cg->isChecked()) {
         // Kreiraj GoalLimit mod
         int goals = ui->spinBox_goals_cg->value(); // Uzmi broj golova iz spinbox-a
@@ -599,6 +599,7 @@ void MainWindow::joinedIn(const QString &username){
 
         if(m_client->getSettings().getMode()->getModeInfo() == "Timer mode"){
             m_settings.setTimerMode(m_client->getSettings().timeLimit());
+
         }else{
             m_settings.setGoalLimitMode(m_client->getSettings().maxGoals());
         }

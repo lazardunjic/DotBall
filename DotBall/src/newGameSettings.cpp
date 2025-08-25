@@ -104,4 +104,3 @@ void NewGameSettings::setGoalLimitMode(int maxGoals)
     m_maxGoals = maxGoals;
     m_mode = std::make_unique<GoalLimit>(maxGoals);
 }
-
