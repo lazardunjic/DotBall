@@ -84,7 +84,7 @@ void MainWindow::setUpConnections() {
     connect(ui->pushButton_leave_red, &QPushButton::clicked, this, &MainWindow::handleLeaveRed);
 
     //connect(m_timer, &Timer::timeUpdated, this, &MainWindow::updateTimerDisplay);
-    //connect(m_timer, &Timer::timeOver, this, &MainWindow::handleGameOver);
+    //
     connect(ui->pushButton_ready_lobby, &QPushButton::clicked, this, &MainWindow::onGameReady);
     connect(ui->radioButton_goals_cg,&QRadioButton::clicked,this,&MainWindow::onRadioButtonGoals);
     connect(ui->radioButton_timer_cg,&QRadioButton::clicked,this,&MainWindow::onRadioButtonTimer);
@@ -118,6 +118,7 @@ void MainWindow::onGameReady()
 
     if (auto timerMode = dynamic_cast<TimerMode*>(m_settings.getMode())){
         connect(timerMode, &TimerMode::timeUpdated, this, &MainWindow::updateTimerDisplay);
+        connect(timerMode, &TimerMode::timeOver, this, &MainWindow::handleGameOver);
         QTimer::singleShot(100, timerMode, &TimerMode::start); // kratko odlaganje
     }
 
