@@ -33,7 +33,11 @@ void TimerMode::start() {
 
 QString TimerMode::getFormattedTime() const
 {
-    return QString::number(m_time / 60) + " : " + QString::number(m_time % 60);
+    int minutes = m_time / 60;
+    int seconds = m_time % 60;
+
+    return QString::asprintf("%02d:%02d", minutes, seconds);
+
 }
 
 void TimerMode::tick() {
