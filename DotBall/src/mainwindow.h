@@ -9,8 +9,6 @@
 #include "server.h"
 #include <QMediaPlayer>
 #include "newGameSettings.h"
-#include "timer.h"
-#include "goalLimit.h"
 #include "lobbywindow.h"
 #include <QSoundEffect>
 
@@ -88,8 +86,6 @@ private:
     NewGameSettings m_clientSettings;
     QMediaPlayer *player;
     QAudioOutput *audioOutput;
-    Timer *m_timer;
-    Mode *m_currentMode;
     LobbyWindow* m_lobbyWindow;
 
     void setUpAudio();
@@ -99,6 +95,6 @@ private:
     Client *m_client;
     bool m_isHost;
     bool m_isClient;
-    Game* game;
+    Game* m_game;
 };
 #endif // MAINWINDOW_H

@@ -2,11 +2,14 @@
 #include "playernode.h"
 #include "player.h"
 #include "ballnode.h"
+#include "newGameSettings.h"
 #include <QPixmap>
 #include <QTimer>
 #include <QDebug>
+#include "timermode.h"
 
-Game::Game(){
+Game::Game(NewGameSettings* settings)
+    : m_settings(settings){
 
     m_field = new Field();
 
@@ -46,7 +49,9 @@ Game::Game(){
     m_control->setFocus();
 
 
+    // if (auto timerMode = dynamic_cast<TimerMode*>(m_settings->getMode())){
 
+    // }
 
 
     //ovde se zavrsava primer
@@ -82,6 +87,11 @@ Game::~Game()
     delete m_ball;
     delete m_field;
     delete m_timer;
+}
+
+void Game::endGame()
+{
+    m_timer->stop();
 }
 
 void Game::setMovementLimits(PlayerNode *player)
@@ -191,17 +201,8 @@ void Game::playGame()
 
 bool Game::gameEnded()
 {
-    Mode* mode = m_settings.getMode();
-
-    if(mode){
-       //kod golova kada se korsti mode->isGameOver ne radi a m_goalLimit->isGameOver() radi,timer radi nor
-        return mode->isGameOver();
-         //return m_goalLimit->isGameOver();
-      }
-
-    return false;
-
-};
+    return m_settings->getMode()->isGameOver(*this);
+}
 
 
 
@@ -223,6 +224,28 @@ void Game::setBeginingPositions()
     m_ball->setSpeed({0,0});
     playerNode1->setPos(m_field->firstPlayerStartingPos());
     playerNode2->setPos(m_field->secondPlayerStartingPos());
+}
+
+PlayerNode *Game::getPlayerNode2() const
+{
+    return playerNode2;
+}
+
+PlayerNode *Game::getPlayerNode1() const
+{
+    return playerNode1;
+}
+
+
+NewGameSettings* Game::settings() const
+{
+    return m_settings;
+}
+
+int Game::getElapsedTime() const
+{
+    //TO DO
+    return 1;
 }
 
 

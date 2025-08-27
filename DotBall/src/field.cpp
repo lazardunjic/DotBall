@@ -1,7 +1,4 @@
 #include "field.h"
-#include "mode.h"
-#include "goalLimit.h"
-#include "timer.h"
 #include <QPixmap>
 #include <QBrush>
 
@@ -25,10 +22,7 @@ Field::Field(QObject* parent) : QGraphicsScene(parent)
     m_firstPlayerStartingPos = QPointF(width()/5 - m_playerWidth/2, height()/2 - m_playerHeight/2);
     m_secondPlayerStartingPos = QPointF(4*width()/5 - m_playerWidth/2, height()/2 - m_playerHeight/2);
 
-    addItem(m_teamLeftLabel);
-    addItem(m_teamRightLabel);
-    addItem(m_scoreLabel);
-    addItem(m_timerLabel);
+
 
     QPixmap pixmap(":/images/pitch.png");
     setBackgroundBrush(QBrush(pixmap));
@@ -89,32 +83,26 @@ void Field::generateField()
     m_teamLeftLabel->setHtml("<b><font color='blue' size='6'>Team Blue</font></b>");
     m_teamRightLabel->setHtml("<b><font color='red' size='6'>Team Red</font></b>");
 
+    addItem(m_teamLeftLabel);
+    addItem(m_teamRightLabel);
+    addItem(m_scoreLabel);
+    addItem(m_timerLabel);
 
     generatePolygon(pen.width());
 }
 
-
-void Field::initializeTimer(int time)
-{
-    qDebug() << "Timer initialized with seconds:" << time;
-
-    m_timer = new Timer(time, this);
-    m_timerLabel->setPlainText(m_timer->getFormattedTime());
-
-    connect(m_timer, &Timer::timeUpdated, this, &Field::updateTimerLabel);
-
-    m_timer->start();
-}
-void Field::updateTimerLabel(const QString& time)
-{
-    m_timerLabel->setPlainText(time);
-}
-
-
-
 QPointF Field::secondPlayerStartingPos() const
 {
     return m_secondPlayerStartingPos;
+}
+
+void Field::setTimerText(const QString &newText)
+{
+    if(!m_timerLabel){
+        qDebug() << "ERROR: timerLabel je nullptr!";
+        return;
+    }
+     m_timerLabel->setPlainText(newText);
 }
 
 QPointF Field::firstPlayerStartingPos() const
@@ -154,11 +142,6 @@ void Field::generatePolygon(int penWidth)
     m_fullField->setOpacity(0);
 }
 
-QGraphicsTextItem *Field::getTimerLabel() const
-{
-    return m_timerLabel;
-}
-
 
 
 void Field::setScoreText(const QString &newScore)
@@ -168,17 +151,7 @@ void Field::setScoreText(const QString &newScore)
     }
 }
 
-void Field::setTimerLabelVisibility(const Mode *mode)
-{
-    if(m_timerLabel){
-        if(dynamic_cast<const GoalLimit*>(mode)){
-            m_timerLabel->setVisible(false);
-        }
-        else if(dynamic_cast<const Timer*>(mode)){
-            m_timerLabel->setVisible(true);
-        }
-    }
-}
+
 
 
 

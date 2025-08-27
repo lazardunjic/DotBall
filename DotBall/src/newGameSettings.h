@@ -1,21 +1,23 @@
 #ifndef NEWGAMESETTINGS_H
 #define NEWGAMESETTINGS_H
 
-#include "mode.h"
 #include <QString>
 #include <QColor>
 #include <memory.h>
+
+#include "mode.h"
 
 class NewGameSettings
 {
 
 private:
     QString m_username;
-    std::unique_ptr<Mode> m_mode;
     int m_maxGoals;
     int m_timeLimit;
     int m_numOfPlayers;
     QString m_generatedCode;
+
+    std::unique_ptr<Mode> m_mode;
 
 
 public:
@@ -35,8 +37,9 @@ public:
     int maxGoals() const;
     int timeLimit() const;
 
+    Mode* getMode() const { return m_mode.get(); }
+
     NewGameSettings& operator=(const NewGameSettings &other);
-    Mode* getMode() const;
 };
 
 #endif // NEWGAMESETTINGS_H

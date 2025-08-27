@@ -4,19 +4,20 @@
 #include <QObject>
 #include <QString>
 
+class Game;
+
 class Mode : public QObject
 {
     Q_OBJECT // Obavezno za rad sa metaobjektnim sistemom
 
 public:
     Mode(QObject* parent = nullptr);
-    virtual bool isGameOver() const = 0;
-    virtual QString getModeInfo() const = 0;
-    virtual void setParameters(int param) = 0; // Apstraktna metoda za podešavanje parametara
+    virtual bool isGameOver(const Game& game) const = 0;
+    virtual const char* name() const = 0;
     virtual ~Mode();
 
 protected:
-        Mode& operator=(const Mode& other);
+    Mode& operator=(const Mode& other);
 };
 
 #endif // MODE_HPP

@@ -6,7 +6,6 @@
 #include "newGameSettings.h"
 #include <QTimer>
 #include "playernode.h"
-#include "goalLimit.h"
 #include "movingcontrol.h"
 
 enum Goal{
@@ -19,7 +18,7 @@ class Game : public QObject
 {
     Q_OBJECT
 public:
-    Game();
+    Game(NewGameSettings* settings);
     ~Game();
 
     void beginGame();
@@ -27,11 +26,19 @@ public:
     void kickOff();
     void setMovementLimits(PlayerNode* player);
     void eraseMovementLimits();
-    GoalLimit* m_goalLimit;
+
 
 
     Field *field() const;
 
+
+    NewGameSettings *settings() const;
+
+    int getElapsedTime() const;
+
+    PlayerNode *getPlayerNode1() const;
+
+    PlayerNode *getPlayerNode2() const;
 
 protected:
 
@@ -49,10 +56,9 @@ private:
     Field* m_field;
     BallNode* m_ball;
     QTimer *m_timer = nullptr;
-    NewGameSettings m_settings;
+    NewGameSettings * m_settings;
     PlayerNode* playerNode1;
     PlayerNode* playerNode2;
-    int m_remainingTime=0;
 
 };
 

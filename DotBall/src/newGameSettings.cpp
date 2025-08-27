@@ -1,6 +1,7 @@
 #include "newGameSettings.h"
-#include "timer.h"
-#include "goalLimit.h"
+
+#include "timermode.h"
+#include "goallimit.h"
 
 NewGameSettings::~NewGameSettings()
 {
@@ -20,6 +21,18 @@ void NewGameSettings::setNumOfPlayers(int newNumOfPlayers)
 void NewGameSettings::setGeneratedKey(const QString &newGeneratedCode)
 {
     m_generatedCode = newGeneratedCode;
+}
+
+void NewGameSettings::setTimerMode(int timeLimit)
+{
+    m_timeLimit = timeLimit;
+    m_mode = std::make_unique<TimerMode>(timeLimit);
+}
+
+void NewGameSettings::setGoalLimitMode(int maxGoals)
+{
+    m_maxGoals = maxGoals;
+    m_mode = std::make_unique<GoalLimitMode>(maxGoals);
 }
 
 QString NewGameSettings::username() const
@@ -59,27 +72,9 @@ NewGameSettings &NewGameSettings::operator=(const NewGameSettings &other)
     m_numOfPlayers = other.m_numOfPlayers;
     m_generatedCode = other.m_generatedCode;
 
-    if(other.m_mode->getModeInfo() == "Timer Mode"){
-        Timer* timerMode = dynamic_cast<Timer*>(other.m_mode.get());
-
-        if(timerMode){
-            m_mode = std::make_unique<Timer>(timerMode->getTime());
-        }
-    }
-    else if(other.m_mode->getModeInfo() == "Goals Mode"){
-        GoalLimit* goalsMode = dynamic_cast<GoalLimit*>(other.m_mode.get());
-
-        if(goalsMode){
-            m_mode = std::make_unique<GoalLimit>(goalsMode->getGoalLimit());
-        }
-    }
+    m_mode.reset();
 
     return *this;
-}
-
-Mode*NewGameSettings::getMode() const
-{
-    return m_mode.get();
 }
 
 NewGameSettings::NewGameSettings() {}
@@ -90,17 +85,8 @@ NewGameSettings::NewGameSettings(const QString &username, int numOfPlayers, cons
     m_numOfPlayers(numOfPlayers),
     m_generatedCode(generatedCode)
 {
-    m_mode = std::make_unique<Timer>(timeLimit);
+
 }
 
-void NewGameSettings::setTimerMode(int timeLimit)
-{
-    m_timeLimit = timeLimit;
-    m_mode = std::make_unique<Timer>(timeLimit);
-}
 
-void NewGameSettings::setGoalLimitMode(int maxGoals)
-{
-    m_maxGoals = maxGoals;
-    m_mode = std::make_unique<GoalLimit>(maxGoals);
-}
+

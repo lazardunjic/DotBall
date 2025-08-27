@@ -62,7 +62,7 @@ height: 50px;
 background: transparent;</string>
     </property>
     <property name="currentIndex">
-     <number>1</number>
+     <number>0</number>
     </property>
     <widget class="QWidget" name="createpage">
      <widget class="QLineEdit" name="line_username_cg">
@@ -128,7 +128,7 @@ text-align: center;</string>
         <height>121</height>
        </rect>
       </property>
-      <layout class="QFormLayout" name="formLayout_2">
+      <layout class="QFormLayout" name="NewGameSettings">
        <item row="0" column="0">
         <widget class="QRadioButton" name="radioButton_timer_cg">
          <property name="styleSheet">
@@ -579,7 +579,7 @@ border: none;</string>
        </rect>
       </property>
       <property name="layoutDirection">
-       <enum>Qt::LeftToRight</enum>
+       <enum>Qt::LayoutDirection::LeftToRight</enum>
       </property>
       <property name="styleSheet">
        <string notr="true">background:transparent;

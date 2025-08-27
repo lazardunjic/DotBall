@@ -5,8 +5,7 @@
 #include <QLabel>
 #include "playernode.h"
 #include "ballnode.h"
-#include "timer.h"
-#include "mode.h"
+
 
 
 class Field : public QGraphicsScene
@@ -34,21 +33,17 @@ public:
 
 
     void setScoreText(const QString& newScore);
-    void setTimerLabelVisibility(const Mode* mode);
 
-
-    QGraphicsTextItem *getTimerLabel() const;
 
     QPointF firstPlayerStartingPos() const;
 
     QPointF secondPlayerStartingPos() const;
 
-    void initializeTimer(int time);
+    void setTimerText(const QString& newText);
 
 private:
     void generateField();
     void generatePolygon(int penWidth);
-    void updateTimerLabel(const QString& time);
 
 private:
     QVector<PlayerNode*> m_players;
@@ -70,8 +65,6 @@ private:
     QGraphicsTextItem *m_teamRightLabel;
     QGraphicsTextItem* m_scoreLabel;
     QGraphicsTextItem* m_timerLabel;
-
-    Timer* m_timer;
 
 
 

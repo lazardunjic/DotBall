@@ -6,6 +6,7 @@
 #include "gameSettings.h"
 #include "bestPlayers.h"
 #include "game.h"
+#include "timermode.h"
 
 #include <QPainter>
 #include <QDialog>
@@ -19,18 +20,16 @@
 #include <QSoundEffect>
 #include <QGraphicsView>
 
+
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
     , player(new QMediaPlayer(this))  /// curenje memorije zbog biblioteke QMediaPlayer
     , audioOutput(new QAudioOutput(this)) /// curenje memorije zbog biblioteke QMediaPlayer
-    , m_currentMode(nullptr)
-    , m_timer(new Timer(0, this))
     , m_server(new Server(this))
     , m_isHost(false)
     , m_client(new Client(this))
     , m_isClient(false)
-    ,game (new Game)
 
 {
     ui->setupUi(this);
@@ -84,8 +83,8 @@ void MainWindow::setUpConnections() {
     connect(ui->pushButton_leave_blue, &QPushButton::clicked, this, &MainWindow::handleLeaveBlue);
     connect(ui->pushButton_leave_red, &QPushButton::clicked, this, &MainWindow::handleLeaveRed);
 
-    connect(m_timer, &Timer::timeUpdated, this, &MainWindow::updateTimerDisplay);
-    connect(m_timer, &Timer::timeOver, this, &MainWindow::handleGameOver);
+    //connect(m_timer, &Timer::timeUpdated, this, &MainWindow::updateTimerDisplay);
+    //connect(m_timer, &Timer::timeOver, this, &MainWindow::handleGameOver);
     connect(ui->pushButton_ready_lobby, &QPushButton::clicked, this, &MainWindow::onGameReady);
     connect(ui->radioButton_goals_cg,&QRadioButton::clicked,this,&MainWindow::onRadioButtonGoals);
     connect(ui->radioButton_timer_cg,&QRadioButton::clicked,this,&MainWindow::onRadioButtonTimer);
@@ -105,9 +104,10 @@ void MainWindow::onGameReady()
 
     this->setFixedSize(1260,720);
 
-   // Game* game = new Game();
+    qDebug() << m_settings.getMode()->name();
+    m_game = new Game(&m_settings);
 
-    ui->graphicsView->setScene(game->field());
+    ui->graphicsView->setScene(m_game->field());
     ui->graphicsView->setRenderHint(QPainter::Antialiasing);
     ui->graphicsView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     ui->graphicsView->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -116,42 +116,48 @@ void MainWindow::onGameReady()
 
     ui->stackedWidget->setCurrentWidget(ui->gamewidget);
 
+    if (auto timerMode = dynamic_cast<TimerMode*>(m_settings.getMode())){
+        connect(timerMode, &TimerMode::timeUpdated, this, &MainWindow::updateTimerDisplay);
+        QTimer::singleShot(100, timerMode, &TimerMode::start); // kratko odlaganje
+    }
+
     startGame();
 
 }
 
 void MainWindow::startGame()
 {
-    qDebug() << "startGame() pozvan";
+    // qDebug() << "startGame() pozvan";
 
-    // Oslobodi prethodni mod, ako postoji
-    if (m_currentMode) {
-        delete m_currentMode;
-        m_currentMode = nullptr;
-    }
+    // // Oslobodi prethodni mod, ako postoji
+    // if (m_currentMode) {
+    //     delete m_currentMode;
+    //     m_currentMode = nullptr;
+    // }
 
-    // Proveri koji mod je izabran
-    if (ui->radioButton_timer_cg->isChecked()) {
-        // Kreiraj Timer mod
-        int time = ui->spinBox_time_cg->value(); // Uzmi vreme iz spinbox-a
-        game->field()->initializeTimer(time*60);
-        m_currentMode = new Timer(time,this);
-    } else if (ui->radioButton_goals_cg->isChecked()) {
-        // Kreiraj GoalLimit mod
-        int goals = ui->spinBox_goals_cg->value(); // Uzmi broj golova iz spinbox-a
-        m_currentMode = new GoalLimit(goals,this);
-        game->field()->initializeTimer(300); //stavlja se na 5 min tajmer ako je na goal limit
-    }
+    // // Proveri koji mod je izabran
+    // if (ui->radioButton_timer_cg->isChecked()) {
+    //     // Kreiraj Timer mod
+    //     int time = ui->spinBox_time_cg->value(); // Uzmi vreme iz spinbox-a
+    //     game->field()->initializeTimer(time*60);
+    //     m_currentMode = new Timer(time,this);
+    // } else if (ui->radioButton_goals_cg->isChecked()) {
+    //     // Kreiraj GoalLimit mod
+    //     int goals = ui->spinBox_goals_cg->value(); // Uzmi broj golova iz spinbox-a
+    //     m_currentMode = new GoalLimit(goals,this);
+    //     game->field()->initializeTimer(300); //stavlja se na 5 min tajmer ako je na goal limit
+    // }
 
-    // Debug informacije
-    if (m_currentMode) {
-        qDebug() << "Game started in mode:" << m_currentMode->getModeInfo();
-    }
+    // // Debug informacije
+    // if (m_currentMode) {
+    //     qDebug() << "Game started in mode:" << m_currentMode->getModeInfo();
+    // }
 }
 
 void MainWindow::updateTimerDisplay(QString time)
 {
-    // ui->label_timer->setText(time);
+    qDebug() << time;
+    m_game->field()->setTimerText(time);
     //ovo na terenu da se postavi
 }
 
@@ -264,14 +270,7 @@ void MainWindow::handleHostClicked()
         m_settings.setUsername(hostUsername);
         m_settings.setGeneratedKey(ui->line_code_cg->text());
 
-        m_settings.setNumOfPlayers(1);
         m_lobbyWindow->setMaxPlayersPerTeam(1);
-
-        if(ui->radioButton_goals_cg->isChecked()){
-            m_settings.setGoalLimitMode(ui->spinBox_goals_cg->value());
-        }else if(ui->radioButton_timer_cg->isChecked()){
-            m_settings.setTimerMode(ui->spinBox_time_cg->value());
-        }
 
         m_server->setSettings(m_settings);
         start_server(2049);
@@ -296,6 +295,15 @@ void MainWindow::handleHostClicked()
              ui->stackedWidget->setCurrentWidget(ui->createpage);
         }
      }
+
+    if(ui->radioButton_timer_cg->isChecked()){
+         int minutes = ui->spinBox_time_cg->value();
+        m_settings.setTimerMode(minutes * 60);
+    }
+    else if(ui->radioButton_goals_cg->isChecked()){
+        int goals = ui->spinBox_goals_cg->value();
+        m_settings.setGoalLimitMode(goals);
+    }
 }
 
 void MainWindow::handleLeaveLobbyClicked(){
@@ -594,15 +602,7 @@ bool MainWindow::attemptJoin(const QString &username, const QString &code) {
 void MainWindow::joinedIn(const QString &username){
     qDebug() << "Player " << username << "joined game.";
     if(!m_isHost){
-        m_settings.setNumOfPlayers(m_client->getSettings().numOfPlayers());
         m_lobbyWindow->setMaxPlayersPerTeam(m_settings.numOfPlayers());
-
-        if(m_client->getSettings().getMode()->getModeInfo() == "Timer mode"){
-            m_settings.setTimerMode(m_client->getSettings().timeLimit());
-
-        }else{
-            m_settings.setGoalLimitMode(m_client->getSettings().maxGoals());
-        }
     }
 }
 

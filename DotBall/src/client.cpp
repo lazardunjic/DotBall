@@ -123,18 +123,17 @@ void Client::jsonReceived(const QJsonObject &doc) {
 
     }else if (messageType == "settings_update"){
         int playersPerTeam = doc["players_per_team"].toInt();
-        m_settings.setNumOfPlayers(playersPerTeam);
 
         QString gameMode = doc["mode"].toString();
 
-        if(gameMode == "time"){
-            int timeLimit = doc["limit"].toInt();
+        // if(gameMode == "time"){
+        //     int timeLimit = doc["limit"].toInt();
 
-            m_settings.setTimerMode(timeLimit);
-        }else{
-            int goalLimit = doc["limit"].toInt();
-            m_settings.setGoalLimitMode(goalLimit);
-        }
+        //     m_settings.setTimerMode(timeLimit);
+        // }else{
+        //     int goalLimit = doc["limit"].toInt();
+        //     m_settings.setGoalLimitMode(goalLimit);
+        // }
 
     }else if (messageType == "lobby_update") {
         QJsonArray redTeamArray = doc["red_team"].toArray();
