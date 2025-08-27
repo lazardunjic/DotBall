@@ -6,7 +6,7 @@
 #include <QPixmap>
 #include <QTimer>
 #include <QDebug>
-#include "timermode.h"
+#include "goallimit.h"
 
 Game::Game(NewGameSettings* settings)
     : m_settings(settings){
@@ -49,9 +49,6 @@ Game::Game(NewGameSettings* settings)
     m_control->setFocus();
 
 
-    // if (auto timerMode = dynamic_cast<TimerMode*>(m_settings->getMode())){
-
-    // }
 
 
     //ovde se zavrsava primer
@@ -180,6 +177,15 @@ void Game::playGame()
         else{
             QString newScore = QString::number(playerNode1->goalNum()) + " : " + QString::number(playerNode2->goalNum());
             m_field->setScoreText(newScore);
+
+            if (auto goalLimitMode = dynamic_cast<GoalLimitMode*>(m_settings->getMode())) {
+                if (goalLimitMode->isGameOver(*this) && !m_gameOverHandled){
+                    m_gameOverHandled = true;
+                    emit gameOver();
+                    endGame();
+                }
+            }
+
         }
 
         if(playerNode1->getDissalowedLine() != nullptr || playerNode1->getDissalowedCircle() != nullptr

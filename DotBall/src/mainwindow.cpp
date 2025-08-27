@@ -7,6 +7,7 @@
 #include "bestPlayers.h"
 #include "game.h"
 #include "timermode.h"
+#include "goallimit.h"
 
 #include <QPainter>
 #include <QDialog>
@@ -83,8 +84,6 @@ void MainWindow::setUpConnections() {
     connect(ui->pushButton_leave_blue, &QPushButton::clicked, this, &MainWindow::handleLeaveBlue);
     connect(ui->pushButton_leave_red, &QPushButton::clicked, this, &MainWindow::handleLeaveRed);
 
-    //connect(m_timer, &Timer::timeUpdated, this, &MainWindow::updateTimerDisplay);
-    //
     connect(ui->pushButton_ready_lobby, &QPushButton::clicked, this, &MainWindow::onGameReady);
     connect(ui->radioButton_goals_cg,&QRadioButton::clicked,this,&MainWindow::onRadioButtonGoals);
     connect(ui->radioButton_timer_cg,&QRadioButton::clicked,this,&MainWindow::onRadioButtonTimer);
@@ -120,6 +119,11 @@ void MainWindow::onGameReady()
         connect(timerMode, &TimerMode::timeUpdated, this, &MainWindow::updateTimerDisplay);
         connect(timerMode, &TimerMode::timeOver, this, &MainWindow::handleGameOver);
         QTimer::singleShot(100, timerMode, &TimerMode::start); // kratko odlaganje
+    }
+
+    else if(auto goalLimitMode = dynamic_cast<GoalLimitMode*>(m_settings.getMode())){
+        m_game->field()->setTimerText("13:12");
+        connect(m_game, &Game::gameOver, this, &MainWindow::handleGameOver);
     }
 
     startGame();
@@ -164,7 +168,18 @@ void MainWindow::updateTimerDisplay(QString time)
 
 void MainWindow::handleGameOver()
 {
-    QMessageBox::information(this, "Game Over", "Time is up!");
+    if(m_settings.getMode()->name() == QString("Timer Mode")){
+        QMessageBox::information(this, "Game Over", "Time is up!");
+    }
+    else{
+        if(m_game->getPlayerNode1()->goalNum() > m_game->getPlayerNode2()->goalNum()){
+            QMessageBox::information(this, "Game Over", "Blue player won");
+        }
+        else{
+            QMessageBox::information(this, "Game Over", "Red player won");
+        }
+    }
+
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
 }
 

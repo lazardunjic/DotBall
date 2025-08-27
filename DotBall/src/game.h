@@ -51,6 +51,9 @@ protected:
     //void updateBestPlayers(BestPlayers bp); to implement;
 
     //void setTimerLabel(QString& time);
+
+signals:
+    void gameOver();
 private:
     MovingControl* m_control;
     Field* m_field;
@@ -59,6 +62,7 @@ private:
     NewGameSettings * m_settings;
     PlayerNode* playerNode1;
     PlayerNode* playerNode2;
+    bool m_gameOverHandled = false;
 
 };
 
