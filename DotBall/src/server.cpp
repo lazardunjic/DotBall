@@ -14,7 +14,7 @@
 Server::Server(QObject *parent)
     : QTcpServer(parent)
 {
-    m_requiredReadyCount=m_settings.numOfPlayers();
+    m_requiredReadyCount=m_settings.numOfPlayers()-1;
 }
 
 Server::~Server()
@@ -215,9 +215,10 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
 
     }else if (messageType == "ready") {
         m_readyCount++;
-        qDebug() << "Ready signal received. Current count:" << m_readyCount;
+        //qDebug() << "Ready signal received. Current count:" << m_readyCount;
 
         if (m_readyCount >= m_requiredReadyCount) {
+
             startNewGame();
         }
     }

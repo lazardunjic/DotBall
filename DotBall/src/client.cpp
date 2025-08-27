@@ -206,7 +206,10 @@ void Client::sendReadySignal() {
         sendData(readyMessage);
         qDebug() << "Ready signal sent to server.";
         m_readySent=true;
+    }else {
+        qDebug() << "Socket NOT connected, cannot send ready.";
     }
+
 }
 
 void Client::leaveGame(const QString &username, const QString &team) {

@@ -19,6 +19,7 @@ public:
     void sendReadySignal();
     void leaveGame(const QString &username, const QString &team);
 
+
 public slots:
     void connectToServer(const QHostAddress &address, int port);
     void disconnectFromServer();
@@ -41,6 +42,7 @@ signals:
     void playerLeftGame(const QString &username, const QString &team);
     void joinedStatusChanged(bool joined);
     void lobbyUpdated(const QList<QString> &redTeam, const QList<QString> &blueTeam);
+
 
 private:
     QTcpSocket *m_socket;

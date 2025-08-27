@@ -84,7 +84,7 @@ void MainWindow::setUpConnections() {
     connect(ui->pushButton_leave_blue, &QPushButton::clicked, this, &MainWindow::handleLeaveBlue);
     connect(ui->pushButton_leave_red, &QPushButton::clicked, this, &MainWindow::handleLeaveRed);
 
-    connect(ui->pushButton_ready_lobby, &QPushButton::clicked, this, &MainWindow::onGameReady);
+  //  connect(ui->pushButton_ready_lobby, &QPushButton::clicked, this, &MainWindow::onGameReady);
     connect(ui->radioButton_goals_cg,&QRadioButton::clicked,this,&MainWindow::onRadioButtonGoals);
     connect(ui->radioButton_timer_cg,&QRadioButton::clicked,this,&MainWindow::onRadioButtonTimer);
 
@@ -95,7 +95,19 @@ void MainWindow::setUpConnections() {
     connect(m_client, &Client::joinError, this, &MainWindow::joinFailed);
     connect(m_client, &Client::hostLeft, this, &MainWindow::onHostLeft);
     connect(m_client, &Client::playerLeftGame, this, &MainWindow::playerLeft);
-    connect(ui->pushButton_ready_lobby, &QPushButton::clicked, this, [this]() { m_client->sendReadySignal(); });
+    //connect(ui->pushButton_ready_lobby, &QPushButton::clicked, this, [this]() { m_client->sendReadySignal(); });
+
+
+    //ovako jer samo host moze da pokrene game
+    connect(ui->pushButton_ready_lobby, &QPushButton::clicked, this, [this]() {
+        if (m_isHost) {
+            onGameReady();
+        } else if (m_isClient) {
+            m_client->sendReadySignal();// klijent samo salje ready, NE otvara teren
+        }
+    });
+
+
 }
 
 void MainWindow::onGameReady()
@@ -124,6 +136,10 @@ void MainWindow::onGameReady()
     else if(auto goalLimitMode = dynamic_cast<GoalLimitMode*>(m_settings.getMode())){
         m_game->field()->setTimerText("13:12");
         connect(m_game, &Game::gameOver, this, &MainWindow::handleGameOver);
+    }
+
+    if (!m_isHost) {
+        m_settings = m_client->getSettings(); // pokupi setovanja koja je server poslao
     }
 
     startGame();
@@ -249,6 +265,8 @@ void MainWindow::openJoinGame() {
 
 void MainWindow::handleJoinRoomClicked(){
 
+
+
     if(!ui->line_username_jr->text().isEmpty() && !ui->line_code_jr->text().isEmpty() && !ui->line_ip_jr->text().isEmpty()){
         attemptConnection();
     }else{
@@ -276,6 +294,7 @@ void MainWindow::handleJoinRoomClicked(){
         }
     }
 
+    m_isClient = true;
 }
 
 void MainWindow::handleHostClicked()
@@ -285,7 +304,7 @@ void MainWindow::handleHostClicked()
         QString hostUsername = ui->line_username_cg->text();
         m_settings.setUsername(hostUsername);
         m_settings.setGeneratedKey(ui->line_code_cg->text());
-
+        m_settings.setNumOfPlayers(2);
         m_lobbyWindow->setMaxPlayersPerTeam(1);
 
         m_server->setSettings(m_settings);
@@ -513,6 +532,8 @@ void MainWindow::onPlayerSelectedTeam(const QString &username, const QString &te
 
         m_client->sendData(request);
     }
+
+
 }
 
 void MainWindow::onPlayerLeftTeam(const QString &username, const QString &team){
