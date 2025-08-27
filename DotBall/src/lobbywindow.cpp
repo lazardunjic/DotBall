@@ -22,7 +22,7 @@ bool LobbyWindow::addPlayerToRedTeam(const QString& playerName)
     if(m_redTeamList.size() == 1)
         return false;
 
-    if (!m_redTeamList.contains(playerName) && !m_blueTeamList.contains(playerName) && m_redTeamList.size() < m_maxPlayersPerTeam) {
+    if (!m_redTeamList.contains(playerName) && !m_blueTeamList.contains(playerName) ) {
         m_redTeamList.append(playerName);
         emit playerSelectedTeam(playerName, "red");
         return true;
@@ -36,7 +36,7 @@ bool LobbyWindow::addPlayerToBlueTeam(const QString& playerName)
     if(m_blueTeamList.size() == 1)
         return false;
 
-    if (!m_redTeamList.contains(playerName) && !m_blueTeamList.contains(playerName) && m_blueTeamList.size() < m_maxPlayersPerTeam) {
+    if (!m_redTeamList.contains(playerName) && !m_blueTeamList.contains(playerName)) {
         m_blueTeamList.append(playerName);
         emit playerSelectedTeam(playerName, "blue");
         return true;
