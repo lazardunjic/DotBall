@@ -48,8 +48,20 @@ Game::Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* ser
     // playerNode2->setFlag(QGraphicsItem::ItemIsFocusable);
 
     // playerNode1->setFocus();
-
-    m_control = new MovingControl(nullptr, playerNode2->pressedKeys());
+    qDebug() << isServer << " " << isHostRed;
+    if(isServer){
+        if(isHostRed){
+            m_control = new MovingControl(nullptr, playerNode2->pressedKeys());
+        }else{
+            m_control = new MovingControl(nullptr, playerNode1->pressedKeys());
+        }
+    }else{
+        if(isHostRed){
+            m_control = new MovingControl(nullptr, playerNode1->pressedKeys());
+        }else{
+            m_control = new MovingControl(nullptr, playerNode2->pressedKeys());
+        }
+    }
     m_field->addItem(m_control);
 
     m_control->setFlag(QGraphicsItem::ItemIsFocusable);

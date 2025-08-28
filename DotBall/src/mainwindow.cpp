@@ -112,10 +112,16 @@ void MainWindow::setUpConnections() {
 
 void MainWindow::onGameReady()
 {
+    qDebug() << m_settings.username() << " " << m_lobbyWindow->getRedTeam();
 
-    if(m_isHost)
+    if(m_isHost){
         if(!m_lobbyWindow->getRedTeam().empty() && m_settings.username() == m_lobbyWindow->getRedTeam()[0])
             m_hostRed = true;
+    }
+    else{
+        if(!m_lobbyWindow->getRedTeam().empty() && m_settings.username() != m_lobbyWindow->getRedTeam()[0])
+            m_hostRed = true;
+    }
 
     this->setFixedSize(1260,720);
 
@@ -297,6 +303,8 @@ void MainWindow::handleJoinRoomClicked(){
             ui->stackedWidget->setCurrentWidget(ui->joinpage);
         }
     }
+
+    m_settings.setUsername(ui->line_username_jr->text());
 
     m_isClient = true;
 }
