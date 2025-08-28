@@ -29,10 +29,10 @@ Game::Game(NewGameSettings* settings, bool isServer, Server* server, Client* cli
     Player* player2 = new Player();
 
     playerNode1 = new PlayerNode(nullptr, isServer, player1, QColor(71, 156, 252), m_field->playerWidth(),
-                                             m_field->playerHeight(), m_field->fullField(), m_ball);
+                                             m_field->playerHeight(), m_field->fullField(), m_ball); // plavi
 
     playerNode2 = new PlayerNode(nullptr, isServer, player2, QColor(255, 78, 78), m_field->playerWidth(),
-                                             m_field->playerHeight(), m_field->fullField(), m_ball);
+                                             m_field->playerHeight(), m_field->fullField(), m_ball); // crveni
 
     playerNode1->setPos(m_field->firstPlayerStartingPos());
     playerNode2->setPos(m_field->secondPlayerStartingPos());
@@ -48,7 +48,7 @@ Game::Game(NewGameSettings* settings, bool isServer, Server* server, Client* cli
 
     // playerNode1->setFocus();
 
-    m_control = new MovingControl(nullptr, playerNode2->pressedKeys(), playerNode1->pressedKeys());
+    m_control = new MovingControl(nullptr, playerNode2->pressedKeys());
     m_field->addItem(m_control);
 
     m_control->setFlag(QGraphicsItem::ItemIsFocusable);

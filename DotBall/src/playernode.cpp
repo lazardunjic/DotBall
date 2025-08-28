@@ -38,6 +38,7 @@ PlayerNode::PlayerNode(QGraphicsItem *parent, bool onServer, Player* player, QCo
 
 PlayerNode::~PlayerNode()
 {
+    delete m_pressedKeys;
     delete m_player;
     delete m_timer;
     delete m_shotCirclePen;

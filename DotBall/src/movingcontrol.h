@@ -8,14 +8,13 @@ class MovingControl:public QObject,public QGraphicsRectItem
 {
     Q_OBJECT
 public:
-    MovingControl(QGraphicsItem* parent = nullptr, QSet<int>* p1=nullptr, QSet<int>* p2=nullptr);
+    MovingControl(QGraphicsItem* parent = nullptr, QSet<int>* playerKeys=nullptr);
     ~MovingControl();
 protected:
     void keyPressEvent(QKeyEvent* event) override;
     void keyReleaseEvent(QKeyEvent* event) override;
 private:
-    QSet<int>* p1;
-    QSet<int>* p2;
+    QSet<int>* m_playerKeys;
 };
 
 #endif // MOVINGCONTROL_H
