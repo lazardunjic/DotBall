@@ -7,6 +7,8 @@
 #include <QTimer>
 #include "playernode.h"
 #include "movingcontrol.h"
+#include "server.h"
+#include "client.h"
 
 enum Goal{
     LEFT_PLAYER_SCORED,
@@ -18,7 +20,7 @@ class Game : public QObject
 {
     Q_OBJECT
 public:
-    Game(NewGameSettings* settings, bool isServer);
+    Game(NewGameSettings* settings, bool isServer, Server* server, Client* client);
     ~Game();
 
     void beginGame();
@@ -26,8 +28,6 @@ public:
     void kickOff();
     void setMovementLimits(PlayerNode* player);
     void eraseMovementLimits();
-
-
 
     Field *field() const;
 
@@ -64,7 +64,8 @@ private:
     PlayerNode* playerNode1;
     PlayerNode* playerNode2;
     bool m_gameOverHandled = false;
-
+    Server *m_server;
+    Client *m_client;
 };
 
 #endif // GAME_H

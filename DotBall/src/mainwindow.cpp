@@ -84,7 +84,7 @@ void MainWindow::setUpConnections() {
     connect(ui->pushButton_leave_blue, &QPushButton::clicked, this, &MainWindow::handleLeaveBlue);
     connect(ui->pushButton_leave_red, &QPushButton::clicked, this, &MainWindow::handleLeaveRed);
 
-  //  connect(ui->pushButton_ready_lobby, &QPushButton::clicked, this, &MainWindow::onGameReady);
+  //connect(ui->pushButton_ready_lobby, &QPushButton::clicked, this, &MainWindow::onGameReady);
     connect(ui->radioButton_goals_cg,&QRadioButton::clicked,this,&MainWindow::onRadioButtonGoals);
     connect(ui->radioButton_timer_cg,&QRadioButton::clicked,this,&MainWindow::onRadioButtonTimer);
 
@@ -103,11 +103,10 @@ void MainWindow::setUpConnections() {
         if (m_isHost) {
             onGameReady();
         } else if (m_isClient) {
-            m_client->sendReadySignal();// klijent samo salje ready, NE otvara teren
+            m_client->sendReadySignal();
+            onGameReady();
         }
     });
-
-
 }
 
 void MainWindow::onGameReady()
@@ -115,8 +114,8 @@ void MainWindow::onGameReady()
 
     this->setFixedSize(1260,720);
 
-    qDebug() << m_settings.getMode()->name();
-    m_game = new Game(&m_settings, m_isHost);
+    //qDebug() << m_settings.getMode()->name();
+    m_game = new Game(&m_settings, m_isHost, m_server, m_client);
 
     ui->graphicsView->setScene(m_game->field());
     ui->graphicsView->setRenderHint(QPainter::Antialiasing);

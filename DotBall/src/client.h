@@ -14,11 +14,18 @@ class Client : public QObject {
 public:
     explicit Client(QObject *parent = nullptr);
     ~Client();
+
     bool getJoinedStatus();
     NewGameSettings& getSettings();
     void sendReadySignal();
     void leaveGame(const QString &username, const QString &team);
 
+    void setPlayerX(float posX);
+    void setPlayerY(float posY);
+    float getPlayerX();
+    float getPlayerY();
+    static float getReceivedX();
+    static float getReceivedY();
 
 public slots:
     void connectToServer(const QHostAddress &address, int port);

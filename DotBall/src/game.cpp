@@ -8,8 +8,12 @@
 #include <QDebug>
 #include "goallimit.h"
 
-Game::Game(NewGameSettings* settings, bool isServer)
-    : m_settings(settings){
+Game::Game(NewGameSettings* settings, bool isServer, Server* server, Client* client)
+    : m_settings(settings)
+    , m_server(server)
+    , m_client(client)
+
+{
 
     m_isServer = isServer;
 
@@ -198,6 +202,8 @@ void Game::playGame()
 
             eraseMovementLimits();
         }
+    }else{
+
     }
 
         // if (gameEnded()) {
