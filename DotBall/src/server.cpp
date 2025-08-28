@@ -221,8 +221,19 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
 
             startNewGame();
         }
-    }
 
+    }else if (messageType == "keys"){
+        QJsonArray keysArray = json["keys"].toArray();
+        QSet<int> pressedKeys;
+
+        for (auto v : keysArray) {
+            if (v.isDouble()) {
+                    pressedKeys.insert(v.toInt());
+            }
+        }
+
+        qDebug() << "pressed keys:" << pressedKeys;
+    }
 }
 
 void Server::updateLobby(QList<QString> &red, QList<QString> &blue, const QString from, Controller *excludeClient) {

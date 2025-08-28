@@ -63,6 +63,7 @@ private:
     NewGameSettings * m_settings;
     PlayerNode* playerNode1;
     PlayerNode* playerNode2;
+    PlayerNode* clientNode;
     bool m_gameOverHandled = false;
     Server *m_server;
     Client *m_client;

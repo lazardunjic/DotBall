@@ -222,6 +222,26 @@ void Client::leaveGame(const QString &username, const QString &team) {
     disconnectFromServer();
 }
 
+void Client::sendPressedKeys(QSet<int>* keys)
+{
+    if (!keys) {
+        qWarning() << "pressedKeys() returned nullptr!";
+        return;
+    }
+
+    QJsonArray jsonKeys;
+    for (int key : *keys) {
+        jsonKeys.append(key);
+    }
+
+    QJsonObject json;
+    json["type"] = "keys";
+    json["keys"] = jsonKeys;
+
+
+    sendData(json);
+}
+
 NewGameSettings& Client::getSettings(){
     return m_settings;
 }

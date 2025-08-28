@@ -40,6 +40,9 @@ public:
 
     QSet<int>* pressedKeys() const;
 
+
+
+
 private:
     // void keyPressEvent(QKeyEvent* event) override;
     // void keyReleaseEvent(QKeyEvent* event) override;

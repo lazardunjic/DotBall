@@ -52,14 +52,20 @@ Game::Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* ser
     if(isServer){
         if(isHostRed){
             m_control = new MovingControl(nullptr, playerNode2->pressedKeys());
+            clientNode = playerNode1;
+
         }else{
             m_control = new MovingControl(nullptr, playerNode1->pressedKeys());
+            clientNode = playerNode2;
+
         }
     }else{
         if(isHostRed){
             m_control = new MovingControl(nullptr, playerNode1->pressedKeys());
+            clientNode = playerNode1;
         }else{
             m_control = new MovingControl(nullptr, playerNode2->pressedKeys());
+            clientNode = playerNode2;
         }
     }
     m_field->addItem(m_control);
@@ -216,7 +222,8 @@ void Game::playGame()
             eraseMovementLimits();
         }
     }else{
-
+        //qDebug() << clientNode->pressedKeys();
+        m_client->sendPressedKeys(clientNode->pressedKeys());
     }
 
         // if (gameEnded()) {
