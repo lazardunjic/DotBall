@@ -49,7 +49,7 @@ signals:
     void playerLeftGame(const QString &username, const QString &team);
     void joinedStatusChanged(bool joined);
     void lobbyUpdated(const QList<QString> &redTeam, const QList<QString> &blueTeam);
-
+    void updatePositions(QPointF posPN1, QPointF posPN2, QPointF posBall);
 
 private:
     QTcpSocket *m_socket;

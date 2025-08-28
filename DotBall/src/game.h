@@ -54,6 +54,10 @@ protected:
 
 signals:
     void gameOver();
+
+public slots:
+    void updatePositions(QPointF posPN1, QPointF posPN2, QPointF posBall);
+
 private:
     bool m_isServer;
     MovingControl* m_control;

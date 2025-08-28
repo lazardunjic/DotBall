@@ -14,6 +14,7 @@ Game::Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* ser
     , m_client(client)
 
 {
+    connect(m_client, &Client::updatePositions, this, &Game::updatePositions);
 
     qDebug() << isHostRed;
     m_isServer = isServer;
@@ -146,6 +147,7 @@ void Game::playGame()
 {
     if(m_isServer){
         clientNode->setPressedKeys(m_server->getClientPressedKeys());
+        m_server->sendPositions(playerNode1->pos(), playerNode2->pos(), m_ball->pos());
         if(isGoal() == LEFT_PLAYER_SCORED){
             static bool procesingLeftPlayerGoal = false;
             if(!procesingLeftPlayerGoal){
@@ -260,6 +262,13 @@ void Game::setBeginingPositions()
     m_ball->setSpeed({0,0});
     playerNode1->setPos(m_field->firstPlayerStartingPos());
     playerNode2->setPos(m_field->secondPlayerStartingPos());
+}
+
+void Game::updatePositions(QPointF posPN1, QPointF posPN2, QPointF posBall)
+{
+    playerNode1->setPos(posPN1);
+    playerNode2->setPos(posPN2);
+    m_ball->setPos(posBall);
 }
 
 PlayerNode *Game::getPlayerNode2() const

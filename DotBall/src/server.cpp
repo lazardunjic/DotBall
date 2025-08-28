@@ -10,6 +10,7 @@
 #include <QList>
 #include <QString>
 #include <QNetworkInterface>
+#include <qpoint.h>
 
 Server::Server(QObject *parent)
     : QTcpServer(parent)
@@ -319,4 +320,28 @@ void Server::notifyPlayerLeftGame(const QString &username, const QString &team) 
         msg["team"] = "not_selected";
 
     broadcast(msg, nullptr);
+}
+
+void Server::sendPositions(QPointF posPN1, QPointF posPN2, QPointF posBall)
+{
+    QJsonObject json;
+    json["type"] = "positions";
+
+    QJsonObject player1;
+    player1["x"] = posPN1.x();
+    player1["y"] = posPN1.y();
+
+    QJsonObject player2;
+    player2["x"] = posPN2.x();
+    player2["y"] = posPN2.y();
+
+    QJsonObject ball;
+    ball["x"] = posBall.x();
+    ball["y"] = posBall.y();
+
+    json["player1"] = player1;
+    json["player2"] = player2;
+    json["ball"] = ball;
+
+    broadcast(json, nullptr);
 }

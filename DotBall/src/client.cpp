@@ -2,6 +2,7 @@
 #include <QJsonDocument>
 #include <QJsonArray>
 #include <QDebug>
+#include <qpoint.h>
 
 
 Client::Client(QObject *parent) : QObject(parent) {
@@ -157,6 +158,24 @@ void Client::jsonReceived(const QJsonObject &doc) {
     }else if (messageType == "start_game") {
         qDebug() << "Server signaled that the game is starting!";
 
+    }else if(messageType == "positions"){
+        QJsonObject player1 = doc["player1"].toObject();
+        double p1x = player1["x"].toDouble();
+        double p1y = player1["y"].toDouble();
+
+        QJsonObject player2 = doc["player2"].toObject();
+        double p2x = player2["x"].toDouble();
+        double p2y = player2["y"].toDouble();
+
+        QJsonObject ball = doc["ball"].toObject();
+        double bx = ball["x"].toDouble();
+        double by = ball["y"].toDouble();
+
+        QPointF posPN1(p1x, p1y);
+        QPointF posPN2(p2x, p2y);
+        QPointF posBall(bx, by);
+
+        emit updatePositions(posPN1, posPN2, posBall);
     }else{
         qDebug() << "Unknown message type received:" << messageType;
     }

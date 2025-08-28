@@ -28,6 +28,8 @@ public:
     void notifyPlayerJoined(const QString &username);
     void notifyPlayerLeftGame(const QString &username, const QString &team);
 
+    void sendPositions(QPointF posPN1, QPointF posPN2, QPointF posBall);
+
     QSet<int> getClientPressedKeys() const;
 
 protected:
