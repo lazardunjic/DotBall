@@ -109,6 +109,11 @@ void Server::sendJson(Controller *destination, const QJsonObject &message) {
     destination->sendJson(message);
 }
 
+QSet<int> Server::getClientPressedKeys() const
+{
+    return clientPressedKeys;
+}
+
 void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
     Q_ASSERT(sender);
 
@@ -232,6 +237,7 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
             }
         }
 
+        clientPressedKeys = pressedKeys;
         qDebug() << "pressed keys:" << pressedKeys;
     }
 }

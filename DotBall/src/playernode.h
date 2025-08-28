@@ -43,6 +43,8 @@ public:
 
 
 
+    void setPressedKeys(QSet<int> newPressedKeys);
+
 private:
     // void keyPressEvent(QKeyEvent* event) override;
     // void keyReleaseEvent(QKeyEvent* event) override;

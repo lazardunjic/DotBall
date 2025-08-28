@@ -292,6 +292,11 @@ void PlayerNode::timerOutEvent()
 
 }
 
+void PlayerNode::setPressedKeys(QSet<int> newPressedKeys)
+{
+    *m_pressedKeys = newPressedKeys;
+}
+
 
 
 

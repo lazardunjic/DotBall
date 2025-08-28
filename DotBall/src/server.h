@@ -28,6 +28,8 @@ public:
     void notifyPlayerJoined(const QString &username);
     void notifyPlayerLeftGame(const QString &username, const QString &team);
 
+    QSet<int> getClientPressedKeys() const;
+
 protected:
     void incomingConnection(qintptr socketDescriptor) override;
 
@@ -60,6 +62,7 @@ private:
     int m_requiredReadyCount = 0;
     QList<QString> m_redTeam;
     QList<QString> m_blueTeam;
+    QSet<int> clientPressedKeys;
 };
 
 #endif // SERVER_H

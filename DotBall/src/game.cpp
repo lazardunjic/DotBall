@@ -145,7 +145,7 @@ void Game::eraseMovementLimits()
 void Game::playGame()
 {
     if(m_isServer){
-
+        clientNode->setPressedKeys(m_server->getClientPressedKeys());
         if(isGoal() == LEFT_PLAYER_SCORED){
             static bool procesingLeftPlayerGoal = false;
             if(!procesingLeftPlayerGoal){
