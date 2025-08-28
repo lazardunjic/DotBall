@@ -267,7 +267,9 @@ void Game::setBeginingPositions()
 void Game::updatePositions(QPointF posPN1, QPointF posPN2, QPointF posBall)
 {
     playerNode1->setPos(posPN1);
+    playerNode1->moveShotCircle();
     playerNode2->setPos(posPN2);
+    playerNode2->moveShotCircle();
     m_ball->setPos(posBall);
 }
 

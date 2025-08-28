@@ -39,6 +39,8 @@ public:
     QGraphicsEllipseItem *getDissalowedCircle() const;
 
     QSet<int>* pressedKeys() const;
+    void moveShotCircle();
+
 
 
 
@@ -50,7 +52,6 @@ private:
     // void keyReleaseEvent(QKeyEvent* event) override;
     void setOldPos();
     void handleCollisions();
-    void moveShotCircle();
     void addSpeed(float x, float y);
     void scaleSpeed();
     void move();

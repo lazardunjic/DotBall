@@ -287,7 +287,24 @@ void PlayerNode::timerOutEvent()
         move();
         m_speed *= 0.96;
     } else {
+        if(m_pressedKeys->contains(Qt::Key_Space))
+        {
 
+            m_shotCirclePen->setWidth(4);
+            m_shotCircle->setPen(*m_shotCirclePen);
+
+
+
+            //QTimer::singleShot(500, this, [this](){m_shotPossible = true;});
+            m_kickSound.play();
+
+
+
+        }else if(!m_pressedKeys->contains(Qt::Key_Space))
+        {
+            m_shotCirclePen->setWidth(2);
+            m_shotCircle->setPen(*m_shotCirclePen);
+        }
     }
 
 }
