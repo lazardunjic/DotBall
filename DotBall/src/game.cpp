@@ -8,13 +8,14 @@
 #include <QDebug>
 #include "goallimit.h"
 
-Game::Game(NewGameSettings* settings, bool isServer, Server* server, Client* client)
+Game::Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* server, Client* client)
     : m_settings(settings)
     , m_server(server)
     , m_client(client)
 
 {
 
+    qDebug() << isHostRed;
     m_isServer = isServer;
 
     m_field = new Field();

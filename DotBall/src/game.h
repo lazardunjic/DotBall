@@ -20,7 +20,7 @@ class Game : public QObject
 {
     Q_OBJECT
 public:
-    Game(NewGameSettings* settings, bool isServer, Server* server, Client* client);
+    Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* server, Client* client);
     ~Game();
 
     void beginGame();

@@ -95,6 +95,7 @@ private:
     Client *m_client;
     bool m_isHost;
     bool m_isClient;
+    bool m_hostRed;
     Game* m_game;
 };
 #endif // MAINWINDOW_H

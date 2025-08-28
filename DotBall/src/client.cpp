@@ -225,3 +225,4 @@ void Client::leaveGame(const QString &username, const QString &team) {
 NewGameSettings& Client::getSettings(){
     return m_settings;
 }
+

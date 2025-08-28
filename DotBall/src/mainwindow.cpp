@@ -31,6 +31,7 @@ MainWindow::MainWindow(QWidget *parent)
     , m_isHost(false)
     , m_client(new Client(this))
     , m_isClient(false)
+    , m_hostRed(false)
 
 {
     ui->setupUi(this);
@@ -112,10 +113,14 @@ void MainWindow::setUpConnections() {
 void MainWindow::onGameReady()
 {
 
+    if(m_isHost)
+        if(!m_lobbyWindow->getRedTeam().empty() && m_settings.username() == m_lobbyWindow->getRedTeam()[0])
+            m_hostRed = true;
+
     this->setFixedSize(1260,720);
 
     //qDebug() << m_settings.getMode()->name();
-    m_game = new Game(&m_settings, m_isHost, m_server, m_client);
+    m_game = new Game(&m_settings, m_isHost, m_hostRed, m_server, m_client);
 
     ui->graphicsView->setScene(m_game->field());
     ui->graphicsView->setRenderHint(QPainter::Antialiasing);
@@ -410,7 +415,6 @@ void MainWindow::handleRedLobbyClicked()
 
     }else {
         QString hostName = m_settings.username();
-
         if(m_lobbyWindow->addPlayerToRedTeam(hostName))
             ui->list_redTeam_lobby->addItem(hostName);
 
