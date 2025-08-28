@@ -18,7 +18,7 @@ class Game : public QObject
 {
     Q_OBJECT
 public:
-    Game(NewGameSettings* settings);
+    Game(NewGameSettings* settings, bool isServer);
     ~Game();
 
     void beginGame();
@@ -55,6 +55,7 @@ protected:
 signals:
     void gameOver();
 private:
+    bool m_isServer;
     MovingControl* m_control;
     Field* m_field;
     BallNode* m_ball;

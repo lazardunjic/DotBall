@@ -8,9 +8,11 @@
 #include <QGraphicsRectItem>
 
 
-PlayerNode::PlayerNode(QGraphicsItem *parent, Player* player, QColor color, float width, float height, QGraphicsPolygonItem* allowedArea, BallNode* ball)
+PlayerNode::PlayerNode(QGraphicsItem *parent, bool onServer, Player* player, QColor color, float width, float height, QGraphicsPolygonItem* allowedArea, BallNode* ball)
     :QObject(),QGraphicsEllipseItem(parent), m_player(player), m_allowedArea(allowedArea), m_ball(ball)
 {
+    m_onServer = onServer;
+
     setRect(0,0, width, height);
     QBrush brush(color);
     setBrush(brush);
@@ -212,76 +214,80 @@ void PlayerNode::move()
 
 void PlayerNode::timerOutEvent()
 {
+    if(m_onServer){
 
-    m_moving = true;
-    if(m_pressedKeys->contains(Qt::Key_Up) and m_pressedKeys->contains(Qt::Key_Left))
-    {
-        addSpeed(-1.0, -1.0);
-    }
-    else if(m_pressedKeys->contains(Qt::Key_Up) and m_pressedKeys->contains(Qt::Key_Right))
-    {
-        addSpeed(1.0, -1.0);
-    }
-    else if(m_pressedKeys->contains(Qt::Key_Down) and m_pressedKeys->contains(Qt::Key_Right))
-    {
-        addSpeed(1.0, 1.0);
-    }
-    else if(m_pressedKeys->contains(Qt::Key_Down) and m_pressedKeys->contains(Qt::Key_Left))
-    {
-        addSpeed(-1.0, 1.0);
-
-    }
-    else if(m_pressedKeys->contains(Qt::Key_Up))
-    {
-        addSpeed(0, -1.0);
-    }
-    else if(m_pressedKeys->contains(Qt::Key_Down))
-    {
-        addSpeed(0, 1.0);
-    }
-    else if(m_pressedKeys->contains(Qt::Key_Left))
-    {
-        addSpeed(-1.0, 0);
-    }
-    else if(m_pressedKeys->contains(Qt::Key_Right))
-    {
-        addSpeed(1.0, 0);
-    }else{
-        m_moving = false;
-    }
-
-
-    if(m_pressedKeys->contains(Qt::Key_Space))
-    {
-        if(m_shotPossible)
+        m_moving = true;
+        if(m_pressedKeys->contains(Qt::Key_Up) and m_pressedKeys->contains(Qt::Key_Left))
         {
-
-            m_shotCirclePen->setWidth(4);
-            m_shotCircle->setPen(*m_shotCirclePen);
-
-            if(m_ball->collidesWithItem(m_shotCircle))
-            {
-                QVector2D BallPlayerVector = m_ball->center() - center();
-
-                m_ball->setScaledSpeed(m_ball->speed() + BallPlayerVector * QVector2D{1,1}, m_ShotFactor);
-                m_shotPossible = false;
-
-                m_pressedKeys->remove(Qt::Key_Space);
-
-                QTimer::singleShot(500, this, [this](){m_shotPossible = true;});
-                m_kickSound.play();
-
-            }
-
+            addSpeed(-1.0, -1.0);
+        }
+        else if(m_pressedKeys->contains(Qt::Key_Up) and m_pressedKeys->contains(Qt::Key_Right))
+        {
+            addSpeed(1.0, -1.0);
+        }
+        else if(m_pressedKeys->contains(Qt::Key_Down) and m_pressedKeys->contains(Qt::Key_Right))
+        {
+            addSpeed(1.0, 1.0);
+        }
+        else if(m_pressedKeys->contains(Qt::Key_Down) and m_pressedKeys->contains(Qt::Key_Left))
+        {
+            addSpeed(-1.0, 1.0);
 
         }
-    }else if(!m_pressedKeys->contains(Qt::Key_Space))
-    {
-        m_shotCirclePen->setWidth(2);
-        m_shotCircle->setPen(*m_shotCirclePen);
+        else if(m_pressedKeys->contains(Qt::Key_Up))
+        {
+            addSpeed(0, -1.0);
+        }
+        else if(m_pressedKeys->contains(Qt::Key_Down))
+        {
+            addSpeed(0, 1.0);
+        }
+        else if(m_pressedKeys->contains(Qt::Key_Left))
+        {
+            addSpeed(-1.0, 0);
+        }
+        else if(m_pressedKeys->contains(Qt::Key_Right))
+        {
+            addSpeed(1.0, 0);
+        }else{
+            m_moving = false;
+        }
+
+
+        if(m_pressedKeys->contains(Qt::Key_Space))
+        {
+            if(m_shotPossible)
+            {
+
+                m_shotCirclePen->setWidth(4);
+                m_shotCircle->setPen(*m_shotCirclePen);
+
+                if(m_ball->collidesWithItem(m_shotCircle))
+                {
+                    QVector2D BallPlayerVector = m_ball->center() - center();
+
+                    m_ball->setScaledSpeed(m_ball->speed() + BallPlayerVector * QVector2D{1,1}, m_ShotFactor);
+                    m_shotPossible = false;
+
+                    m_pressedKeys->remove(Qt::Key_Space);
+
+                    QTimer::singleShot(500, this, [this](){m_shotPossible = true;});
+                    m_kickSound.play();
+
+                }
+
+
+            }
+        }else if(!m_pressedKeys->contains(Qt::Key_Space))
+        {
+            m_shotCirclePen->setWidth(2);
+            m_shotCircle->setPen(*m_shotCirclePen);
+        }
+        move();
+        m_speed *= 0.96;
+    } else {
+
     }
-    move();
-    m_speed *= 0.96;
 
 }
 

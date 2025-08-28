@@ -20,7 +20,7 @@ class BallNode : public QObject, public QGraphicsEllipseItem
 {
     Q_OBJECT
 public:
-    BallNode(QGraphicsItem *parent, int scene_width, QGraphicsPolygonItem* allowedArea, QList<QPointF> goalPosts);
+    BallNode(QGraphicsItem *parent, bool onServer, int scene_width, QGraphicsPolygonItem* allowedArea, QList<QPointF> goalPosts);
     ~BallNode();
     QVector2D speed() const;
     void setSpeed(const QVector2D &newSpeed);
@@ -45,6 +45,7 @@ private slots:
     void slowDown();
 
 private:
+    bool m_onServer;
     QVector2D m_speed = {0,0};
     QTimer* m_timer = nullptr;
     QPointF m_oldPos;

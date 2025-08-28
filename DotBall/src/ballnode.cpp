@@ -5,11 +5,12 @@
 #include <QPen>
 
 
-BallNode::BallNode(QGraphicsItem *parent, int scene_width, QGraphicsPolygonItem* allowedArea, QList<QPointF> goalPosts):QObject(),
+BallNode::BallNode(QGraphicsItem *parent, bool onServer, int scene_width, QGraphicsPolygonItem* allowedArea, QList<QPointF> goalPosts):QObject(),
     m_allowedArea(allowedArea), m_goalPosts(goalPosts)
 {
     setRect(0,0,scene_width/27,scene_width/27);
 
+    m_onServer = onServer;
 
     calculateEdges();
 

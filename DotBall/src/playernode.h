@@ -12,7 +12,7 @@ class PlayerNode : public QObject, public QGraphicsEllipseItem
 {
     Q_OBJECT
 public:
-    PlayerNode(QGraphicsItem * parent = nullptr, Player* player = nullptr, QColor color = QColor(0,0,0), float width = 100,
+    PlayerNode(QGraphicsItem * parent = nullptr, bool onServer = true, Player* player = nullptr, QColor color = QColor(0,0,0), float width = 100,
                float height = 100, QGraphicsPolygonItem* allowedArea = nullptr, BallNode* ball = nullptr);
     ~PlayerNode();
 
@@ -60,6 +60,7 @@ private slots:
 //razmisliti o dodavanju polja field u playerNode da bi mogli da implemntiramo
 //f-ju setMovementLimits ovde
 private:
+    bool m_onServer;
     QGraphicsEllipseItem* m_shotCircle = nullptr;
     QGraphicsPolygonItem* m_allowedArea;
     QGraphicsEllipseItem* m_dissalowedCircle = nullptr;

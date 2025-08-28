@@ -8,13 +8,15 @@
 #include <QDebug>
 #include "goallimit.h"
 
-Game::Game(NewGameSettings* settings)
+Game::Game(NewGameSettings* settings, bool isServer)
     : m_settings(settings){
+
+    m_isServer = isServer;
 
     m_field = new Field();
 
 
-    m_ball = new BallNode(nullptr, m_field->width(), m_field->fullField(), m_field->goalPosts());
+    m_ball = new BallNode(nullptr, isServer, m_field->width(), m_field->fullField(), m_field->goalPosts());
     m_ball->setPos(m_field->width()/2 - m_ball->rect().width()/2, m_field->height()/2 - m_ball->rect().height()/2);
     m_field->addItem(m_ball);
 
@@ -22,10 +24,10 @@ Game::Game(NewGameSettings* settings)
     Player* player1 = new Player();
     Player* player2 = new Player();
 
-    playerNode1 = new PlayerNode(nullptr, player1, QColor(71, 156, 252), m_field->playerWidth(),
+    playerNode1 = new PlayerNode(nullptr, isServer, player1, QColor(71, 156, 252), m_field->playerWidth(),
                                              m_field->playerHeight(), m_field->fullField(), m_ball);
 
-    playerNode2 = new PlayerNode(nullptr, player2, QColor(255, 78, 78), m_field->playerWidth(),
+    playerNode2 = new PlayerNode(nullptr, isServer, player2, QColor(255, 78, 78), m_field->playerWidth(),
                                              m_field->playerHeight(), m_field->fullField(), m_ball);
 
     playerNode1->setPos(m_field->firstPlayerStartingPos());
@@ -119,6 +121,7 @@ void Game::eraseMovementLimits()
 
 void Game::playGame()
 {
+    if(m_isServer){
 
         if(isGoal() == LEFT_PLAYER_SCORED){
             static bool procesingLeftPlayerGoal = false;
@@ -195,6 +198,7 @@ void Game::playGame()
 
             eraseMovementLimits();
         }
+    }
 
         // if (gameEnded()) {
         //     qDebug() << "Game Over!";

@@ -116,7 +116,7 @@ void MainWindow::onGameReady()
     this->setFixedSize(1260,720);
 
     qDebug() << m_settings.getMode()->name();
-    m_game = new Game(&m_settings);
+    m_game = new Game(&m_settings, m_isHost);
 
     ui->graphicsView->setScene(m_game->field());
     ui->graphicsView->setRenderHint(QPainter::Antialiasing);
