@@ -30,45 +30,42 @@ Game::Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* ser
     Player* player1 = new Player();
     Player* player2 = new Player();
 
-    playerNode1 = new PlayerNode(nullptr, isServer, player1, QColor(71, 156, 252), m_field->playerWidth(),
+    m_bluePlayerNode = new PlayerNode(nullptr, isServer, player1, QColor(71, 156, 252), m_field->playerWidth(),
                                              m_field->playerHeight(), m_field->fullField(), m_ball); // plavi
 
-    playerNode2 = new PlayerNode(nullptr, isServer, player2, QColor(255, 78, 78), m_field->playerWidth(),
+    m_redPlayerNode = new PlayerNode(nullptr, isServer, player2, QColor(255, 78, 78), m_field->playerWidth(),
                                              m_field->playerHeight(), m_field->fullField(), m_ball); // crveni
 
-    playerNode1->setPos(m_field->firstPlayerStartingPos());
-    playerNode2->setPos(m_field->secondPlayerStartingPos());
+    m_bluePlayerNode->setPos(m_field->firstPlayerStartingPos());
+    m_redPlayerNode->setPos(m_field->secondPlayerStartingPos());
 
-    playerNode1->setShotCircle(m_field);
-    playerNode2->setShotCircle(m_field);
+    m_bluePlayerNode->setShotCircle(m_field);
+    m_redPlayerNode->setShotCircle(m_field);
 
-    m_field->addPlayer(playerNode1);
-    m_field->addPlayer(playerNode2);
+    m_field->addPlayer(m_bluePlayerNode);
+    m_field->addPlayer(m_redPlayerNode);
 
-    // playerNode1->setFlag(QGraphicsItem::ItemIsFocusable);
-    // playerNode2->setFlag(QGraphicsItem::ItemIsFocusable);
 
-    // playerNode1->setFocus();
-    qDebug() << isServer << " " << isHostRed;
     if(isServer){
         if(isHostRed){
-            m_control = new MovingControl(nullptr, playerNode2->pressedKeys());
-            clientNode = playerNode1;
+            m_control = new MovingControl(nullptr, m_redPlayerNode->pressedKeys());
+            m_clientNode = m_bluePlayerNode;
 
         }else{
-            m_control = new MovingControl(nullptr, playerNode1->pressedKeys());
-            clientNode = playerNode2;
+            m_control = new MovingControl(nullptr, m_bluePlayerNode->pressedKeys());
+            m_clientNode = m_redPlayerNode;
 
         }
     }else{
         if(isHostRed){
-            m_control = new MovingControl(nullptr, playerNode1->pressedKeys());
-            clientNode = playerNode1;
+            m_control = new MovingControl(nullptr, m_bluePlayerNode->pressedKeys());
+            m_clientNode = m_bluePlayerNode;
         }else{
-            m_control = new MovingControl(nullptr, playerNode2->pressedKeys());
-            clientNode = playerNode2;
+            m_control = new MovingControl(nullptr, m_redPlayerNode->pressedKeys());
+            m_clientNode = m_redPlayerNode;
         }
     }
+
     m_field->addItem(m_control);
 
     m_control->setFlag(QGraphicsItem::ItemIsFocusable);
@@ -90,8 +87,8 @@ Game::Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* ser
 
     // m_goalLimit = new GoalLimit(1);
 
-    // m_goalLimit->playerNode1 = playerNode1;
-    // m_goalLimit->playerNode2 = playerNode2;
+    // m_goalLimit->m_bluePlayerNode = m_bluePlayerNode;
+    // m_goalLimit->m_redPlayerNode = m_redPlayerNode;
 
 
     // m_settings.setGoalLimitMode(1);
@@ -146,8 +143,8 @@ void Game::eraseMovementLimits()
 void Game::playGame()
 {
     if(m_isServer){
-        clientNode->setPressedKeys(m_server->getClientPressedKeys());
-        m_server->sendPositions(playerNode1->pos(), playerNode2->pos(), m_ball->pos());
+        m_clientNode->setPressedKeys(m_server->getClientPressedKeys());
+        m_server->sendPositions(m_bluePlayerNode->pos(), m_redPlayerNode->pos(), m_ball->pos());
         if(isGoal() == LEFT_PLAYER_SCORED){
             static bool procesingLeftPlayerGoal = false;
             if(!procesingLeftPlayerGoal){
@@ -163,12 +160,12 @@ void Game::playGame()
 
                 QTimer::singleShot(1000, this, [this](){
 
-                    playerNode1->processGoal();
-                    //m_goalLimit->incrementGoals(playerNode1);
+                    m_bluePlayerNode->processGoal();
+                    //m_goalLimit->incrementGoals(m_bluePlayerNode);
                     setBeginingPositions();
                     procesingLeftPlayerGoal = false;
 
-                    setMovementLimits(playerNode1);
+                    setMovementLimits(m_bluePlayerNode);
                 });
             }
 
@@ -192,18 +189,18 @@ void Game::playGame()
 
                 QTimer::singleShot(1000, this, [this](){
 
-                    playerNode2->processGoal();
-                    //m_goalLimit->incrementGoals(playerNode2);
+                    m_redPlayerNode->processGoal();
+                    //m_goalLimit->incrementGoals(m_redPlayerNode);
                     setBeginingPositions();
                     procesingRightPlayerGoal = false;
 
-                    setMovementLimits(playerNode2);
+                    setMovementLimits(m_redPlayerNode);
                 });
 
             }
         }
         else{
-            QString newScore = QString::number(playerNode1->goalNum()) + " : " + QString::number(playerNode2->goalNum());
+            QString newScore = QString::number(m_bluePlayerNode->goalNum()) + " : " + QString::number(m_redPlayerNode->goalNum());
             m_field->setScoreText(newScore);
 
             if (auto goalLimitMode = dynamic_cast<GoalLimitMode*>(m_settings->getMode())) {
@@ -216,16 +213,16 @@ void Game::playGame()
 
         }
 
-        if(playerNode1->getDissalowedLine() != nullptr || playerNode1->getDissalowedCircle() != nullptr
-            || playerNode2->getDissalowedLine() != nullptr || playerNode2->getDissalowedCircle() != nullptr)
+        if(m_bluePlayerNode->getDissalowedLine() != nullptr || m_bluePlayerNode->getDissalowedCircle() != nullptr
+            || m_redPlayerNode->getDissalowedLine() != nullptr || m_redPlayerNode->getDissalowedCircle() != nullptr)
         {
 
 
             eraseMovementLimits();
         }
     }else{
-        //qDebug() << clientNode->pressedKeys();
-        m_client->sendPressedKeys(clientNode->pressedKeys());
+        //qDebug() << m_clientNode->pressedKeys();
+        m_client->sendPressedKeys(m_clientNode->pressedKeys());
     }
 
         // if (gameEnded()) {
@@ -260,27 +257,27 @@ void Game::setBeginingPositions()
 {
     m_ball->setPos(m_field->width()/2 - m_ball->rect().width()/2, m_field->height()/2 - m_ball->rect().height()/2);
     m_ball->setSpeed({0,0});
-    playerNode1->setPos(m_field->firstPlayerStartingPos());
-    playerNode2->setPos(m_field->secondPlayerStartingPos());
+    m_bluePlayerNode->setPos(m_field->firstPlayerStartingPos());
+    m_redPlayerNode->setPos(m_field->secondPlayerStartingPos());
 }
 
 void Game::updatePositions(QPointF posPN1, QPointF posPN2, QPointF posBall)
 {
-    playerNode1->setPos(posPN1);
-    playerNode1->moveShotCircle();
-    playerNode2->setPos(posPN2);
-    playerNode2->moveShotCircle();
+    m_bluePlayerNode->setPos(posPN1);
+    m_bluePlayerNode->moveShotCircle();
+    m_redPlayerNode->setPos(posPN2);
+    m_redPlayerNode->moveShotCircle();
     m_ball->setPos(posBall);
 }
 
-PlayerNode *Game::getPlayerNode2() const
+PlayerNode *Game::getRedPlayerNode() const
 {
-    return playerNode2;
+    return m_redPlayerNode;
 }
 
-PlayerNode *Game::getPlayerNode1() const
+PlayerNode *Game::getBluePlayerNode() const
 {
-    return playerNode1;
+    return m_bluePlayerNode;
 }
 
 
@@ -307,7 +304,7 @@ Field *Game::field() const
 
 std::pair<int, int> Game::getCurrentResult()
 {
-    return std::make_pair(playerNode1->goalNum(),playerNode2->goalNum());
+    return std::make_pair(m_bluePlayerNode->goalNum(),m_redPlayerNode->goalNum());
 }
 
 // void Game::closeEvent(QCloseEvent *event)

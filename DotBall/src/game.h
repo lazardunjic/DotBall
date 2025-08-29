@@ -36,9 +36,9 @@ public:
 
     int getElapsedTime() const;
 
-    PlayerNode *getPlayerNode1() const;
+    PlayerNode *getBluePlayerNode() const;
 
-    PlayerNode *getPlayerNode2() const;
+    PlayerNode *getRedPlayerNode() const;
 
 protected:
 
@@ -65,9 +65,9 @@ private:
     BallNode* m_ball;
     QTimer *m_timer = nullptr;
     NewGameSettings * m_settings;
-    PlayerNode* playerNode1;
-    PlayerNode* playerNode2;
-    PlayerNode* clientNode;
+    PlayerNode* m_bluePlayerNode;
+    PlayerNode* m_redPlayerNode;
+    PlayerNode* m_clientNode;
     bool m_gameOverHandled = false;
     Server *m_server;
     Client *m_client;

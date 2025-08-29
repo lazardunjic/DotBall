@@ -198,7 +198,7 @@ void MainWindow::handleGameOver()
         QMessageBox::information(this, "Game Over", "Time is up!");
     }
     else{
-        if(m_game->getPlayerNode1()->goalNum() > m_game->getPlayerNode2()->goalNum()){
+        if(m_game->getBluePlayerNode()->goalNum() > m_game->getRedPlayerNode()->goalNum()){
             QMessageBox::information(this, "Game Over", "Blue player won");
         }
         else{

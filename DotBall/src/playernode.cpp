@@ -218,42 +218,19 @@ void PlayerNode::timerOutEvent()
     if(m_onServer){
 
         m_moving = true;
-        if(m_pressedKeys->contains(Qt::Key_Up) and m_pressedKeys->contains(Qt::Key_Left))
-        {
-            addSpeed(-1.0, -1.0);
-        }
-        else if(m_pressedKeys->contains(Qt::Key_Up) and m_pressedKeys->contains(Qt::Key_Right))
-        {
-            addSpeed(1.0, -1.0);
-        }
-        else if(m_pressedKeys->contains(Qt::Key_Down) and m_pressedKeys->contains(Qt::Key_Right))
-        {
-            addSpeed(1.0, 1.0);
-        }
-        else if(m_pressedKeys->contains(Qt::Key_Down) and m_pressedKeys->contains(Qt::Key_Left))
-        {
-            addSpeed(-1.0, 1.0);
+        float dx = 0;
+        float dy = 0;
 
-        }
-        else if(m_pressedKeys->contains(Qt::Key_Up))
-        {
-            addSpeed(0, -1.0);
-        }
-        else if(m_pressedKeys->contains(Qt::Key_Down))
-        {
-            addSpeed(0, 1.0);
-        }
-        else if(m_pressedKeys->contains(Qt::Key_Left))
-        {
-            addSpeed(-1.0, 0);
-        }
-        else if(m_pressedKeys->contains(Qt::Key_Right))
-        {
-            addSpeed(1.0, 0);
-        }else{
+        if (m_pressedKeys->contains(Qt::Key_Left))  dx -= 1.0;
+        if (m_pressedKeys->contains(Qt::Key_Right)) dx += 1.0;
+        if (m_pressedKeys->contains(Qt::Key_Up))    dy -= 1.0;
+        if (m_pressedKeys->contains(Qt::Key_Down))  dy += 1.0;
+
+        if (dx != 0 || dy != 0) {
+            addSpeed(dx, dy);
+        } else {
             m_moving = false;
         }
-
 
         if(m_pressedKeys->contains(Qt::Key_Space))
         {
