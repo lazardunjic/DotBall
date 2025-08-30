@@ -151,11 +151,6 @@ void Field::setScoreText(const QString &newScore)
     }
 }
 
-
-
-
-
-
 float Field::playerHeight() const
 {
     return m_playerHeight;

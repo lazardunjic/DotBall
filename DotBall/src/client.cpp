@@ -178,9 +178,11 @@ void Client::jsonReceived(const QJsonObject &doc) {
         emit updatePositions(posPN1, posPN2, posBall);
     }
     else if(messageType == "scoretime"){
-        int goalsPN1 = doc["goalsPN1"].toInt();
-        int goalsPN2 = doc["goalsPN2"].toInt();
-        int timeLeft = doc["timeLeft"].toInt();
+        QJsonObject score = doc["score"].toObject();
+
+        int goalsPN1 = score["goalsPN1"].toInt();
+        int goalsPN2 = score["goalsPN2"].toInt();
+        int timeLeft = score["timeLeft"].toInt();
 
         emit updateScoreTime(goalsPN1, goalsPN2, timeLeft);
 

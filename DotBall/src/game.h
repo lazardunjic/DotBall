@@ -61,6 +61,7 @@ public slots:
 
 private:
     bool m_isServer;
+    bool m_isTimerMode = false;
     MovingControl* m_control;
     Field* m_field;
     BallNode* m_ball;

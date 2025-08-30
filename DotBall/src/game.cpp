@@ -7,6 +7,7 @@
 #include <QTimer>
 #include <QDebug>
 #include "goallimit.h"
+#include "timermode.h"
 
 Game::Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* server, Client* client)
     : m_settings(settings)
@@ -14,8 +15,11 @@ Game::Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* ser
     , m_client(client)
 
 {
-    connect(m_client, &Client::updatePositions, this, &Game::updatePositions);
 
+
+
+    connect(m_client, &Client::updatePositions, this, &Game::updatePositions);
+    connect(m_client,&Client::updateScoreTime, this, &Game::updateScoreTime);
     qDebug() << isHostRed;
     m_isServer = isServer;
 
@@ -145,7 +149,19 @@ void Game::playGame()
     if(m_isServer){
         m_clientNode->setPressedKeys(m_server->getClientPressedKeys());
         m_server->sendPositions(m_bluePlayerNode->pos(), m_redPlayerNode->pos(), m_ball->pos());
-        m_server->sendScoreTime(m_bluePlayerNode->goalNum(),m_redPlayerNode->goalNum(),123);
+
+
+        int time ;
+        if (auto timerMode = dynamic_cast<TimerMode*>(m_settings->getMode())) {
+            time = timerMode->getTime();
+        }
+        else{
+            time = 0;
+        }
+
+        m_server->sendScoreTime(m_bluePlayerNode->goalNum(),m_redPlayerNode->goalNum(),time);
+
+
         if(isGoal() == LEFT_PLAYER_SCORED){
             static bool procesingLeftPlayerGoal = false;
             if(!procesingLeftPlayerGoal){
@@ -201,6 +217,7 @@ void Game::playGame()
             }
         }
         else{
+
             QString newScore = QString::number(m_bluePlayerNode->goalNum()) + " : " + QString::number(m_redPlayerNode->goalNum());
             m_field->setScoreText(newScore);
 
@@ -222,7 +239,8 @@ void Game::playGame()
             eraseMovementLimits();
         }
     }else{
-        //qDebug() << m_clientNode->pressedKeys();
+        //qDebug() << m_clientNode->pressedKeys();[[
+
         m_client->sendPressedKeys(m_clientNode->pressedKeys());
     }
 
@@ -274,9 +292,8 @@ void Game::updatePositions(QPointF posPN1, QPointF posPN2, QPointF posBall)
 void Game::updateScoreTime(int goalsPN1, int goalsPN2, int timeLeft)
 {
 
-
-    m_field->setScoreText(QString::number(goalsPN1) + " : " + QString::number(goalsPN2));
-
+     m_field->setScoreText(QString::number(goalsPN1) + " : " + QString::number(goalsPN2));
+     m_field->setTimerText(QString::number(timeLeft/60) +" : " + QString::number(timeLeft%60));
 
 }
 

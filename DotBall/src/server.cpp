@@ -105,7 +105,7 @@ void Server::notifyHostLeft() {
     broadcast(msg, nullptr);
 }
 
-void Server::sendJson(Controller *destination, const QJsonObject &message) {
+void Server::sendJson(Controller *destination, const QJsonObject &message){
     Q_ASSERT(destination);
     destination->sendJson(message);
 }
@@ -352,8 +352,8 @@ void Server::sendScoreTime(int goalsPN1, int goalsPN2, int timeLeft)
     json["type"] = "scoretime";
 
     QJsonObject score;
-    score["player1"] = goalsPN1;
-    score["player2"] = goalsPN2;
+    score["goalsPN1"] = goalsPN1;
+    score["goalsPN2"] = goalsPN2;
 
     json["score"] = score;
     json["timeLeft"] = timeLeft;
