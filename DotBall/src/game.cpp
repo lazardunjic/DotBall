@@ -292,9 +292,10 @@ void Game::updatePositions(QPointF posPN1, QPointF posPN2, QPointF posBall)
 void Game::updateScoreTime(int goalsPN1, int goalsPN2, int timeLeft)
 {
 
-     m_field->setScoreText(QString::number(goalsPN1) + " : " + QString::number(goalsPN2));
-     m_field->setTimerText(QString::number(timeLeft/60) +" : " + QString::number(timeLeft%60));
-
+    m_field->setScoreText(QString::number(goalsPN1) + " : " + QString::number(goalsPN2));
+    m_field->setTimerText(
+        QString::asprintf("%02d:%02d", timeLeft / 60, timeLeft % 60)
+        );
 }
 
 PlayerNode *Game::getRedPlayerNode() const

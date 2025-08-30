@@ -182,7 +182,7 @@ void Client::jsonReceived(const QJsonObject &doc) {
 
         int goalsPN1 = score["goalsPN1"].toInt();
         int goalsPN2 = score["goalsPN2"].toInt();
-        int timeLeft = score["timeLeft"].toInt();
+        int timeLeft = doc["timeLeft"].toInt();
 
         emit updateScoreTime(goalsPN1, goalsPN2, timeLeft);
 
