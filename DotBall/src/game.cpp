@@ -132,6 +132,10 @@ void Game::eraseMovementLimits()
             player->setDissalowedCircle(nullptr);
         }
 
+        if (auto timerMode = dynamic_cast<TimerMode*>(m_settings->getMode())) {
+            timerMode->start();
+        }
+
         // if (!m_timer->isActive() && m_remainingTime > 0) {
         //     m_timer->start(m_remainingTime);
         //    // qDebug() << "Tajmer nastavlja sa preostalim vremenom: " << m_remainingTime;
@@ -178,7 +182,9 @@ void Game::playGame()
                 QTimer::singleShot(1000, this, [this](){
 
                     m_bluePlayerNode->processGoal();
-                    //m_goalLimit->incrementGoals(m_bluePlayerNode);
+                    if (auto timerMode = dynamic_cast<TimerMode*>(m_settings->getMode())) {
+                        timerMode->pause();
+                    }
                     setBeginingPositions();
                     procesingLeftPlayerGoal = false;
 
@@ -207,7 +213,9 @@ void Game::playGame()
                 QTimer::singleShot(1000, this, [this](){
 
                     m_redPlayerNode->processGoal();
-                    //m_goalLimit->incrementGoals(m_redPlayerNode);
+                    if (auto timerMode = dynamic_cast<TimerMode*>(m_settings->getMode())) {
+                        timerMode->pause();
+                    }
                     setBeginingPositions();
                     procesingRightPlayerGoal = false;
 

@@ -12,6 +12,13 @@ int TimerMode::remainingTime() const
     return m_remainingTime;
 }
 
+void TimerMode::pause()
+{
+    if(m_timer->isActive()){
+        m_timer->stop();
+    }
+}
+
 bool TimerMode::isGameOver(const Game& game) const {
     return m_remainingTime <= 0;
 }
@@ -26,7 +33,7 @@ TimerMode::~TimerMode() {
 }
 
 void TimerMode::start() {
-    if (m_time > 0) {
+    if (!m_timer->isActive() && m_time > 0) {
         m_timer->start(1000);
     }
 }

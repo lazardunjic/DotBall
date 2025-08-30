@@ -21,6 +21,7 @@ public:
     QString getFormattedTime() const;
     int getTime() const;
     int remainingTime() const;
+    void pause();
 
 private slots:
     void tick();
