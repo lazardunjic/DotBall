@@ -241,6 +241,9 @@ void Game::playGame()
     }else{
         //qDebug() << m_clientNode->pressedKeys();[[
 
+
+
+
         m_client->sendPressedKeys(m_clientNode->pressedKeys());
     }
 
@@ -293,9 +296,12 @@ void Game::updateScoreTime(int goalsPN1, int goalsPN2, int timeLeft)
 {
 
     m_field->setScoreText(QString::number(goalsPN1) + " : " + QString::number(goalsPN2));
-    m_field->setTimerText(
-        QString::asprintf("%02d:%02d", timeLeft / 60, timeLeft % 60)
-        );
+    if(timeLeft != 0){
+         m_field->setTimerText(QString::asprintf("%02d:%02d", timeLeft / 60, timeLeft % 60));
+    }else{
+        m_field->setTimerText(QString::asprintf("13:12"));
+
+    }
 }
 
 PlayerNode *Game::getRedPlayerNode() const
