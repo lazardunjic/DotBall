@@ -145,6 +145,7 @@ void Game::playGame()
     if(m_isServer){
         m_clientNode->setPressedKeys(m_server->getClientPressedKeys());
         m_server->sendPositions(m_bluePlayerNode->pos(), m_redPlayerNode->pos(), m_ball->pos());
+        m_server->sendScoreTime(m_bluePlayerNode->goalNum(),m_redPlayerNode->goalNum(),123);
         if(isGoal() == LEFT_PLAYER_SCORED){
             static bool procesingLeftPlayerGoal = false;
             if(!procesingLeftPlayerGoal){
@@ -268,6 +269,15 @@ void Game::updatePositions(QPointF posPN1, QPointF posPN2, QPointF posBall)
     m_redPlayerNode->setPos(posPN2);
     m_redPlayerNode->moveShotCircle();
     m_ball->setPos(posBall);
+}
+
+void Game::updateScoreTime(int goalsPN1, int goalsPN2, int timeLeft)
+{
+
+
+    m_field->setScoreText(QString::number(goalsPN1) + " : " + QString::number(goalsPN2));
+
+
 }
 
 PlayerNode *Game::getRedPlayerNode() const

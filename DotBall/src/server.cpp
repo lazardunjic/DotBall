@@ -345,3 +345,19 @@ void Server::sendPositions(QPointF posPN1, QPointF posPN2, QPointF posBall)
 
     broadcast(json, nullptr);
 }
+
+void Server::sendScoreTime(int goalsPN1, int goalsPN2, int timeLeft)
+{
+    QJsonObject json;
+    json["type"] = "scoretime";
+
+    QJsonObject score;
+    score["player1"] = goalsPN1;
+    score["player2"] = goalsPN2;
+
+    json["score"] = score;
+    json["timeLeft"] = timeLeft;
+
+    broadcast(json, nullptr);
+}
+

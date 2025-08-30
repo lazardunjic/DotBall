@@ -29,6 +29,7 @@ public:
     void notifyPlayerLeftGame(const QString &username, const QString &team);
 
     void sendPositions(QPointF posPN1, QPointF posPN2, QPointF posBall);
+    void sendScoreTime(int goalsPN1,int goalsPN2,int timeLeft);
 
     QSet<int> getClientPressedKeys() const;
 

@@ -50,6 +50,7 @@ signals:
     void joinedStatusChanged(bool joined);
     void lobbyUpdated(const QList<QString> &redTeam, const QList<QString> &blueTeam);
     void updatePositions(QPointF posPN1, QPointF posPN2, QPointF posBall);
+    void updateScoreTime(int goalsPN1,int goalsPN2,int timeLeft);
 
 private:
     QTcpSocket *m_socket;

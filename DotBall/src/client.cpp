@@ -176,6 +176,14 @@ void Client::jsonReceived(const QJsonObject &doc) {
         QPointF posBall(bx, by);
 
         emit updatePositions(posPN1, posPN2, posBall);
+    }
+    else if(messageType == "scoretime"){
+        int goalsPN1 = doc["goalsPN1"].toInt();
+        int goalsPN2 = doc["goalsPN2"].toInt();
+        int timeLeft = doc["timeLeft"].toInt();
+
+        emit updateScoreTime(goalsPN1, goalsPN2, timeLeft);
+
     }else{
         qDebug() << "Unknown message type received:" << messageType;
     }

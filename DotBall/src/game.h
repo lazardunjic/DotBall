@@ -57,6 +57,7 @@ signals:
 
 public slots:
     void updatePositions(QPointF posPN1, QPointF posPN2, QPointF posBall);
+    void updateScoreTime(int goalsPN1,int goalsPN2,int timeLeft);
 
 private:
     bool m_isServer;
