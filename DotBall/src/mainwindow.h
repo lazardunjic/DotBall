@@ -97,5 +97,6 @@ private:
     bool m_isClient;
     bool m_hostRed;
     Game* m_game;
+    bool m_clientReadyFlag;
 };
 #endif // MAINWINDOW_H

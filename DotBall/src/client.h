@@ -20,12 +20,6 @@ public:
     void sendReadySignal();
     void leaveGame(const QString &username, const QString &team);
     void sendPressedKeys(QSet<int>* keys);
-    // void setPlayerX(float posX);
-    // void setPlayerY(float posY);
-    // float getPlayerX();
-    // float getPlayerY();
-    // static float getReceivedX();
-    // static float getReceivedY();
 
 public slots:
     void connectToServer(const QHostAddress &address, int port);
@@ -52,6 +46,7 @@ signals:
     void updatePositions(QPointF posPN1, QPointF posPN2, QPointF posBall);
     void updateScoreTime(int goalsPN1,int goalsPN2,int timeLeft);
     void clientGameOver(int goalsPNR, int goalsPNB);
+    void setReadyFlag(bool flag);
 
 private:
     QTcpSocket *m_socket;

@@ -32,6 +32,7 @@ MainWindow::MainWindow(QWidget *parent)
     , m_client(new Client(this))
     , m_isClient(false)
     , m_hostRed(false)
+    , m_clientReadyFlag(false)
 
 {
     ui->setupUi(this);
@@ -85,7 +86,6 @@ void MainWindow::setUpConnections() {
     connect(ui->pushButton_leave_blue, &QPushButton::clicked, this, &MainWindow::handleLeaveBlue);
     connect(ui->pushButton_leave_red, &QPushButton::clicked, this, &MainWindow::handleLeaveRed);
 
-  //connect(ui->pushButton_ready_lobby, &QPushButton::clicked, this, &MainWindow::onGameReady);
     connect(ui->radioButton_goals_cg,&QRadioButton::clicked,this,&MainWindow::onRadioButtonGoals);
     connect(ui->radioButton_timer_cg,&QRadioButton::clicked,this,&MainWindow::onRadioButtonTimer);
 
@@ -96,16 +96,15 @@ void MainWindow::setUpConnections() {
     connect(m_client, &Client::joinError, this, &MainWindow::joinFailed);
     connect(m_client, &Client::hostLeft, this, &MainWindow::onHostLeft);
     connect(m_client, &Client::playerLeftGame, this, &MainWindow::playerLeft);
-    //connect(ui->pushButton_ready_lobby, &QPushButton::clicked, this, [this]() { m_client->sendReadySignal(); });
+    connect(m_client, &Client::setReadyFlag, this, [this]() { m_clientReadyFlag = true; });
 
-
-    //ovako jer samo host moze da pokrene game
     connect(ui->pushButton_ready_lobby, &QPushButton::clicked, this, [this]() {
         if (m_isHost) {
             onGameReady();
         } else if (m_isClient) {
             m_client->sendReadySignal();
-            onGameReady();
+            if(m_clientReadyFlag)
+                onGameReady();
         }
     });
 }
@@ -117,6 +116,8 @@ void MainWindow::onGameReady()
     if(m_isHost){
         if(!m_lobbyWindow->getRedTeam().empty() && m_settings.username() == m_lobbyWindow->getRedTeam()[0])
             m_hostRed = true;
+
+        m_server->gameReady();
     }
     else{
         if(!m_lobbyWindow->getRedTeam().empty() && m_settings.username() != m_lobbyWindow->getRedTeam()[0])
@@ -149,38 +150,6 @@ void MainWindow::onGameReady()
     if (!m_isHost) {
         m_settings = m_client->getSettings(); // pokupi setovanja koja je server poslao
     }
-
-    startGame();
-
-}
-
-void MainWindow::startGame()
-{
-    // qDebug() << "startGame() pozvan";
-
-    // // Oslobodi prethodni mod, ako postoji
-    // if (m_currentMode) {
-    //     delete m_currentMode;
-    //     m_currentMode = nullptr;
-    // }
-
-    // // Proveri koji mod je izabran
-    // if (ui->radioButton_timer_cg->isChecked()) {
-    //     // Kreiraj Timer mod
-    //     int time = ui->spinBox_time_cg->value(); // Uzmi vreme iz spinbox-a
-    //     game->field()->initializeTimer(time*60);
-    //     m_currentMode = new Timer(time,this);
-    // } else if (ui->radioButton_goals_cg->isChecked()) {
-    //     // Kreiraj GoalLimit mod
-    //     int goals = ui->spinBox_goals_cg->value(); // Uzmi broj golova iz spinbox-a
-    //     m_currentMode = new GoalLimit(goals,this);
-    //     game->field()->initializeTimer(300); //stavlja se na 5 min tajmer ako je na goal limit
-    // }
-
-    // // Debug informacije
-    // if (m_currentMode) {
-    //     qDebug() << "Game started in mode:" << m_currentMode->getModeInfo();
-    // }
 }
 
 void MainWindow::updateTimerDisplay(QString time)

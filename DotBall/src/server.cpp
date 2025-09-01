@@ -361,6 +361,14 @@ void Server::sendScoreTime(int goalsPN1, int goalsPN2, int timeLeft)
     broadcast(json, nullptr);
 }
 
+void Server::gameReady()
+{
+    QJsonObject json;
+    json["type"] = "ready";
+    json["flag"] = "true";
+    broadcast(json, nullptr);
+}
+
 void Server::sendGameOver(int goalsPNR, int goalsPNB)
 {
     QJsonObject json;
