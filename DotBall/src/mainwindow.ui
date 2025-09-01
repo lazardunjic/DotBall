@@ -62,7 +62,7 @@ height: 50px;
 background: transparent;</string>
     </property>
     <property name="currentIndex">
-     <number>0</number>
+     <number>4</number>
     </property>
     <widget class="QWidget" name="createpage">
      <widget class="QLineEdit" name="line_username_cg">
@@ -572,8 +572,8 @@ border: none;</string>
      <widget class="QListWidget" name="list_redTeam_lobby">
       <property name="geometry">
        <rect>
-        <x>100</x>
-        <y>140</y>
+        <x>570</x>
+        <y>150</y>
         <width>371</width>
         <height>461</height>
        </rect>
@@ -589,8 +589,8 @@ font: 20pt &quot;Horta&quot;;</string>
      <widget class="QListWidget" name="list_blueTeam_lobby">
       <property name="geometry">
        <rect>
-        <x>570</x>
-        <y>140</y>
+        <x>100</x>
+        <y>150</y>
         <width>371</width>
         <height>461</height>
        </rect>
@@ -604,7 +604,7 @@ font: 20pt &quot;Horta&quot;;
      <widget class="QPushButton" name="pushButton_red_lobby">
       <property name="geometry">
        <rect>
-        <x>230</x>
+        <x>710</x>
         <y>60</y>
         <width>121</width>
         <height>41</height>
@@ -624,7 +624,7 @@ background-color: rgb(224, 27, 36);
      <widget class="QPushButton" name="pushButton_blue_lobby">
       <property name="geometry">
        <rect>
-        <x>690</x>
+        <x>220</x>
         <y>60</y>
         <width>121</width>
         <height>41</height>
@@ -683,7 +683,7 @@ border: none;</string>
      <widget class="QPushButton" name="pushButton_leave_red">
       <property name="geometry">
        <rect>
-        <x>360</x>
+        <x>660</x>
         <y>60</y>
         <width>41</width>
         <height>41</height>
@@ -703,7 +703,7 @@ background-color: rgb(224, 27, 36);
      <widget class="QPushButton" name="pushButton_leave_blue">
       <property name="geometry">
        <rect>
-        <x>640</x>
+        <x>350</x>
         <y>60</y>
         <width>41</width>
         <height>41</height>

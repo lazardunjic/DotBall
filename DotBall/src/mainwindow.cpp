@@ -20,6 +20,12 @@
 #include <QJsonArray>
 #include <QSoundEffect>
 #include <QGraphicsView>
+#include <QClipboard>
+#include <QGuiApplication>
+#include <QDesktopServices>
+#include <QUrl>
+#include <QPropertyAnimation>
+#include <QGraphicsOpacityEffect>
 
 
 MainWindow::MainWindow(QWidget *parent)
@@ -158,23 +164,89 @@ void MainWindow::updateTimerDisplay(QString time)
     m_game->field()->setTimerText(time);
     //ovo na terenu da se postavi
 }
-
-void MainWindow::handleGameOver(int goalsPNR, int goalsPNB)
+void MainWindow::handleGameOver(int goalsPN1, int goalsPN2)
 {
-    if(goalsPNB > goalsPNR){
-        QMessageBox::information(this, "Game Over", "Blue player won");
+    QString winnerText;
+    if (goalsPN2 > goalsPN1) {
+        winnerText = "🏆 Blue Player Wins!";
+    } else if (goalsPN2 < goalsPN1) {
+        winnerText = "🏆 Red Player Wins!";
+    } else {
+        winnerText = "🤝 It's a Draw!";
     }
 
-    else if(goalsPNB < goalsPNR){
-        QMessageBox::information(this, "Game Over", "Red player won");
-    }
+    QString shareLink = "https://gitlab.com/matf-bg-ac-rs/course-rs/projects-2024-2025/DotBall";
 
-    else{
-        QMessageBox::information(this, "Game Over", "Draw");
-    }
+    QDialog dialog(this);
+    dialog.setWindowTitle("Game Over");
+    dialog.setFixedSize(420, 300);
+    dialog.setStyleSheet("QDialog { background-color: #2c3e50; border-radius: 15px; }");
+
+    QVBoxLayout *layout = new QVBoxLayout(&dialog);
+
+    QLabel *title = new QLabel("<h1 style='color:white; margin-top:15px;'>Game Over</h1>");
+    title->setAlignment(Qt::AlignCenter);
+
+    QLabel *winnerLabel = new QLabel(QString("<h2 style='color:#FFD700; font-size:22px;'>%1</h2>").arg(winnerText));
+    winnerLabel->setAlignment(Qt::AlignCenter);
+
+    QPushButton *okButton = new QPushButton("✔ OK");
+    okButton->setStyleSheet(
+        "QPushButton { background-color: #3498db; color: white; font-size: 18px; "
+        "border-radius: 10px; padding: 10px 20px; } "
+        "QPushButton:hover { background-color: #2980b9; }"
+        );
+
+    QPushButton *shareButton = new QPushButton("🔗 Share");
+    shareButton->setStyleSheet(
+        "QPushButton { background-color: #27ae60; color: white; font-size: 18px; "
+        "border-radius: 10px; padding: 10px 20px; } "
+        "QPushButton:hover { background-color: #1e8449; }"
+        );
+
+    QHBoxLayout *buttonLayout = new QHBoxLayout();
+    buttonLayout->addWidget(okButton);
+    buttonLayout->addWidget(shareButton);
+
+    connect(okButton, &QPushButton::clicked, &dialog, &QDialog::accept);
+
+    connect(shareButton, &QPushButton::clicked, [&]() {
+        QClipboard *clipboard = QGuiApplication::clipboard();
+        clipboard->setText(shareLink);
+
+        QLabel *toast = new QLabel(&dialog);
+        toast->setText("Game link copied!");
+        toast->setStyleSheet("background-color: #2c3e50; color: white; padding: 10px; border-radius: 15px;");
+        toast->setAlignment(Qt::AlignCenter);
+
+        toast->setGeometry(dialog.width()/2 - 100, dialog.height()/2 - 25, 200, 50);
+        toast->setWindowFlags(Qt::ToolTip);
+        toast->show();
+
+        // Sakrij nakon 2 sekunde
+        QTimer::singleShot(2000, toast, &QWidget::close);
+
+      //  QDesktopServices::openUrl(QUrl(shareLink)); ovo je ako hocemo da nam se odmah otvori
+    });
+
+    layout->addWidget(title);
+    layout->addWidget(winnerLabel);
+    layout->addSpacing(25);
+    layout->addLayout(buttonLayout);
+
+    QGraphicsOpacityEffect *effect = new QGraphicsOpacityEffect(&dialog);
+    dialog.setGraphicsEffect(effect);
+    QPropertyAnimation *animation = new QPropertyAnimation(effect, "opacity");
+    animation->setDuration(500);
+    animation->setStartValue(0.0);
+    animation->setEndValue(1.0);
+    animation->start(QAbstractAnimation::DeleteWhenStopped);
+
+    dialog.exec();
 
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
 }
+
 
 void MainWindow::openHelpWindow(){
     Help helpWindow(this);
@@ -312,7 +384,7 @@ void MainWindow::handleHostClicked()
 
     if(ui->radioButton_timer_cg->isChecked()){
          int minutes = ui->spinBox_time_cg->value();
-        m_settings.setTimerMode(minutes * 10);
+        m_settings.setTimerMode(minutes * 60);
     }
     else if(ui->radioButton_goals_cg->isChecked()){
         int goals = ui->spinBox_goals_cg->value();
