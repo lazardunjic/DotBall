@@ -40,6 +40,7 @@ public:
 
     PlayerNode *getRedPlayerNode() const;
 
+
 protected:
 
     //void closeEvent(QCloseEvent *event) override;
@@ -53,11 +54,14 @@ protected:
     //void setTimerLabel(QString& time);
 
 signals:
-    void gameOver();
+    void gameOver(int goalsPNR, int goalsPNB);
+
 
 public slots:
     void updatePositions(QPointF posPN1, QPointF posPN2, QPointF posBall);
     void updateScoreTime(int goalsPN1,int goalsPN2,int timeLeft);
+    void onGameOver(int goalsPNR, int goalsPNB);
+    void onTimeOver();
 
 private:
     bool m_isServer;

@@ -30,6 +30,7 @@ public:
 
     void sendPositions(QPointF posPN1, QPointF posPN2, QPointF posBall);
     void sendScoreTime(int goalsPN1,int goalsPN2,int timeLeft);
+    void sendGameOver(int goalsPNR, int goalsPNB);
 
     QSet<int> getClientPressedKeys() const;
 

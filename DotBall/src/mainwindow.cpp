@@ -125,8 +125,8 @@ void MainWindow::onGameReady()
 
     this->setFixedSize(1260,720);
 
-    //qDebug() << m_settings.getMode()->name();
     m_game = new Game(&m_settings, m_isHost, m_hostRed, m_server, m_client);
+    connect(m_game, &Game::gameOver, this, &MainWindow::handleGameOver);
 
     ui->graphicsView->setScene(m_game->field());
     ui->graphicsView->setRenderHint(QPainter::Antialiasing);
@@ -139,13 +139,11 @@ void MainWindow::onGameReady()
 
     if (auto timerMode = dynamic_cast<TimerMode*>(m_settings.getMode())){
         connect(timerMode, &TimerMode::timeUpdated, this, &MainWindow::updateTimerDisplay);
-        connect(timerMode, &TimerMode::timeOver, this, &MainWindow::handleGameOver);
         QTimer::singleShot(100, timerMode, &TimerMode::start); // kratko odlaganje
     }
 
     else if(auto goalLimitMode = dynamic_cast<GoalLimitMode*>(m_settings.getMode())){
         m_game->field()->setTimerText("13:12");
-        connect(m_game, &Game::gameOver, this, &MainWindow::handleGameOver);
     }
 
     if (!m_isHost) {
@@ -192,18 +190,18 @@ void MainWindow::updateTimerDisplay(QString time)
     //ovo na terenu da se postavi
 }
 
-void MainWindow::handleGameOver()
+void MainWindow::handleGameOver(int goalsPNR, int goalsPNB)
 {
-    if(m_settings.getMode()->name() == QString("Timer Mode")){
-        QMessageBox::information(this, "Game Over", "Time is up!");
+    if(goalsPNB > goalsPNR){
+        QMessageBox::information(this, "Game Over", "Blue player won");
     }
+
+    else if(goalsPNB < goalsPNR){
+        QMessageBox::information(this, "Game Over", "Red player won");
+    }
+
     else{
-        if(m_game->getBluePlayerNode()->goalNum() > m_game->getRedPlayerNode()->goalNum()){
-            QMessageBox::information(this, "Game Over", "Blue player won");
-        }
-        else{
-            QMessageBox::information(this, "Game Over", "Red player won");
-        }
+        QMessageBox::information(this, "Game Over", "Draw");
     }
 
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
@@ -345,7 +343,7 @@ void MainWindow::handleHostClicked()
 
     if(ui->radioButton_timer_cg->isChecked()){
          int minutes = ui->spinBox_time_cg->value();
-        m_settings.setTimerMode(minutes * 60);
+        m_settings.setTimerMode(minutes * 10);
     }
     else if(ui->radioButton_goals_cg->isChecked()){
         int goals = ui->spinBox_goals_cg->value();

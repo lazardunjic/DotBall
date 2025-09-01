@@ -46,7 +46,7 @@ private slots:
     void backToMainMenu();
     void handleMusicToggle(bool musicOn);
     void adjustSoundVolume(int intensity);
-    void handleGameOver();
+    void handleGameOver(int goalsPNR, int goalsPNB);
     void updateTimerDisplay(QString time);
     void onGameReady();
     void handleRedLobbyClicked();

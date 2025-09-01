@@ -186,6 +186,10 @@ void Client::jsonReceived(const QJsonObject &doc) {
 
         emit updateScoreTime(goalsPN1, goalsPN2, timeLeft);
 
+    }else if (messageType == "game_over") {
+        int goalsPNR = doc["goalsPNR"].toInt();
+        int goalsPNB = doc["goalsPNB"].toInt();
+        emit clientGameOver(goalsPNR, goalsPNB);
     }else{
         qDebug() << "Unknown message type received:" << messageType;
     }

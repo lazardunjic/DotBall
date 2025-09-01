@@ -19,7 +19,9 @@ Game::Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* ser
 
 
     connect(m_client, &Client::updatePositions, this, &Game::updatePositions);
-    connect(m_client,&Client::updateScoreTime, this, &Game::updateScoreTime);
+    connect(m_client, &Client::updateScoreTime, this, &Game::updateScoreTime);
+    connect(m_client, &Client::clientGameOver, this, &Game::gameOver);
+
     qDebug() << isHostRed;
     m_isServer = isServer;
 
@@ -75,7 +77,9 @@ Game::Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* ser
     m_control->setFlag(QGraphicsItem::ItemIsFocusable);
     m_control->setFocus();
 
-
+    if (auto timerMode = dynamic_cast<TimerMode*>(m_settings->getMode())) {
+        connect(timerMode, &TimerMode::timeOver, this, &Game::onTimeOver);
+    }
 
 
     //ovde se zavrsava primer
@@ -116,6 +120,11 @@ Game::~Game()
 void Game::endGame()
 {
     m_timer->stop();
+
+    if(m_isServer){
+         m_server->sendGameOver(m_redPlayerNode->goalNum(), m_bluePlayerNode->goalNum());
+        emit gameOver(m_redPlayerNode->goalNum(), m_bluePlayerNode->goalNum());
+    }
 }
 
 void Game::setMovementLimits(PlayerNode *player)
@@ -182,9 +191,9 @@ void Game::playGame()
                 QTimer::singleShot(1000, this, [this](){
 
                     m_bluePlayerNode->processGoal();
-                    if (auto timerMode = dynamic_cast<TimerMode*>(m_settings->getMode())) {
-                        timerMode->pause();
-                    }
+                    // if (auto timerMode = dynamic_cast<TimerMode*>(m_settings->getMode())) {
+                    //     timerMode->pause();
+                    // }
                     setBeginingPositions();
                     procesingLeftPlayerGoal = false;
 
@@ -213,9 +222,9 @@ void Game::playGame()
                 QTimer::singleShot(1000, this, [this](){
 
                     m_redPlayerNode->processGoal();
-                    if (auto timerMode = dynamic_cast<TimerMode*>(m_settings->getMode())) {
-                        timerMode->pause();
-                    }
+                    // if (auto timerMode = dynamic_cast<TimerMode*>(m_settings->getMode())) {
+                    //     timerMode->pause();
+                    // }
                     setBeginingPositions();
                     procesingRightPlayerGoal = false;
 
@@ -232,7 +241,6 @@ void Game::playGame()
             if (auto goalLimitMode = dynamic_cast<GoalLimitMode*>(m_settings->getMode())) {
                 if (goalLimitMode->isGameOver(*this) && !m_gameOverHandled){
                     m_gameOverHandled = true;
-                    emit gameOver();
                     endGame();
                 }
             }
@@ -309,6 +317,19 @@ void Game::updateScoreTime(int goalsPN1, int goalsPN2, int timeLeft)
     }else{
         m_field->setTimerText(QString::asprintf("13:12"));
 
+    }
+}
+
+void Game::onGameOver(int goalsPNR, int goalsPNB)
+{
+    emit gameOver(goalsPNR, goalsPNB);
+}
+
+void Game::onTimeOver()
+{
+    if (m_isServer && !m_gameOverHandled) {
+        m_gameOverHandled = true;
+        endGame();
     }
 }
 
