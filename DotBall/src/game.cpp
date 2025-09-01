@@ -181,19 +181,13 @@ void Game::playGame()
                 procesingLeftPlayerGoal = true;
                 m_ball->setSlowDownFactor(0.86);
 
-                // if (m_timer->isActive()) {
-                //     m_remainingTime = m_timer->remainingTime();
-                //     m_timer->stop();
-                // //    qDebug() << "Tajmer pauziran, preostalo vreme: " << m_remainingTime;
-                // }
-
 
                 QTimer::singleShot(1000, this, [this](){
 
                     m_bluePlayerNode->processGoal();
-                    // if (auto timerMode = dynamic_cast<TimerMode*>(m_settings->getMode())) {
-                    //     timerMode->pause();
-                    // }
+                    if (auto timerMode = dynamic_cast<TimerMode*>(m_settings->getMode())) {
+                        timerMode->pause();
+                    }
                     setBeginingPositions();
                     procesingLeftPlayerGoal = false;
 
@@ -212,19 +206,12 @@ void Game::playGame()
                 m_ball->setSlowDownFactor(0.86);
 
 
-                // if (m_timer->isActive()) {
-                //     m_remainingTime = m_timer->remainingTime();
-                //     m_timer->stop();
-                //     //qDebug() << "Tajmer pauziran, preostalo vreme: " << m_remainingTime;
-                // }
-
-
                 QTimer::singleShot(1000, this, [this](){
 
                     m_redPlayerNode->processGoal();
-                    // if (auto timerMode = dynamic_cast<TimerMode*>(m_settings->getMode())) {
-                    //     timerMode->pause();
-                    // }
+                    if (auto timerMode = dynamic_cast<TimerMode*>(m_settings->getMode())) {
+                        timerMode->pause();
+                    }
                     setBeginingPositions();
                     procesingRightPlayerGoal = false;
 
@@ -255,20 +242,8 @@ void Game::playGame()
             eraseMovementLimits();
         }
     }else{
-        //qDebug() << m_clientNode->pressedKeys();[[
-
-
-
-
         m_client->sendPressedKeys(m_clientNode->pressedKeys());
     }
-
-        // if (gameEnded()) {
-        //     qDebug() << "Game Over!";
-        //     m_timer->stop();  // Zaustavi igru
-        //     return;
-        // }
-
 
 }
 
