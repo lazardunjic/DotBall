@@ -132,6 +132,12 @@ void MainWindow::onGameReady()
 
     this->setFixedSize(1260,720);
 
+    if(m_game != nullptr){
+        disconnect(m_game, &Game::gameOver, this, &MainWindow::handleGameOver);
+        delete m_game;
+        m_game = nullptr;
+    }
+
     m_game = new Game(&m_settings, m_isHost, m_hostRed, m_server, m_client);
     connect(m_game, &Game::gameOver, this, &MainWindow::handleGameOver);
 

@@ -96,7 +96,7 @@ private:
     bool m_isHost;
     bool m_isClient;
     bool m_hostRed;
-    Game* m_game;
+    Game* m_game = nullptr;
     bool m_clientReadyFlag;
 };
 #endif // MAINWINDOW_H
