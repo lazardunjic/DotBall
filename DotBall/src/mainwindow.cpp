@@ -181,6 +181,10 @@ void MainWindow::handleGameOver(int goalsPN1, int goalsPN2)
         winnerText = "🤝 It's a Draw!";
     }
 
+    m_lobbyWindow->clearLobby();
+    ui->list_redTeam_lobby->clear();
+    ui->list_blueTeam_lobby->clear();
+
     QString shareLink = "https://gitlab.com/matf-bg-ac-rs/course-rs/projects-2024-2025/DotBall";
 
     QDialog dialog(this);
