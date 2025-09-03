@@ -55,6 +55,8 @@ protected:
 
 signals:
     void gameOver(int goalsPNR, int goalsPNB);
+    void winnerDecided(const QString &username);
+
 
 
 public slots:

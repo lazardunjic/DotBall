@@ -2,11 +2,9 @@
 #define BESTPLAYERS_H
 
 #include <QDialog>
-#include <QTableWidget>
-#include <QPushButton>
-#include <QMultiMap>
-#include "player.h"
-
+#include <QList>
+#include <QPair>
+#include <QString>
 
 namespace Ui {
 class BestPlayers;
@@ -17,24 +15,20 @@ class BestPlayers : public QDialog
     Q_OBJECT
 
 public:
-    BestPlayers(QWidget *parent = nullptr);
+    explicit BestPlayers(QWidget *parent = nullptr);
     ~BestPlayers();
-    void addPlayer(const Player &player);
 
-
-protected:
-    void paintEvent(QPaintEvent *event) override;
-
-private slots:
-    void onBackButtonClicked();
+    void addWin(const QString &username);
+    QList<QPair<QString,int>> getTopPlayers(int limit = 10) const;
 
 private:
     Ui::BestPlayers *ui;
+    QList<QPair<QString,int>> m_players;  // (username, wins)
 
-    QMultiMap<int, QString> m_players;
     void updateTable();
-    void populateWithTestData();
-    void saveToFile(const QString &filePath);
-    void loadFromFile(const QString &filePath);
+
+public slots:
+     void setLeaderboard(const QList<QPair<QString,int>> &leaderboard);
 };
+
 #endif // BESTPLAYERS_H

@@ -124,6 +124,19 @@ void Game::endGame()
     if(m_isServer){
          m_server->sendGameOver(m_redPlayerNode->goalNum(), m_bluePlayerNode->goalNum());
         emit gameOver(m_redPlayerNode->goalNum(), m_bluePlayerNode->goalNum());
+
+         QString winnerUsername;
+         if (m_redPlayerNode->goalNum() > m_bluePlayerNode->goalNum()) {
+             winnerUsername = m_redPlayerNode->player()->username();
+         } else if (m_bluePlayerNode->goalNum() > m_redPlayerNode->goalNum()) {
+             winnerUsername = m_bluePlayerNode->player()->username();
+         } else {
+             winnerUsername = "DRAW"; // ili preskoči upisivanje u BestPlayers
+         }
+
+         if (winnerUsername != "DRAW") {
+             emit winnerDecided(winnerUsername);
+         }
     }
 }
 

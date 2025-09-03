@@ -29,6 +29,7 @@ public:
     void setSpeed(const QVector2D &newSpeed);
 
     int goalNum();
+    Player* player() const{ return m_player;}
 
     void increaseScore();
 

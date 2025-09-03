@@ -11,6 +11,9 @@
 #include <QString>
 #include <QNetworkInterface>
 #include <qpoint.h>
+#include <QFile>
+#include <QTextStream>
+
 
 Server::Server(QObject *parent)
     : QTcpServer(parent)
@@ -30,6 +33,8 @@ bool Server::startServer(quint16 port){
     }
     qDebug() << "Server started on port" << port;
     m_isRunning = true;
+
+    loadLeaderboard();
 
 
     QList<QHostAddress> addressList = QNetworkInterface::allAddresses();
@@ -241,6 +246,31 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
         clientPressedKeys = pressedKeys;
         qDebug() << "pressed keys:" << pressedKeys;
     }
+    else if (messageType == "game_over") {
+        int redGoals = json["goalsPNR"].toInt();
+        int blueGoals = json["goalsPNB"].toInt();
+
+        qDebug() << "Game over! Red:" << redGoals << "Blue:" << blueGoals;
+
+        // Pobednik
+        QString winner;
+        if (redGoals > blueGoals && !m_redTeam.isEmpty()) {
+            winner = m_redTeam.first();  // uzimamo prvog iz tima, možeš menjati logiku
+        } else if (blueGoals > redGoals && !m_blueTeam.isEmpty()) {
+            winner = m_blueTeam.first();
+        }
+
+        if (!winner.isEmpty()) {
+            emit logMessage("Winner is " + winner);
+
+            updateLeaderboard(winner);
+
+            QJsonObject msg;
+            msg["type"] = "winner";
+            msg["username"] = winner;
+            broadcast(msg, nullptr);
+        }
+}
 }
 
 void Server::updateLobby(QList<QString> &red, QList<QString> &blue, const QString from, Controller *excludeClient) {
@@ -377,4 +407,79 @@ void Server::sendGameOver(int goalsPNR, int goalsPNB)
     json["goalsPNB"] = goalsPNB;
     broadcast(json, nullptr);
 }
+void Server::loadLeaderboard()
+{
+    QFile file("leaderboard.txt");
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
+        return; // fajl ne postoji, krenemo prazno
 
+    m_leaderboard.clear();
+    QTextStream in(&file);
+    while (!in.atEnd()) {
+        QString line = in.readLine();
+        QStringList parts = line.split(",");
+        if (parts.size() == 2) {
+            QString username = parts[0];
+            int wins = parts[1].toInt();
+            m_leaderboard.append(qMakePair(username, wins));
+        }
+    }
+    file.close();
+}
+
+
+void Server::saveLeaderboard()
+{
+    QFile file("leaderboard.txt");
+    if (!file.open(QIODevice::WriteOnly | QIODevice::Text))
+        return;
+
+    QTextStream out(&file);
+    for (const auto &player : m_leaderboard) {
+        out << player.first << "," << player.second << "\n";
+    }
+    file.close();
+}
+
+void Server::updateLeaderboard(const QString &winner)
+{
+    if (winner.isEmpty())
+        return;
+
+    bool found = false;
+    for (auto &player : m_leaderboard) {
+        if (player.first == winner) {
+            player.second += 1;
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        m_leaderboard.append(qMakePair(winner, 1));
+    }
+
+    // Sortiraj opadajuće po broju pobeda
+    std::sort(m_leaderboard.begin(), m_leaderboard.end(),
+              [](const QPair<QString,int> &a, const QPair<QString,int> &b){ return a.second > b.second; });
+
+    saveLeaderboard(); // trajno čuvanje
+
+    emit leaderboardUpdated(m_leaderboard); // šalji klijentima
+}
+void Server::sendLeaderboard(Controller *exclude)
+{
+    QJsonArray array;
+    for (const auto &player : m_leaderboard) {
+        QJsonObject obj;
+        obj["username"] = player.first;
+        obj["wins"] = player.second;
+        array.append(obj);
+    }
+
+    QJsonObject msg;
+    msg["type"] = "leaderboard";
+    msg["players"] = array;
+
+    broadcast(msg, exclude);
+}

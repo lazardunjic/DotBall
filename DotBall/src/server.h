@@ -35,6 +35,9 @@ public:
 
     QSet<int> getClientPressedKeys() const;
 
+    void sendLeaderboard(Controller *exclude = nullptr);
+
+
 protected:
     void incomingConnection(qintptr socketDescriptor) override;
 
@@ -43,10 +46,16 @@ signals:
     void lobbyUpdated(const QList<QString> &redTeam, const QList<QString> &blueTeam);
     void playerJoined(const QString &username);
     void playerLeftGame(const QString &username, const QString &team);
+    void winnerDeclared(const QString &username);
+    void leaderboardUpdated(const QList<QPair<QString,int>> &leaderboard);
+
+
 
 public slots:
     bool startServer(quint16 port);
     void stopServer();
+    void updateLeaderboard(const QString &winner); // ažurira leaderboard
+
 
 private slots:
     void broadcast(const QJsonObject &msg, Controller *exclude);
@@ -68,6 +77,11 @@ private:
     QList<QString> m_redTeam;
     QList<QString> m_blueTeam;
     QSet<int> clientPressedKeys;
+
+    QList<QPair<QString,int>> m_leaderboard;  // lista globalnog leaderboarda
+    void loadLeaderboard();                    // učitavanje iz fajla
+    void saveLeaderboard();                    // čuvanje u fajl
+
 };
 
 #endif // SERVER_H

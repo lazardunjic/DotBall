@@ -1,6 +1,7 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 #include "game.h"
+#include "bestPlayers.h"
 #include <QMainWindow>
 #include <QWidget>
 #include <QListWidget>
@@ -97,6 +98,8 @@ private:
     bool m_isClient;
     bool m_hostRed;
     Game* m_game = nullptr;
+    BestPlayers* m_bestPlayers;
+    Controller* m_controller;
     bool m_clientReadyFlag;
 };
 #endif // MAINWINDOW_H

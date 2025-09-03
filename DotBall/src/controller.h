@@ -22,6 +22,8 @@ signals:
     void clientDisconnected();
     void logMessage(const QString &msg);
     void error();
+    void leaderboardReceived(const QList<QPair<QString,int>> &leaderboard);
+
 
 public slots:
     void disconnect();

@@ -138,8 +138,16 @@ void MainWindow::onGameReady()
         m_game = nullptr;
     }
 
+    m_bestPlayers=new BestPlayers(this);
+    m_controller = new Controller(this);
+
     m_game = new Game(&m_settings, m_isHost, m_hostRed, m_server, m_client);
     connect(m_game, &Game::gameOver, this, &MainWindow::handleGameOver);
+    connect(m_game, &Game::winnerDecided, m_server, &Server::updateLeaderboard);
+
+    connect(m_controller, &Controller::leaderboardReceived,
+            m_bestPlayers, &BestPlayers::setLeaderboard);
+
 
     ui->graphicsView->setScene(m_game->field());
     ui->graphicsView->setRenderHint(QPainter::Antialiasing);
