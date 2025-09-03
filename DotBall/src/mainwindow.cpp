@@ -260,6 +260,15 @@ void MainWindow::handleGameOver(int goalsPN1, int goalsPN2)
         m_isHost = false;
     }
 
+    this->setFixedSize(1100,800);
+    ui->stackedWidget->setFixedSize(1100,800);
+
+    if(m_isHost && m_server){
+        m_server->stopServer();
+        m_isHost = false;
+    }
+
+
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
 }
 
