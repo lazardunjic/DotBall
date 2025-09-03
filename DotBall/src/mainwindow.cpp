@@ -259,16 +259,13 @@ void MainWindow::handleGameOver(int goalsPN1, int goalsPN2)
         m_server->stopServer();
         m_isHost = false;
     }
+    m_client->disconnectFromServer();
+
+
+    clearInput();
 
     this->setFixedSize(1100,800);
     ui->stackedWidget->setFixedSize(1100,800);
-
-    if(m_isHost && m_server){
-        m_server->stopServer();
-        m_isHost = false;
-    }
-
-
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
 }
 
@@ -423,8 +420,7 @@ void MainWindow::handleLeaveLobbyClicked(){
         m_server->notifyHostLeft();
         m_server->stopServer();
         m_isHost = false;
-        ui->line_code_cg->clear();
-        ui->line_username_cg->clear();
+        clearInput();
 
         m_lobbyWindow->clearLobby();
         ui->list_redTeam_lobby->clear();
@@ -434,8 +430,7 @@ void MainWindow::handleLeaveLobbyClicked(){
     }else{
         QString username = ui->line_username_jr->text();
         QString team;
-        ui->line_code_jr->clear();
-        ui->line_username_jr->clear();
+        clearInput();
 
         if(m_lobbyWindow->getRedTeam().contains(username)){
             removeListItem(ui->list_redTeam_lobby, username);
@@ -463,16 +458,14 @@ void MainWindow::removeListItem(QListWidget *listWidget, const QString &text)
 
 void MainWindow::handleJoinBackClicked()
 {
-    ui->line_code_jr->clear();
-    ui->line_username_jr->clear();
+    clearInput();
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
 
 }
 
 void MainWindow::handleCreateBackClicked()
 {
-    ui->line_code_cg->clear();
-    ui->line_username_cg->clear();
+    clearInput();
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
 
 }
@@ -641,8 +634,7 @@ void MainWindow::onPlayerLeftTeam(const QString &username, const QString &team){
 }
 
 void MainWindow::onHostLeft() {
-    ui->line_code_jr->clear();
-    ui->line_username_jr->clear();
+    clearInput();
 
     m_lobbyWindow->clearLobby();
     ui->list_redTeam_lobby->clear();
@@ -742,4 +734,13 @@ void MainWindow::syncTeamLists(const QList<QString> &redTeam, const QList<QStrin
     for (const QString& player : blueTeam) {
         ui->list_blueTeam_lobby->addItem(player);
     }
+}
+void MainWindow::clearInput(){
+
+    ui->line_code_jr->clear();
+    ui->line_username_jr->clear();
+    ui->line_code_cg->clear();
+    ui->line_username_cg->clear();
+    ui->line_ip_jr->clear();
+
 }

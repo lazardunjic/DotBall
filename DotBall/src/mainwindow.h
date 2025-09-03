@@ -61,6 +61,7 @@ private slots:
     void handleLeaveBlue();
     void onRadioButtonTimer(bool checked);
     void onRadioButtonGoals(bool checked);
+    void clearInput();
 
     //dasdd
     //void onGameLaunch();
