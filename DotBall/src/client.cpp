@@ -127,15 +127,6 @@ void Client::jsonReceived(const QJsonObject &doc) {
 
         QString gameMode = doc["mode"].toString();
 
-        // if(gameMode == "time"){
-        //     int timeLimit = doc["limit"].toInt();
-
-        //     m_settings.setTimerMode(timeLimit);
-        // }else{
-        //     int goalLimit = doc["limit"].toInt();
-        //     m_settings.setGoalLimitMode(goalLimit);
-        // }
-
     }else if (messageType == "lobby_update") {
         QJsonArray redTeamArray = doc["red_team"].toArray();
         QJsonArray blueTeamArray = doc["blue_team"].toArray();

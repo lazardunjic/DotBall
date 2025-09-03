@@ -254,6 +254,12 @@ void MainWindow::handleGameOver(int goalsPN1, int goalsPN2)
 
     dialog.exec();
 
+
+    if(m_isHost && m_server){
+        m_server->stopServer();
+        m_isHost = false;
+    }
+
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
 }
 

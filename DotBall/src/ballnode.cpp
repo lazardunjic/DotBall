@@ -30,8 +30,6 @@ BallNode::BallNode(QGraphicsItem *parent, bool onServer, int scene_width, QGraph
         connect(m_timer, &QTimer::timeout, this, &BallNode::slowDown);
         connect(m_timer, &QTimer::timeout, this, &BallNode::move);
     }
-
-
 }
 
 BallNode::~BallNode()

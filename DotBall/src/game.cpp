@@ -76,26 +76,6 @@ Game::Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* ser
         connect(timerMode, &TimerMode::timeOver, this, &Game::onTimeOver);
     }
 
-
-    //ovde se zavrsava primer
-
-
-    // primer za vreme
-    // m_settings.setTimerMode(20);
-    // if (auto timerMode = dynamic_cast<Timer*>(m_settings.getMode())) {
-    //     timerMode->start();  // Pokreće tajmer
-    // }
-
-    //primer za golove
-
-    // m_goalLimit = new GoalLimit(1);
-
-    // m_goalLimit->m_bluePlayerNode = m_bluePlayerNode;
-    // m_goalLimit->m_redPlayerNode = m_redPlayerNode;
-
-
-    // m_settings.setGoalLimitMode(1);
-
     m_timer = new QTimer();
     m_timer->setInterval(15);
     m_timer->start();
@@ -139,12 +119,6 @@ void Game::eraseMovementLimits()
         if (auto timerMode = dynamic_cast<TimerMode*>(m_settings->getMode())) {
             timerMode->start();
         }
-
-        // if (!m_timer->isActive() && m_remainingTime > 0) {
-        //     m_timer->start(m_remainingTime);
-        //    // qDebug() << "Tajmer nastavlja sa preostalim vremenom: " << m_remainingTime;
-        //     m_remainingTime = 0; // Resetuj preostalo vreme
-        // }
 
     }
 }
@@ -339,11 +313,4 @@ std::pair<int, int> Game::getCurrentResult()
 {
     return std::make_pair(m_bluePlayerNode->goalNum(),m_redPlayerNode->goalNum());
 }
-
-// void Game::closeEvent(QCloseEvent *event)
-// {
-//     delete this;
-
-//     event->accept();
-// }
 

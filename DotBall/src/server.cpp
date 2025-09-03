@@ -291,13 +291,6 @@ void Server::updateClientSettings(){
     QJsonObject settingsMessage;
     settingsMessage["type"] = "settings_update";
     settingsMessage["players_per_team"] = m_settings.numOfPlayers();
-   // if(m_settings.getMode()->getModeInfo() == "Timer Mode"){
-     //   settingsMessage["mode"] = "time";
-    //     settingsMessage["limit"] = m_settings.timeLimit();
-    // }else{
-    //     settingsMessage["mode"] = "goals";
-    //     settingsMessage["limit"] = m_settings.maxGoals();
-    // }
 
     broadcast(settingsMessage, nullptr);
 }
