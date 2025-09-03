@@ -162,10 +162,12 @@ void Client::jsonReceived(const QJsonObject &doc) {
         QJsonObject player1 = doc["player1"].toObject();
         double p1x = player1["x"].toDouble();
         double p1y = player1["y"].toDouble();
+        int blueShootCircle = player1["shootCitcle"].toInt();
 
         QJsonObject player2 = doc["player2"].toObject();
         double p2x = player2["x"].toDouble();
         double p2y = player2["y"].toDouble();
+        int redShootCircle = player2["shootCitcle"].toInt();
 
         QJsonObject ball = doc["ball"].toObject();
         double bx = ball["x"].toDouble();
@@ -175,7 +177,7 @@ void Client::jsonReceived(const QJsonObject &doc) {
         QPointF posPN2(p2x, p2y);
         QPointF posBall(bx, by);
 
-        emit updatePositions(posPN1, posPN2, posBall);
+        emit updatePositions(posPN1, posPN2, posBall, blueShootCircle, redShootCircle);
 
     }else if(messageType == "ready"){
 

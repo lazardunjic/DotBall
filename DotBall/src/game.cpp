@@ -15,9 +15,6 @@ Game::Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* ser
     , m_client(client)
 
 {
-
-
-
     connect(m_client, &Client::updatePositions, this, &Game::updatePositions);
     connect(m_client, &Client::updateScoreTime, this, &Game::updateScoreTime);
     connect(m_client, &Client::clientGameOver, this, &Game::gameOver);
@@ -27,12 +24,10 @@ Game::Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* ser
 
     m_field = new Field();
 
-
     m_ball = new BallNode(nullptr, isServer, m_field->width(), m_field->fullField(), m_field->goalPosts());
     m_ball->setPos(m_field->width()/2 - m_ball->rect().width()/2, m_field->height()/2 - m_ball->rect().height()/2);
     m_field->addItem(m_ball);
 
-    // Vestacki primer za proveru
     Player* player1 = new Player();
     Player* player2 = new Player();
 
@@ -161,7 +156,7 @@ void Game::playGame()
 {
     if(m_isServer){
         m_clientNode->setPressedKeys(m_server->getClientPressedKeys());
-        m_server->sendPositions(m_bluePlayerNode->pos(), m_redPlayerNode->pos(), m_ball->pos());
+        m_server->sendPositions(m_bluePlayerNode->pos(), m_redPlayerNode->pos(), m_ball->pos(), m_bluePlayerNode->shotCirclePenWidth(), m_redPlayerNode->shotCirclePenWidth());
 
 
         int time ;
@@ -274,12 +269,12 @@ void Game::setBeginingPositions()
     m_redPlayerNode->setPos(m_field->secondPlayerStartingPos());
 }
 
-void Game::updatePositions(QPointF posPN1, QPointF posPN2, QPointF posBall)
+void Game::updatePositions(QPointF posPN1, QPointF posPN2, QPointF posBall, int blueShootCircle, int redShootCircle)
 {
     m_bluePlayerNode->setPos(posPN1);
-    m_bluePlayerNode->moveShotCircle();
+    m_bluePlayerNode->processShotCircle(blueShootCircle);
     m_redPlayerNode->setPos(posPN2);
-    m_redPlayerNode->moveShotCircle();
+    m_redPlayerNode->processShotCircle(redShootCircle);
     m_ball->setPos(posBall);
 }
 

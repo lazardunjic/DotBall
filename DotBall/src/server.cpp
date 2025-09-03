@@ -221,7 +221,6 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
 
     }else if (messageType == "ready") {
         m_readyCount++;
-        //qDebug() << "Ready signal received. Current count:" << m_readyCount;
 
         if (m_readyCount >= m_requiredReadyCount) {
 
@@ -322,7 +321,7 @@ void Server::notifyPlayerLeftGame(const QString &username, const QString &team) 
     broadcast(msg, nullptr);
 }
 
-void Server::sendPositions(QPointF posPN1, QPointF posPN2, QPointF posBall)
+void Server::sendPositions(QPointF posPN1, QPointF posPN2, QPointF posBall, int blueCirclePen, int redCirclePen)
 {
     QJsonObject json;
     json["type"] = "positions";
@@ -330,10 +329,12 @@ void Server::sendPositions(QPointF posPN1, QPointF posPN2, QPointF posBall)
     QJsonObject player1;
     player1["x"] = posPN1.x();
     player1["y"] = posPN1.y();
+    player1["shootCircle"] = blueCirclePen;
 
     QJsonObject player2;
     player2["x"] = posPN2.x();
     player2["y"] = posPN2.y();
+    player2["shootCircle"] = redCirclePen;
 
     QJsonObject ball;
     ball["x"] = posBall.x();

@@ -58,7 +58,7 @@ signals:
 
 
 public slots:
-    void updatePositions(QPointF posPN1, QPointF posPN2, QPointF posBall);
+    void updatePositions(QPointF posPN1, QPointF posPN2, QPointF posBall, int blueShootCircle, int redShootCircle);
     void updateScoreTime(int goalsPN1,int goalsPN2,int timeLeft);
     void onGameOver(int goalsPNR, int goalsPNB);
     void onTimeOver();

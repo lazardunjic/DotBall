@@ -33,8 +33,6 @@ PlayerNode::PlayerNode(QGraphicsItem *parent, bool onServer, Player* player, QCo
         m_kickSound.setSource(QUrl::fromLocalFile(":/sounds/ballKick.wav"));
         m_kickSound.setVolume(1);
     }
-
-
 }
 
 
