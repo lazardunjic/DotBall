@@ -162,12 +162,12 @@ void Client::jsonReceived(const QJsonObject &doc) {
         QJsonObject player1 = doc["player1"].toObject();
         double p1x = player1["x"].toDouble();
         double p1y = player1["y"].toDouble();
-        int blueShootCircle = player1["shootCitcle"].toInt();
+        int blueShootCircle = player1["shootCircle"].toInt();
 
         QJsonObject player2 = doc["player2"].toObject();
         double p2x = player2["x"].toDouble();
         double p2y = player2["y"].toDouble();
-        int redShootCircle = player2["shootCitcle"].toInt();
+        int redShootCircle = player2["shootCircle"].toInt();
 
         QJsonObject ball = doc["ball"].toObject();
         double bx = ball["x"].toDouble();
