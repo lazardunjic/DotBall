@@ -31,7 +31,6 @@ public:
     float speedDistancePerFrame(QVector2D speed);
     float getMoveFactor() const;
     Direction closestEdgeDirection();
-
     void setSlowDownFactor(float newSlowDownFactor);
 
 private:
@@ -39,8 +38,6 @@ private:
     float distanceToEdge(Edge edge, int i);
     bool hitThePost();
     QVector2D closestPost();
-
-private slots:
     void move();
     void slowDown();
 

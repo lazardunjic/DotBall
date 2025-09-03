@@ -21,20 +21,23 @@ BallNode::BallNode(QGraphicsItem *parent, bool onServer, int scene_width, QGraph
     pen.setWidth(2);
     setPen(pen);
 
-    m_timer = new QTimer();
-    m_timer->setInterval(10);
-    m_timer->start();
+    if(onServer){
+        m_timer = new QTimer();
+        m_timer->setInterval(10);
+        m_timer->start();
 
 
-    connect(m_timer, &QTimer::timeout, this, &BallNode::slowDown);
-    connect(m_timer, &QTimer::timeout, this, &BallNode::move);
+        connect(m_timer, &QTimer::timeout, this, &BallNode::slowDown);
+        connect(m_timer, &QTimer::timeout, this, &BallNode::move);
+    }
 
 
 }
 
 BallNode::~BallNode()
 {
-    delete m_timer;
+    if(m_timer)
+        delete m_timer;
 }
 
 

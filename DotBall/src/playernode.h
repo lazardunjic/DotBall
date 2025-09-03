@@ -11,6 +11,7 @@
 class PlayerNode : public QObject, public QGraphicsEllipseItem
 {
     Q_OBJECT
+
 public:
     PlayerNode(QGraphicsItem * parent = nullptr, bool onServer = true, Player* player = nullptr, QColor color = QColor(0,0,0), float width = 100,
                float height = 100, QGraphicsPolygonItem* allowedArea = nullptr, BallNode* ball = nullptr);
@@ -24,48 +25,29 @@ public:
     QVector2D center();
     QGraphicsEllipseItem *shotCircle() const;
     bool moving() const;
-
-
     void setSpeed(const QVector2D &newSpeed);
-
     int goalNum();
-
     void increaseScore();
-
     void processGoal();
-
     QGraphicsLineItem *getDissalowedLine() const;
-
     QGraphicsEllipseItem *getDissalowedCircle() const;
-
     QSet<int>* pressedKeys() const;
     void moveShotCircle();
-
-
-
-
-
     void setPressedKeys(QSet<int> newPressedKeys);
+    int shotCirclePenWidth() const;
+    void processShotCircle(const int penWidth);
 
 private:
-    // void keyPressEvent(QKeyEvent* event) override;
-    // void keyReleaseEvent(QKeyEvent* event) override;
     void setOldPos();
     void handleCollisions();
     void addSpeed(float x, float y);
     void scaleSpeed();
     void move();
-    QSoundEffect m_kickSound;
-
-
-
-
-private slots:
     void timerOutEvent();
 
-//razmisliti o dodavanju polja field u playerNode da bi mogli da implemntiramo
-//f-ju setMovementLimits ovde
+
 private:
+    QSoundEffect m_kickSound;
     bool m_onServer;
     QGraphicsEllipseItem* m_shotCircle = nullptr;
     QGraphicsPolygonItem* m_allowedArea;

@@ -27,7 +27,6 @@ Field::Field(QObject* parent) : QGraphicsScene(parent)
     QPixmap pixmap(":/images/pitch.png");
     setBackgroundBrush(QBrush(pixmap));
 
-    // initializeTimer(120);
 }
 
 Field::~Field()
