@@ -254,6 +254,8 @@ void MainWindow::handleGameOver(int goalsPN1, int goalsPN2)
 
     dialog.exec();
 
+    this->setFixedSize(1100,800);
+    ui->stackedWidget->setFixedSize(1100,800);
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
 }
 
