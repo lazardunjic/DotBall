@@ -1,2 +1,2 @@
-Blue team,2
-Red team,1
+Blue team,3
+Red team,2

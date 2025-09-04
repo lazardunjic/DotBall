@@ -417,8 +417,7 @@ void Server::loadLeaderboard()
     currentDir = QDir::currentPath();
 
 
-    QString leaderboardFile = currentDir + "/../../leaderBoard.txt";;
-
+QString leaderboardFile = currentDir + "/../../leaderBoard.txt";
     QFile file(leaderboardFile);
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text)){
         qDebug() << "Failed to open leaderboard file for reading:" << file.errorString();
@@ -448,7 +447,7 @@ void Server::saveLeaderboard()
 
 
 
-QString leaderboardFile = currentDir + "/../../leaderBoard.txt";;
+QString leaderboardFile = currentDir + "/../../leaderBoard.txt";
     QFile file(leaderboardFile);
     if (!file.open(QIODevice::WriteOnly | QIODevice::Text)){
 

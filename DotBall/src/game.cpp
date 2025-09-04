@@ -52,6 +52,9 @@ Game::Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* ser
     m_field->addPlayer(m_bluePlayerNode);
     m_field->addPlayer(m_redPlayerNode);
 
+    m_lobbyWindow=new LobbyWindow();
+    qDebug() << "Red team size:" << m_lobbyWindow->getRedTeam().size()
+             << "Blue team size:" << m_lobbyWindow->getBlueTeam().size();
 
 
 

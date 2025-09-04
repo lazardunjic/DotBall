@@ -45,7 +45,6 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
-    m_server->loadLeaderboard();
 
     setUpAudio();
     setUpConnections();
