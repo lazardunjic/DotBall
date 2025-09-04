@@ -39,10 +39,13 @@ MainWindow::MainWindow(QWidget *parent)
     , m_isClient(false)
     , m_hostRed(false)
     , m_clientReadyFlag(false)
+    ,m_bestPlayers(new BestPlayers(this))
+
 
 {
     ui->setupUi(this);
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
+    m_server->loadLeaderboard();
 
     setUpAudio();
     setUpConnections();
@@ -138,15 +141,15 @@ void MainWindow::onGameReady()
         m_game = nullptr;
     }
 
-    m_bestPlayers=new BestPlayers(this);
-    m_controller = new Controller(this);
 
     m_game = new Game(&m_settings, m_isHost, m_hostRed, m_server, m_client);
     connect(m_game, &Game::gameOver, this, &MainWindow::handleGameOver);
-    connect(m_game, &Game::winnerDecided, m_server, &Server::updateLeaderboard);
+    connect(m_game, &Game::winnerDecided, this, &MainWindow::handleWinner);
 
-    connect(m_controller, &Controller::leaderboardReceived,
+    connect(m_server, &Server::leaderboardUpdated,
             m_bestPlayers, &BestPlayers::setLeaderboard);
+
+
 
 
     ui->graphicsView->setScene(m_game->field());
@@ -178,6 +181,13 @@ void MainWindow::updateTimerDisplay(QString time)
     m_game->field()->setTimerText(time);
     //ovo na terenu da se postavi
 }
+void MainWindow :: handleWinner(const QString winner){
+        qDebug() << "MainWindow::handleWinner dobio pobednika:" << winner;
+    m_server->updateLeaderboard(winner);
+
+
+}
+
 void MainWindow::handleGameOver(int goalsPN1, int goalsPN2)
 {
     QString winnerText;
@@ -240,7 +250,7 @@ void MainWindow::handleGameOver(int goalsPN1, int goalsPN2)
         // Sakrij nakon 2 sekunde
         QTimer::singleShot(2000, toast, &QWidget::close);
 
-      //  QDesktopServices::openUrl(QUrl(shareLink)); ovo je ako hocemo da nam se odmah otvori
+        //  QDesktopServices::openUrl(QUrl(shareLink)); ovo je ako hocemo da nam se odmah otvori
     });
 
     layout->addWidget(title);
@@ -364,7 +374,7 @@ void MainWindow::handleJoinRoomClicked(){
 
 void MainWindow::handleHostClicked()
 {
-     if(!ui->line_username_cg->text().isEmpty() && !ui->line_code_cg->text().isEmpty()){
+    if(!ui->line_username_cg->text().isEmpty() && !ui->line_code_cg->text().isEmpty()){
 
         QString hostUsername = ui->line_username_cg->text();
         m_settings.setUsername(hostUsername);
@@ -380,24 +390,24 @@ void MainWindow::handleHostClicked()
 
     }else{
         if(ui->line_username_cg->text().isEmpty()){
-             ui->line_username_cg->setPlaceholderText("Korisnicko ime nije uneto!");
-             QPalette palette = ui->line_username_cg->palette();
-             palette.setColor(QPalette::PlaceholderText, Qt::red);
-             ui->line_username_cg->setPalette(palette);
-             ui->stackedWidget->setCurrentWidget(ui->createpage);
+            ui->line_username_cg->setPlaceholderText("Korisnicko ime nije uneto!");
+            QPalette palette = ui->line_username_cg->palette();
+            palette.setColor(QPalette::PlaceholderText, Qt::red);
+            ui->line_username_cg->setPalette(palette);
+            ui->stackedWidget->setCurrentWidget(ui->createpage);
         }
 
         if(ui->line_code_cg->text().isEmpty()){
-             ui->line_code_cg->setPlaceholderText("Kod za pristup nije generisan!");
-             QPalette palette = ui->line_code_cg->palette();
-             palette.setColor(QPalette::PlaceholderText, Qt::red);
-             ui->line_code_cg->setPalette(palette);
-             ui->stackedWidget->setCurrentWidget(ui->createpage);
+            ui->line_code_cg->setPlaceholderText("Kod za pristup nije generisan!");
+            QPalette palette = ui->line_code_cg->palette();
+            palette.setColor(QPalette::PlaceholderText, Qt::red);
+            ui->line_code_cg->setPalette(palette);
+            ui->stackedWidget->setCurrentWidget(ui->createpage);
         }
-     }
+    }
 
     if(ui->radioButton_timer_cg->isChecked()){
-         int minutes = ui->spinBox_time_cg->value();
+        int minutes = ui->spinBox_time_cg->value();
         m_settings.setTimerMode(minutes * 60);
     }
     else if(ui->radioButton_goals_cg->isChecked()){
@@ -438,7 +448,7 @@ void MainWindow::handleLeaveLobbyClicked(){
 
         m_client->leaveGame(username, team);
 
-        ui->stackedWidget->setCurrentWidget(ui->firstpage);        
+        ui->stackedWidget->setCurrentWidget(ui->firstpage);
     }
 }
 
@@ -545,10 +555,20 @@ void MainWindow::handleCreateCodeClicked()
     ui->line_code_cg->setText(code);
 }
 
-void MainWindow::openBestPlayers()
+void MainWindow::openBestPlayers() //ispraviti napraviti u getLeaderBoard
+
 {
-    BestPlayers dialog(this);
-    dialog.exec();
+
+        if(!m_bestPlayers) return;
+
+        QList<QPair<QString,int>> lb = m_server->getLeaderboard();
+        qDebug() << "Leaderboard size:" << lb.size();
+
+        m_bestPlayers->setLeaderboard(lb); // safe
+        m_bestPlayers->show();             // show umesto exec(), da ne blokira
+        m_bestPlayers->raise();
+        m_bestPlayers->activateWindow();
+
 }
 
 QString MainWindow::getPlayerUsername() const {
@@ -653,7 +673,7 @@ void MainWindow::attemptConnection(){
     const QString username = ui->line_username_jr->text();
     const QString code = ui->line_code_jr->text();
 
-   // m_client->connectToServer(QHostAddress::LocalHost, 2049);
+    // m_client->connectToServer(QHostAddress::LocalHost, 2049);
 
     QString ipAddressStr = ui->line_ip_jr->text(); // QLineEdit za unos IP adrese
     QHostAddress serverAddress(ipAddressStr);

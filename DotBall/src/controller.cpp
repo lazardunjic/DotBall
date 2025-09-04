@@ -56,7 +56,7 @@ void Controller::receiveJson() {
             break;
         }
 
-        QJsonObject obj = jsonDoc.object();
+      /*  QJsonObject obj = jsonDoc.object();
         QString type = obj["type"].toString();
 
         if (type == "leaderboard") {
@@ -72,7 +72,7 @@ void Controller::receiveJson() {
         } else {
             // sve ostale poruke prosleđujemo serveru ili drugim slotovima
             emit jsonReceived(obj);
-        }
+        }*/
     }
 
 }

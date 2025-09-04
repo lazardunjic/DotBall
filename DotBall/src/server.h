@@ -36,6 +36,10 @@ public:
     QSet<int> getClientPressedKeys() const;
 
     void sendLeaderboard(Controller *exclude = nullptr);
+    QList<QPair<QString,int>> getLeaderboard() const { return m_leaderboard; }
+    void loadLeaderboard();                    // učitavanje iz fajla
+
+
 
 
 protected:
@@ -79,8 +83,9 @@ private:
     QSet<int> clientPressedKeys;
 
     QList<QPair<QString,int>> m_leaderboard;  // lista globalnog leaderboarda
-    void loadLeaderboard();                    // učitavanje iz fajla
     void saveLeaderboard();                    // čuvanje u fajl
+    QString currentDir;
+
 
 };
 

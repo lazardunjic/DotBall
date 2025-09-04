@@ -8,6 +8,7 @@
 #include <QDebug>
 #include "goallimit.h"
 #include "timermode.h"
+#include "lobbywindow.h"
 
 Game::Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* server, Client* client)
     : m_settings(settings)
@@ -50,6 +51,11 @@ Game::Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* ser
 
     m_field->addPlayer(m_bluePlayerNode);
     m_field->addPlayer(m_redPlayerNode);
+
+
+
+
+
 
 
     if(isServer){
@@ -123,19 +129,24 @@ void Game::endGame()
 
     if(m_isServer){
          m_server->sendGameOver(m_redPlayerNode->goalNum(), m_bluePlayerNode->goalNum());
-        emit gameOver(m_redPlayerNode->goalNum(), m_bluePlayerNode->goalNum());
-
-         QString winnerUsername;
+         emit gameOver(m_redPlayerNode->goalNum(), m_bluePlayerNode->goalNum());
+         qDebug() << "EndGame called, Red:" << m_redPlayerNode->goalNum()
+                  << "Blue:" << m_bluePlayerNode->goalNum();
+         QString winner;
          if (m_redPlayerNode->goalNum() > m_bluePlayerNode->goalNum()) {
-             winnerUsername = m_redPlayerNode->player()->username();
+             winner = !m_lobbyWindow->getRedTeam().isEmpty() ?
+                          m_lobbyWindow->getRedTeam().first() : "Red team";
          } else if (m_bluePlayerNode->goalNum() > m_redPlayerNode->goalNum()) {
-             winnerUsername = m_bluePlayerNode->player()->username();
+             winner = !m_lobbyWindow->getBlueTeam().isEmpty() ?
+                          m_lobbyWindow->getBlueTeam().first() : "Blue team";
          } else {
-             winnerUsername = "DRAW"; // ili preskoči upisivanje u BestPlayers
+             winner = "Nerešeno";
          }
 
-         if (winnerUsername != "DRAW") {
-             emit winnerDecided(winnerUsername);
+
+         qDebug() << "WINNER"  << winner;
+         if (!winner.isEmpty() && winner != "") {
+            emit winnerDecided(winner);
          }
     }
 }
@@ -310,9 +321,10 @@ void Game::updateScoreTime(int goalsPN1, int goalsPN2, int timeLeft)
 
 void Game::onGameOver(int goalsPNR, int goalsPNB)
 {
+
+
     emit gameOver(goalsPNR, goalsPNB);
 }
-
 void Game::onTimeOver()
 {
     if (m_isServer && !m_gameOverHandled) {
@@ -320,6 +332,7 @@ void Game::onTimeOver()
         endGame();
     }
 }
+
 
 PlayerNode *Game::getRedPlayerNode() const
 {

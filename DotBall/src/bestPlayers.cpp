@@ -7,7 +7,9 @@ BestPlayers::BestPlayers(QWidget *parent) :
     ui(new Ui::BestPlayers)
 {
     ui->setupUi(this);
-    addWin("tamara");
+    ui->tableWidget_tabela->setColumnCount(2);
+    ui->tableWidget_tabela->setHorizontalHeaderLabels(QStringList() << "Igrač" << "Pobede");
+    //addWin("tamara");
     //addWin("ana");
     //addWin("tamara");
 }
@@ -32,7 +34,6 @@ void BestPlayers::addWin(const QString &username)
         m_players.append(qMakePair(username, 1));
     }
 
-    // Sortiraj opadajuće po broju pobeda
     std::sort(m_players.begin(), m_players.end(),
               [](const QPair<QString,int> &a, const QPair<QString,int> &b) {
                   return a.second > b.second;
@@ -50,24 +51,33 @@ QList<QPair<QString,int>> BestPlayers::getTopPlayers(int limit) const
 
 void BestPlayers::updateTable()
 {
-    // Ako koristiš neku tabelu u UI (QTableWidget) ovde je update
-    if (!ui->tableWidget_tabela)
+    if (!ui || !ui->tableWidget_tabela) {
+        qDebug() << "tableWidget_tabela je nullptr!";
         return;
+    }
+    qDebug() << "tableWidget_tabela je nullptr123!";
 
-    ui->tableWidget_tabela->clear();
-    ui->tableWidget_tabela->setRowCount(m_players.size());
-    ui->tableWidget_tabela->setColumnCount(2);
-    ui->tableWidget_tabela->setHorizontalHeaderLabels(QStringList() << "Igrač" << "Pobede");
+    ui->tableWidget_tabela->clearContents();
 
-    for (int i = 0; i < m_players.size(); ++i) {
-        ui->tableWidget_tabela->setItem(i, 0, new QTableWidgetItem(m_players[i].first));
-        ui->tableWidget_tabela->setItem(i, 1, new QTableWidgetItem(QString::number(m_players[i].second)));
+    int rowCount = m_players.size();
+    ui->tableWidget_tabela->setRowCount(rowCount); // može biti 0, safe
+
+    for (int i = 0; i < rowCount; ++i) {
+        const auto &entry = m_players[i];
+        ui->tableWidget_tabela->setItem(i, 0, new QTableWidgetItem(entry.first));
+        ui->tableWidget_tabela->setItem(i, 1, new QTableWidgetItem(QString::number(entry.second)));
     }
 }
 void BestPlayers::setLeaderboard(const QList<QPair<QString,int>> &leaderboard)
 {
+    qDebug() << "setLeaderboard pozvan";
+    qDebug() << "Broj igrača:" << leaderboard.size();
+
     m_players = leaderboard;
+    qDebug() << "Leaderboard dodeljen";
+
     updateTable();
+    qDebug() << "Tabela ažurirana";
 }
 
 

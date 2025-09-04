@@ -62,6 +62,7 @@ private slots:
     void handleLeaveBlue();
     void onRadioButtonTimer(bool checked);
     void onRadioButtonGoals(bool checked);
+    void handleWinner(QString wineer);
 
     //dasdd
     //void onGameLaunch();

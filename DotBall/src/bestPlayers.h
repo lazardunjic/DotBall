@@ -20,12 +20,13 @@ public:
 
     void addWin(const QString &username);
     QList<QPair<QString,int>> getTopPlayers(int limit = 10) const;
+    void updateTable();
+
 
 private:
     Ui::BestPlayers *ui;
     QList<QPair<QString,int>> m_players;  // (username, wins)
 
-    void updateTable();
 
 public slots:
      void setLeaderboard(const QList<QPair<QString,int>> &leaderboard);

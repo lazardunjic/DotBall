@@ -73,6 +73,8 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         src/mode.h src/mode.cpp
         src/timermode.h src/timermode.cpp
         src/goallimit.h src/goallimit.cpp
+        leaderBoard.txt
+
 
 
 

@@ -1,0 +1,2 @@
+Blue team,2
+Red team,1

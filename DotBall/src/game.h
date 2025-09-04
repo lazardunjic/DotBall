@@ -9,6 +9,7 @@
 #include "movingcontrol.h"
 #include "server.h"
 #include "client.h"
+#include "lobbywindow.h"
 
 enum Goal{
     LEFT_PLAYER_SCORED,
@@ -39,6 +40,7 @@ public:
     PlayerNode *getBluePlayerNode() const;
 
     PlayerNode *getRedPlayerNode() const;
+
 
 
 protected:
@@ -78,6 +80,7 @@ private:
     bool m_gameOverHandled = false;
     Server *m_server;
     Client *m_client;
+    LobbyWindow *m_lobbyWindow;
 };
 
 #endif // GAME_H

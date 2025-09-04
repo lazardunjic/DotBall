@@ -13,6 +13,8 @@
 #include <qpoint.h>
 #include <QFile>
 #include <QTextStream>
+#include <QCoreApplication>
+#include <QDir>
 
 
 Server::Server(QObject *parent)
@@ -35,6 +37,8 @@ bool Server::startServer(quint16 port){
     m_isRunning = true;
 
     loadLeaderboard();
+
+
 
 
     QList<QHostAddress> addressList = QNetworkInterface::allAddresses();
@@ -408,10 +412,18 @@ void Server::sendGameOver(int goalsPNR, int goalsPNB)
     broadcast(json, nullptr);
 }
 void Server::loadLeaderboard()
+
 {
-    QFile file("leaderboard.txt");
-    if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
+    currentDir = QDir::currentPath();
+
+
+    QString leaderboardFile = currentDir + "/../../leaderBoard.txt";;
+
+    QFile file(leaderboardFile);
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text)){
+        qDebug() << "Failed to open leaderboard file for reading:" << file.errorString();
         return; // fajl ne postoji, krenemo prazno
+    }
 
     m_leaderboard.clear();
     QTextStream in(&file);
@@ -430,19 +442,32 @@ void Server::loadLeaderboard()
 
 void Server::saveLeaderboard()
 {
-    QFile file("leaderboard.txt");
-    if (!file.open(QIODevice::WriteOnly | QIODevice::Text))
-        return;
+    currentDir = QDir::currentPath();
+    qDebug() << currentDir;
 
-    QTextStream out(&file);
+
+
+
+QString leaderboardFile = currentDir + "/../../leaderBoard.txt";;
+    QFile file(leaderboardFile);
+    if (!file.open(QIODevice::WriteOnly | QIODevice::Text)){
+
+        qDebug() << "Ne mogu da otvorim fajl za pisanje:" << file.errorString();
+        return;
+    }
+qDebug() << "Sacuvano, broj igraca:" << m_leaderboard.size();    QTextStream out(&file);
     for (const auto &player : m_leaderboard) {
         out << player.first << "," << player.second << "\n";
     }
+    qDebug() << "Putanja do fajla:" << leaderboardFile;
+
     file.close();
 }
 
 void Server::updateLeaderboard(const QString &winner)
 {
+
+        qDebug() << "Pozvan updateLeaderboard sa pobednikom:" ;
     if (winner.isEmpty())
         return;
 
@@ -462,24 +487,12 @@ void Server::updateLeaderboard(const QString &winner)
     // Sortiraj opadajuće po broju pobeda
     std::sort(m_leaderboard.begin(), m_leaderboard.end(),
               [](const QPair<QString,int> &a, const QPair<QString,int> &b){ return a.second > b.second; });
+    qDebug() << "Nakon update-a, m_leaderboard size:" << m_leaderboard.size();
 
     saveLeaderboard(); // trajno čuvanje
 
-    emit leaderboardUpdated(m_leaderboard); // šalji klijentima
+    qDebug() << "Server::updateLeaderboard called with winner:" << winner;
+    emit leaderboardUpdated(m_leaderboard);
+    qDebug() << "Signal leaderboardUpdated emitted!";
 }
-void Server::sendLeaderboard(Controller *exclude)
-{
-    QJsonArray array;
-    for (const auto &player : m_leaderboard) {
-        QJsonObject obj;
-        obj["username"] = player.first;
-        obj["wins"] = player.second;
-        array.append(obj);
-    }
 
-    QJsonObject msg;
-    msg["type"] = "leaderboard";
-    msg["players"] = array;
-
-    broadcast(msg, exclude);
-}
