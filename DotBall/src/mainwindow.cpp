@@ -117,8 +117,6 @@ void MainWindow::setUpConnections() {
 
 void MainWindow::onGameReady()
 {
-    qDebug() << m_settings.username() << " " << m_lobbyWindow->getRedTeam();
-
     if(m_isHost){
         if(!m_lobbyWindow->getRedTeam().empty() && m_settings.username() == m_lobbyWindow->getRedTeam()[0])
             m_hostRed = true;
@@ -166,7 +164,6 @@ void MainWindow::onGameReady()
 
 void MainWindow::updateTimerDisplay(QString time)
 {
-    qDebug() << time;
     m_game->field()->setTimerText(time);
     //ovo na terenu da se postavi
 }
@@ -416,7 +413,6 @@ void MainWindow::handleHostClicked()
 
 void MainWindow::handleLeaveLobbyClicked(){
     if(m_isHost && m_server){
-        qDebug() << "Host left the game.";
         m_server->notifyHostLeft();
         m_server->stopServer();
         m_isHost = false;
@@ -704,7 +700,7 @@ bool MainWindow::attemptJoin(const QString &username, const QString &code) {
 }
 
 void MainWindow::joinedIn(const QString &username){
-    qDebug() << "Player " << username << "joined game.";
+
     if(!m_isHost){
         m_lobbyWindow->setMaxPlayersPerTeam(m_settings.numOfPlayers());
     }
@@ -719,8 +715,6 @@ void MainWindow::playerLeft(const QString &username, const QString &team){
         removeListItem(ui->list_redTeam_lobby, username);
     else if(team == "blue")
         removeListItem(ui->list_blueTeam_lobby, username);
-
-    qDebug() << "Player " << username << " left the game.";
 }
 
 void MainWindow::syncTeamLists(const QList<QString> &redTeam, const QList<QString> &blueTeam) {

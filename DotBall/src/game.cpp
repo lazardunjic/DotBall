@@ -19,7 +19,6 @@ Game::Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* ser
     connect(m_client, &Client::updateScoreTime, this, &Game::updateScoreTime);
     connect(m_client, &Client::clientGameOver, this, &Game::gameOver);
 
-    qDebug() << isHostRed;
     m_isServer = isServer;
 
     m_field = new Field();

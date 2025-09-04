@@ -28,8 +28,7 @@ bool Server::startServer(quint16 port){
         qDebug() << "Error: Unable to start server on port" << port;
         return false;
     }
-    qDebug() << "Server started on port" << port;
-    m_isRunning = true;
+        m_isRunning = true;
 
 
     QList<QHostAddress> addressList = QNetworkInterface::allAddresses();
@@ -55,7 +54,6 @@ void Server::stopServer(){
         this->close();
         m_isRunning = false;
 
-        qDebug() << "Server stopped.";
     } else {
         return;
     }
@@ -219,7 +217,8 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
 
         updateLobby(redTeam, blueTeam, "client", sender);
 
-    }else if (messageType == "ready") {
+    }
+    else if (messageType == "ready") {
         m_readyCount++;
 
         if (m_readyCount >= m_requiredReadyCount) {
@@ -238,7 +237,6 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
         }
 
         clientPressedKeys = pressedKeys;
-        qDebug() << "pressed keys:" << pressedKeys;
     }
 }
 
@@ -279,7 +277,6 @@ void Server::startNewGame() {
     startMessage["message"] = "Game is starting!";
     broadcast(startMessage, nullptr);
 
-    qDebug() << "Game is starting!";
     m_readyCount = 0;
 }
 

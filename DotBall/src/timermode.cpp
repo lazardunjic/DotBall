@@ -50,7 +50,6 @@ QString TimerMode::getFormattedTime() const
 void TimerMode::tick() {
     if (m_time > 0) {
         --m_time; // Smanjujemo preostalo vreme
-        qDebug() << m_time;
         emit timeUpdated(getFormattedTime()); // Emitujemo signal sa ažuriranim vremenom
 
         if (m_time == 0) {
