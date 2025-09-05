@@ -225,6 +225,15 @@ void Game::playGame()
 
         }
 
+        if(!m_gameStarted){
+            if (auto timerMode = dynamic_cast<TimerMode*>(m_settings->getMode())) {
+                m_field->setTimerText(QString::asprintf("%02d:%02d", timerMode->getTime() / 60, timerMode->getTime() % 60));
+                timerMode->pause();
+            }
+            startGame();
+        }
+
+
         if(m_bluePlayerNode->getDissalowedLine() != nullptr || m_bluePlayerNode->getDissalowedCircle() != nullptr
             || m_redPlayerNode->getDissalowedLine() != nullptr || m_redPlayerNode->getDissalowedCircle() != nullptr)
         {
@@ -293,9 +302,21 @@ void Game::updateScoreTime(int goalsPN1, int goalsPN2, int timeLeft)
 
     m_field->setScoreText(QString::number(goalsPN1) + " : " + QString::number(goalsPN2));
     if(timeLeft != 0){
-         m_field->setTimerText(QString::asprintf("%02d:%02d", timeLeft / 60, timeLeft % 60));
+        m_field->setTimerText(QString::asprintf("%02d:%02d", timeLeft / 60, timeLeft % 60));
     }else{
         m_field->setTimerText(QString::asprintf("13:12"));
+
+    }
+}
+
+void Game::startGame()
+{
+
+    if(m_ball->speed().x() != 0 || m_ball->speed().y() != 0){
+        m_gameStarted = true;
+        if (auto timerMode = dynamic_cast<TimerMode*>(m_settings->getMode())) {
+            timerMode->start();
+        }
 
     }
 }

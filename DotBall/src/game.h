@@ -51,6 +51,7 @@ protected:
     std::pair<int,int> getCurrentResult();
     Goal isGoal();
     void setBeginingPositions();
+    void startGame();
     //void updateBestPlayers(BestPlayers bp); to implement;
 
     //void setTimerLabel(QString& time);
@@ -82,6 +83,7 @@ private:
     Server *m_server;
     Client *m_client;
     bool m_timerFlag = false;
+    bool m_gameStarted;
     QString m_bluePlayerUsername;
     QString m_redPlayerUsername;
 };
