@@ -420,7 +420,6 @@ void Server::loadLeaderboard()
 QString leaderboardFile = currentDir + "/../../leaderBoard.txt";
     QFile file(leaderboardFile);
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text)){
-        qDebug() << "Failed to open leaderboard file for reading:" << file.errorString();
         return; // fajl ne postoji, krenemo prazno
     }
 
@@ -451,14 +450,12 @@ QString leaderboardFile = currentDir + "/../../leaderBoard.txt";
     QFile file(leaderboardFile);
     if (!file.open(QIODevice::WriteOnly | QIODevice::Text)){
 
-        qDebug() << "Ne mogu da otvorim fajl za pisanje:" << file.errorString();
         return;
     }
-qDebug() << "Sacuvano, broj igraca:" << m_leaderboard.size();    QTextStream out(&file);
+    QTextStream out(&file);
     for (const auto &player : m_leaderboard) {
         out << player.first << "," << player.second << "\n";
     }
-    qDebug() << "Putanja do fajla:" << leaderboardFile;
 
     file.close();
 }
@@ -466,7 +463,6 @@ qDebug() << "Sacuvano, broj igraca:" << m_leaderboard.size();    QTextStream out
 void Server::updateLeaderboard(const QString &winner)
 {
 
-        qDebug() << "Pozvan updateLeaderboard sa pobednikom:" ;
     if (winner.isEmpty())
         return;
 
@@ -483,15 +479,14 @@ void Server::updateLeaderboard(const QString &winner)
         m_leaderboard.append(qMakePair(winner, 1));
     }
 
-    // Sortiraj opadajuće po broju pobeda
     std::sort(m_leaderboard.begin(), m_leaderboard.end(),
               [](const QPair<QString,int> &a, const QPair<QString,int> &b){ return a.second > b.second; });
-    qDebug() << "Nakon update-a, m_leaderboard size:" << m_leaderboard.size();
 
-    saveLeaderboard(); // trajno čuvanje
-
-    qDebug() << "Server::updateLeaderboard called with winner:" << winner;
+    saveLeaderboard();
     emit leaderboardUpdated(m_leaderboard);
-    qDebug() << "Signal leaderboardUpdated emitted!";
 }
+QList<QPair<QString,int>> Server ::  getLeaderboard() const {
+    return m_leaderboard;
+}
+
 

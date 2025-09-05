@@ -46,6 +46,8 @@ MainWindow::MainWindow(QWidget *parent)
     ui->setupUi(this);
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
 
+    m_server->loadLeaderboard();
+
     setUpAudio();
     setUpConnections();
 
@@ -140,8 +142,11 @@ void MainWindow::onGameReady()
         m_game = nullptr;
     }
 
+    QString m_redPlayerUsername = m_lobbyWindow->getRedTeam().isEmpty() ? "" : m_lobbyWindow->getRedTeam()[0];
+    QString m_bluePlayerUsername = m_lobbyWindow->getBlueTeam().isEmpty() ? "" : m_lobbyWindow->getBlueTeam()[0];
 
-    m_game = new Game(&m_settings, m_isHost, m_hostRed, m_server, m_client);
+    m_game = new Game(&m_settings, m_isHost, m_hostRed, m_server, m_client, m_redPlayerUsername, m_bluePlayerUsername);
+
     connect(m_game, &Game::gameOver, this, &MainWindow::handleGameOver);
     connect(m_game, &Game::winnerDecided, this, &MainWindow::handleWinner);
 
@@ -181,7 +186,6 @@ void MainWindow::updateTimerDisplay(QString time)
     //ovo na terenu da se postavi
 }
 void MainWindow :: handleWinner(const QString winner){
-        qDebug() << "MainWindow::handleWinner dobio pobednika:" << winner;
     m_server->updateLeaderboard(winner);
 
 
@@ -554,17 +558,15 @@ void MainWindow::handleCreateCodeClicked()
     ui->line_code_cg->setText(code);
 }
 
-void MainWindow::openBestPlayers() //ispraviti napraviti u getLeaderBoard
-
+void MainWindow::openBestPlayers()
 {
 
         if(!m_bestPlayers) return;
 
         QList<QPair<QString,int>> lb = m_server->getLeaderboard();
-        qDebug() << "Leaderboard size:" << lb.size();
 
-        m_bestPlayers->setLeaderboard(lb); // safe
-        m_bestPlayers->show();             // show umesto exec(), da ne blokira
+        m_bestPlayers->setLeaderboard(lb);
+        m_bestPlayers->show();
         m_bestPlayers->raise();
         m_bestPlayers->activateWindow();
 

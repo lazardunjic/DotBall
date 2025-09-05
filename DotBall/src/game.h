@@ -21,7 +21,7 @@ class Game : public QObject
 {
     Q_OBJECT
 public:
-    Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* server, Client* client);
+    Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* server, Client* client, const QString &redPlayer, const QString &bluePlayer);
     ~Game();
 
     void beginGame();
@@ -80,7 +80,10 @@ private:
     bool m_gameOverHandled = false;
     Server *m_server;
     Client *m_client;
-    LobbyWindow *m_lobbyWindow;
+    QString m_bluePlayerUsername;
+    QString m_redPlayerUsername;
+
+
 };
 
 #endif // GAME_H

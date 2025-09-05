@@ -36,8 +36,8 @@ public:
     QSet<int> getClientPressedKeys() const;
 
     void sendLeaderboard(Controller *exclude = nullptr);
-    QList<QPair<QString,int>> getLeaderboard() const { return m_leaderboard; }
-    void loadLeaderboard();                    // učitavanje iz fajla
+    QList<QPair<QString,int>> getLeaderboard() const ;
+    void loadLeaderboard();
 
 
 

@@ -10,10 +10,12 @@
 #include "timermode.h"
 #include "lobbywindow.h"
 
-Game::Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* server, Client* client)
+Game::Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* server, Client* client,const QString &redPlayerUsername,const QString &bluePlayerUsername)
     : m_settings(settings)
     , m_server(server)
     , m_client(client)
+    , m_redPlayerUsername(redPlayerUsername)
+    , m_bluePlayerUsername(bluePlayerUsername)
 
 {
 
@@ -52,9 +54,6 @@ Game::Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* ser
     m_field->addPlayer(m_bluePlayerNode);
     m_field->addPlayer(m_redPlayerNode);
 
-    m_lobbyWindow=new LobbyWindow();
-    qDebug() << "Red team size:" << m_lobbyWindow->getRedTeam().size()
-             << "Blue team size:" << m_lobbyWindow->getBlueTeam().size();
 
 
 
@@ -137,13 +136,11 @@ void Game::endGame()
                   << "Blue:" << m_bluePlayerNode->goalNum();
          QString winner;
          if (m_redPlayerNode->goalNum() > m_bluePlayerNode->goalNum()) {
-             winner = !m_lobbyWindow->getRedTeam().isEmpty() ?
-                          m_lobbyWindow->getRedTeam().first() : "Red team";
+             winner = m_redPlayerUsername;
          } else if (m_bluePlayerNode->goalNum() > m_redPlayerNode->goalNum()) {
-             winner = !m_lobbyWindow->getBlueTeam().isEmpty() ?
-                          m_lobbyWindow->getBlueTeam().first() : "Blue team";
+             winner = m_bluePlayerUsername;
          } else {
-             winner = "Nerešeno";
+             winner = "";
          }
 
 
