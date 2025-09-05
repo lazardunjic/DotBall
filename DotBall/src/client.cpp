@@ -83,8 +83,9 @@ void Client::jsonReceived(const QJsonObject &doc) {
             int wins = p["wins"].toInt();
             lb.append(qMakePair(username, wins));
         }
+
         emit leaderboardReceived(lb); // šalje GUI-u
-        qDebug() << "[CLIENT] Parsed leaderboard with" << lb.size() << "players.";
+        emit readyToCloseConnection(); // NOVO: signal da klijent primi leaderboard
         return; // ne ide dalje u ostatak funkcije
     }
     if(messageType == "host_left"){

@@ -486,9 +486,6 @@ void Server::sendLeaderboard() {
     }
 
     msg["players"] = playersArray;
-
-    qDebug() << "[SERVER] Sending leaderboard:"
-             << QJsonDocument(msg).toJson(QJsonDocument::Compact);
     emit leaderboardUpdated(m_leaderboard);
     broadcast(msg, nullptr);
 }

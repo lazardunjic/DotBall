@@ -48,11 +48,11 @@ signals:
     void clientGameOver(int goalsPNR, int goalsPNB);
     void setReadyFlag(bool flag);
     void leaderboardReceived(const QList<QPair<QString,int>> &leaderboard);
+    void readyToCloseConnection();
 
 
-public:
-    QTcpSocket *m_socket;
 private:
+    QTcpSocket *m_socket;
     NewGameSettings m_settings;
     bool m_joined;
     bool m_hostLeft;

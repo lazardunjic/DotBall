@@ -1,11 +1,6 @@
-ana,16
-tamara,3
+ana,4
+sara,3
+tamara,1
 lazar,1
 maja,1
 mila,1
-sara,1
-anci,1
-vukasin,1
-kosta,1
-zika,1
-stanko,1

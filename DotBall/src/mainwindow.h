@@ -104,5 +104,6 @@ private:
     BestPlayers* m_bestPlayers;
     Controller* m_controller;
     bool m_clientReadyFlag;
+    bool gameOver = false;
 };
 #endif // MAINWINDOW_H

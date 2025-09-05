@@ -107,6 +107,9 @@ void MainWindow::setUpConnections() {
     connect(m_client, &Client::hostLeft, this, &MainWindow::onHostLeft);
     connect(m_client, &Client::playerLeftGame, this, &MainWindow::playerLeft);
     connect(m_client, &Client::setReadyFlag, this, [this]() { m_clientReadyFlag = true; });
+    connect(m_server, &Server::leaderboardUpdated,m_bestPlayers, &BestPlayers::setLeaderboard);
+    connect(m_client, &Client::leaderboardReceived,m_bestPlayers, &BestPlayers::setLeaderboard, Qt::QueuedConnection);
+
 
     connect(ui->pushButton_ready_lobby, &QPushButton::clicked, this, [this]() {
         if (m_isHost) {
@@ -121,6 +124,7 @@ void MainWindow::setUpConnections() {
 
 void MainWindow::onGameReady()
 {
+    gameOver = false;
     if(m_isHost){
         if(!m_lobbyWindow->getRedTeam().empty() && m_settings.username() == m_lobbyWindow->getRedTeam()[0])
             m_hostRed = true;
@@ -147,9 +151,6 @@ void MainWindow::onGameReady()
 
     connect(m_game, &Game::gameOver, this, &MainWindow::handleGameOver);
     connect(m_game, &Game::winnerDecided, this, &MainWindow::handleWinner);
-
-    connect(m_server, &Server::leaderboardUpdated,m_bestPlayers, &BestPlayers::setLeaderboard);
-    connect(m_client, &Client::leaderboardReceived,m_bestPlayers, &BestPlayers::setLeaderboard);
 
     ui->graphicsView->setScene(m_game->field());
     ui->graphicsView->setRenderHint(QPainter::Antialiasing);
@@ -187,6 +188,7 @@ void MainWindow :: handleWinner(const QString winner){
 
 void MainWindow::handleGameOver(int goalsPN1, int goalsPN2)
 {
+    gameOver = true;
     QString winnerText;
     if (goalsPN2 > goalsPN1) {
         winnerText = "🏆 Blue Player Wins!";
@@ -276,14 +278,21 @@ void MainWindow::handleGameOver(int goalsPN1, int goalsPN2)
     ui->stackedWidget->setFixedSize(1100,800);
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
 
-    //m_client->m_socket->flush();
 
-    if(m_isHost && m_server){
-        m_server->stopServer();
-        m_isHost = false;
+    if (!m_isHost) {
+        connect(m_client, &Client::readyToCloseConnection, this, [this]() {
+            m_client->disconnectFromServer();
+        });
     }
-     m_client->disconnectFromServer();
 
+    if (m_isHost && m_server) {
+        QTimer::singleShot(200, this, [this]() {
+            m_server->stopServer();
+            m_isHost = false;
+        });
+
+
+    }
 
 }
 
@@ -571,9 +580,11 @@ void MainWindow::openBestPlayers()
 
         if(!m_bestPlayers) return;
 
+        if(!gameOver){
         QList<QPair<QString,int>> lb = m_server->getLeaderboard();
 
         m_bestPlayers->setLeaderboard(lb);
+        }
         m_bestPlayers->show();
         m_bestPlayers->raise();
         m_bestPlayers->activateWindow();

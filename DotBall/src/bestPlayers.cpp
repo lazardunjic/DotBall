@@ -47,10 +47,8 @@ void BestPlayers::updateTable()
 }
 void BestPlayers::setLeaderboard(const QList<QPair<QString,int>> &leaderboard)
 {
-
     m_players = leaderboard;
     updateTable();
-
 }
 
 
