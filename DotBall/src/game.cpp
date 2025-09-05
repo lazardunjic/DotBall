@@ -274,18 +274,15 @@ void Game::setBeginingPositions()
     m_redPlayerNode->setPos(m_field->secondPlayerStartingPos());
 }
 
-void Game::unfreezeGame(float factor, bool timerFlag)
+void Game::unfreezeGame(float factor)
 {
     if(m_isServer){
         m_redPlayerNode->setMoveFactor(factor);
         m_bluePlayerNode->setMoveFactor(factor);
-        m_timerFlag = timerFlag;
     }else{
         m_redPlayerNode->setMoveFactor(factor);
         m_bluePlayerNode->setMoveFactor(factor);
-        m_timerFlag = timerFlag;
     }
-    //OVDE RESETUJ TAJMER
 }
 
 void Game::updatePositions(QPointF posPN1, QPointF posPN2, QPointF posBall, int blueShootCircle, int redShootCircle)

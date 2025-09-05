@@ -47,7 +47,7 @@ signals:
     void lobbyUpdated(const QList<QString> &redTeam, const QList<QString> &blueTeam);
     void playerJoined(const QString &username);
     void playerLeftGame(const QString &username, const QString &team);
-    void unfreezeGame(float factor, bool flag);
+    void unfreezeGame(float factor);
     void winnerDeclared(const QString &username);
     void leaderboardUpdated(const QList<QPair<QString,int>> &leaderboard);
 

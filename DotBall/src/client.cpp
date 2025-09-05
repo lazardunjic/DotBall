@@ -175,13 +175,11 @@ void Client::jsonReceived(const QJsonObject &doc) {
         emit updatePositions(posPN1, posPN2, posBall, blueShootCircle, redShootCircle);
 
     }else if(messageType == "ready"){
-        setReadyFlag(true);
+        emit setReadyFlag(true);
 
     }else if(messageType == "start_game"){
         unsigned moveFactor = doc["moveFactor"].toDouble();
-        bool timerFlag = doc["timerFlag"].toBool();
-        qDebug() << moveFactor << timerFlag;
-        emit unfreezeGame(moveFactor, timerFlag);
+        emit unfreezeGame(moveFactor);
 
     }else if(messageType == "scoretime"){
         QJsonObject score = doc["score"].toObject();

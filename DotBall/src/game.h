@@ -63,7 +63,7 @@ signals:
 
 
 public slots:
-    void unfreezeGame(float factor, bool timerFlag);
+    void unfreezeGame(float factor);
     void updatePositions(QPointF posPN1, QPointF posPN2, QPointF posBall, int blueShootCircle, int redShootCircle);
     void updateScoreTime(int goalsPN1,int goalsPN2,int timeLeft);
     void onGameOver(int goalsPNR, int goalsPNB);
@@ -82,8 +82,7 @@ private:
     bool m_gameOverHandled = false;
     Server *m_server;
     Client *m_client;
-    bool m_timerFlag = false;
-    bool m_gameStarted;
+    bool m_gameStarted = false;
     QString m_bluePlayerUsername;
     QString m_redPlayerUsername;
 };
