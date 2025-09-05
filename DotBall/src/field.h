@@ -26,19 +26,11 @@ public:
     QGraphicsEllipseItem *middleCircle() const;
     QGraphicsEllipseItem *middleDot() const;
     QList<QPointF> goalPosts() const;
-
     float playerWidth() const;
-
     float playerHeight() const;
-
-
     void setScoreText(const QString& newScore);
-
-
     QPointF firstPlayerStartingPos() const;
-
     QPointF secondPlayerStartingPos() const;
-
     void setTimerText(const QString& newText);
 
 private:

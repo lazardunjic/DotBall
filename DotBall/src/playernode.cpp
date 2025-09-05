@@ -22,17 +22,17 @@ PlayerNode::PlayerNode(QGraphicsItem *parent, bool onServer, Player* player, QCo
 
     m_pressedKeys = new QSet<int>();
 
+    if(m_onServer){
 
-    m_timer = new QTimer();
-    m_timer->setInterval(15);
-    m_timer->start();
+        m_timer = new QTimer();
+        m_timer->setInterval(15);
+        m_timer->start();
 
-    connect(m_timer, &QTimer::timeout, this, &PlayerNode::timerOutEvent);
+        connect(m_timer, &QTimer::timeout, this, &PlayerNode::timerOutEvent);
 
-    m_kickSound.setSource(QUrl::fromLocalFile(":/sounds/ballKick.wav"));
-    m_kickSound.setVolume(1);
-
-
+        m_kickSound.setSource(QUrl::fromLocalFile(":/sounds/ballKick.wav"));
+        m_kickSound.setVolume(1);
+    }
 }
 
 
@@ -40,7 +40,8 @@ PlayerNode::~PlayerNode()
 {
     delete m_pressedKeys;
     delete m_player;
-    delete m_timer;
+    if(m_timer)
+        delete m_timer;
     delete m_shotCirclePen;
 }
 
@@ -51,23 +52,6 @@ void PlayerNode::setOldPos()
 }
 
 
-
-
-// void PlayerNode::keyPressEvent(QKeyEvent *event)
-// {
-//     if(event->type()==QEvent::KeyPress)
-//     {
-//         m_pressedKeys.insert(((QKeyEvent*)event)->key());
-//     }
-// }
-
-// void PlayerNode::keyReleaseEvent(QKeyEvent *event)
-// {
-//     if(event->type()==QEvent::KeyRelease)
-//     {
-//         m_pressedKeys->remove(((QKeyEvent*)event)->key());
-//     }
-// }
 
 void PlayerNode::handleCollisions()
 {
@@ -161,7 +145,6 @@ QVector2D PlayerNode::center()
 }
 
 
-
 void PlayerNode::moveShotCircle()
 {
     m_shotCircle->setPos(pos().x() + rect().width()/2 - m_shotCircle->rect().width() / 2, pos().y() + rect().height()/2 - m_shotCircle->rect().height() / 2);
@@ -209,89 +192,78 @@ void PlayerNode::move()
         handleCollisions();
     }
 
-
 }
 
 
 void PlayerNode::timerOutEvent()
 {
-    if(m_onServer){
 
-        m_moving = true;
-        float dx = 0;
-        float dy = 0;
+    m_moving = true;
+    float dx = 0;
+    float dy = 0;
 
-        if (m_pressedKeys->contains(Qt::Key_Left))  dx -= 1.0;
-        if (m_pressedKeys->contains(Qt::Key_Right)) dx += 1.0;
-        if (m_pressedKeys->contains(Qt::Key_Up))    dy -= 1.0;
-        if (m_pressedKeys->contains(Qt::Key_Down))  dy += 1.0;
+    if (m_pressedKeys->contains(Qt::Key_Left))  dx -= 1.0;
+    if (m_pressedKeys->contains(Qt::Key_Right)) dx += 1.0;
+    if (m_pressedKeys->contains(Qt::Key_Up))    dy -= 1.0;
+    if (m_pressedKeys->contains(Qt::Key_Down))  dy += 1.0;
 
-        if (dx != 0 || dy != 0) {
-            addSpeed(dx, dy);
-        } else {
-            m_moving = false;
-        }
-
-        if(m_pressedKeys->contains(Qt::Key_Space))
-        {
-            if(m_shotPossible)
-            {
-
-                m_shotCirclePen->setWidth(4);
-                m_shotCircle->setPen(*m_shotCirclePen);
-
-                if(m_ball->collidesWithItem(m_shotCircle))
-                {
-                    QVector2D BallPlayerVector = m_ball->center() - center();
-
-                    m_ball->setScaledSpeed(m_ball->speed() + BallPlayerVector * QVector2D{1,1}, m_ShotFactor);
-                    m_shotPossible = false;
-
-                    m_pressedKeys->remove(Qt::Key_Space);
-
-                    QTimer::singleShot(500, this, [this](){m_shotPossible = true;});
-                    m_kickSound.play();
-
-                }
-
-
-            }
-        }else if(!m_pressedKeys->contains(Qt::Key_Space))
-        {
-            m_shotCirclePen->setWidth(2);
-            m_shotCircle->setPen(*m_shotCirclePen);
-        }
-        move();
-        m_speed *= 0.96;
+    if (dx != 0 || dy != 0) {
+        addSpeed(dx, dy);
     } else {
-        if(m_pressedKeys->contains(Qt::Key_Space))
+        m_moving = false;
+    }
+
+    if(m_pressedKeys->contains(Qt::Key_Space))
+    {
+        if(m_shotPossible)
         {
 
             m_shotCirclePen->setWidth(4);
             m_shotCircle->setPen(*m_shotCirclePen);
 
+            if(m_ball->collidesWithItem(m_shotCircle))
+            {
+                QVector2D BallPlayerVector = m_ball->center() - center();
+
+                m_ball->setScaledSpeed(m_ball->speed() + BallPlayerVector * QVector2D{1,1}, m_ShotFactor);
+                m_shotPossible = false;
+
+                m_pressedKeys->remove(Qt::Key_Space);
+
+                QTimer::singleShot(500, this, [this](){m_shotPossible = true;});
+                m_kickSound.play();
+
+            }
 
 
-            //QTimer::singleShot(500, this, [this](){m_shotPossible = true;});
-            m_kickSound.play();
-
-
-
-        }else if(!m_pressedKeys->contains(Qt::Key_Space))
-        {
-            m_shotCirclePen->setWidth(2);
-            m_shotCircle->setPen(*m_shotCirclePen);
         }
+    }else if(!m_pressedKeys->contains(Qt::Key_Space))
+    {
+        m_shotCirclePen->setWidth(2);
+        m_shotCircle->setPen(*m_shotCirclePen);
     }
-
+    move();
+    m_speed *= 0.96;
 }
 
-void PlayerNode::setPressedKeys(QSet<int> newPressedKeys)
+
+
+void PlayerNode::setPressedKeys(const QSet<int> newPressedKeys)
 {
     *m_pressedKeys = newPressedKeys;
 }
 
+int PlayerNode::shotCirclePenWidth() const
+{
+    return m_shotCirclePen->width();
+}
 
+void PlayerNode::processShotCircle(const int penWidth)
+{
+    m_shotCirclePen->setWidth(penWidth);
+    m_shotCircle->setPen(*m_shotCirclePen);
+    moveShotCircle();
+}
 
 
 

@@ -8,7 +8,9 @@ BestPlayers::BestPlayers(QWidget *parent) :
 {
     ui->setupUi(this);
     ui->tableWidget_tabela->setColumnCount(2);
-    ui->tableWidget_tabela->setHorizontalHeaderLabels(QStringList() << "Igrač" << "Pobede");
+
+    ui->tableWidget_tabela->setHorizontalHeaderLabels(QStringList()<< "Username" << "Wins");
+
 
 }
 
@@ -46,10 +48,9 @@ void BestPlayers::updateTable()
 void BestPlayers::setLeaderboard(const QList<QPair<QString,int>> &leaderboard)
 {
 
-
     m_players = leaderboard;
-
     updateTable();
+
 }
 
 

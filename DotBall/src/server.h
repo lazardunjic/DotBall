@@ -28,7 +28,7 @@ public:
     void notifyPlayerJoined(const QString &username);
     void notifyPlayerLeftGame(const QString &username, const QString &team);
 
-    void sendPositions(QPointF posPN1, QPointF posPN2, QPointF posBall);
+    void sendPositions(QPointF posPN1, QPointF posPN2, QPointF posBall, int blueCirclePen, int redCirclePen);
     void sendScoreTime(int goalsPN1,int goalsPN2,int timeLeft);
     void sendGameOver(int goalsPNR, int goalsPNB);
     void gameReady();

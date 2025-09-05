@@ -18,24 +18,18 @@ Game::Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* ser
     , m_bluePlayerUsername(bluePlayerUsername)
 
 {
-
-
-
     connect(m_client, &Client::updatePositions, this, &Game::updatePositions);
     connect(m_client, &Client::updateScoreTime, this, &Game::updateScoreTime);
     connect(m_client, &Client::clientGameOver, this, &Game::gameOver);
 
-    qDebug() << isHostRed;
     m_isServer = isServer;
 
     m_field = new Field();
-
 
     m_ball = new BallNode(nullptr, isServer, m_field->width(), m_field->fullField(), m_field->goalPosts());
     m_ball->setPos(m_field->width()/2 - m_ball->rect().width()/2, m_field->height()/2 - m_ball->rect().height()/2);
     m_field->addItem(m_ball);
 
-    // Vestacki primer za proveru
     Player* player1 = new Player();
     Player* player2 = new Player();
 
@@ -89,26 +83,6 @@ Game::Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* ser
         connect(timerMode, &TimerMode::timeOver, this, &Game::onTimeOver);
     }
 
-
-    //ovde se zavrsava primer
-
-
-    // primer za vreme
-    // m_settings.setTimerMode(20);
-    // if (auto timerMode = dynamic_cast<Timer*>(m_settings.getMode())) {
-    //     timerMode->start();  // Pokreće tajmer
-    // }
-
-    //primer za golove
-
-    // m_goalLimit = new GoalLimit(1);
-
-    // m_goalLimit->m_bluePlayerNode = m_bluePlayerNode;
-    // m_goalLimit->m_redPlayerNode = m_redPlayerNode;
-
-
-    // m_settings.setGoalLimitMode(1);
-
     m_timer = new QTimer();
     m_timer->setInterval(15);
     m_timer->start();
@@ -132,8 +106,7 @@ void Game::endGame()
     if(m_isServer){
          m_server->sendGameOver(m_redPlayerNode->goalNum(), m_bluePlayerNode->goalNum());
          emit gameOver(m_redPlayerNode->goalNum(), m_bluePlayerNode->goalNum());
-         qDebug() << "EndGame called, Red:" << m_redPlayerNode->goalNum()
-                  << "Blue:" << m_bluePlayerNode->goalNum();
+
          QString winner;
          if (m_redPlayerNode->goalNum() > m_bluePlayerNode->goalNum()) {
              winner = m_redPlayerUsername;
@@ -144,7 +117,6 @@ void Game::endGame()
          }
 
 
-         qDebug() << "WINNER"  << winner;
          if (!winner.isEmpty() && winner != "") {
             emit winnerDecided(winner);
          }
@@ -169,12 +141,6 @@ void Game::eraseMovementLimits()
             timerMode->start();
         }
 
-        // if (!m_timer->isActive() && m_remainingTime > 0) {
-        //     m_timer->start(m_remainingTime);
-        //    // qDebug() << "Tajmer nastavlja sa preostalim vremenom: " << m_remainingTime;
-        //     m_remainingTime = 0; // Resetuj preostalo vreme
-        // }
-
     }
 }
 
@@ -185,7 +151,7 @@ void Game::playGame()
 {
     if(m_isServer){
         m_clientNode->setPressedKeys(m_server->getClientPressedKeys());
-        m_server->sendPositions(m_bluePlayerNode->pos(), m_redPlayerNode->pos(), m_ball->pos());
+        m_server->sendPositions(m_bluePlayerNode->pos(), m_redPlayerNode->pos(), m_ball->pos(), m_bluePlayerNode->shotCirclePenWidth(), m_redPlayerNode->shotCirclePenWidth());
 
 
         int time ;
@@ -298,12 +264,12 @@ void Game::setBeginingPositions()
     m_redPlayerNode->setPos(m_field->secondPlayerStartingPos());
 }
 
-void Game::updatePositions(QPointF posPN1, QPointF posPN2, QPointF posBall)
+void Game::updatePositions(QPointF posPN1, QPointF posPN2, QPointF posBall, int blueShootCircle, int redShootCircle)
 {
     m_bluePlayerNode->setPos(posPN1);
-    m_bluePlayerNode->moveShotCircle();
+    m_bluePlayerNode->processShotCircle(blueShootCircle);
     m_redPlayerNode->setPos(posPN2);
-    m_redPlayerNode->moveShotCircle();
+    m_redPlayerNode->processShotCircle(redShootCircle);
     m_ball->setPos(posBall);
 }
 
@@ -370,11 +336,4 @@ std::pair<int, int> Game::getCurrentResult()
 {
     return std::make_pair(m_bluePlayerNode->goalNum(),m_redPlayerNode->goalNum());
 }
-
-// void Game::closeEvent(QCloseEvent *event)
-// {
-//     delete this;
-
-//     event->accept();
-// }
 

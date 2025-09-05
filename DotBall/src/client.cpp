@@ -29,7 +29,6 @@ void Client::connectToServer(const QHostAddress &address, int port) {
         return;
     }
 
-    qDebug() << "Successfully connected to server.";
     emit connectedToServer();
 }
 
@@ -46,13 +45,11 @@ void Client::disconnectFromServer() {
         }
 
         m_socket->close();
-        qDebug() << "Disconnected from server.";
     }
 }
 
 void Client::error(QAbstractSocket::SocketError socketError) {
     if (m_hostLeft && socketError == QAbstractSocket::RemoteHostClosedError) {
-        qDebug() << "Connection closed by host.";
         emit hostLeft();
     }else{
         qDebug() << "Socket error occurred:" << socketError;
@@ -88,7 +85,6 @@ void Client::jsonReceived(const QJsonObject &doc) {
         if (status == "accepted") {
             QString username = doc["username"].toString();
             m_joined = true;
-            qDebug() << "Join successful:" << message;
 
             QStringList redTeam;
             QJsonArray redTeamArray = doc["red_team"].toArray();
@@ -109,12 +105,10 @@ void Client::jsonReceived(const QJsonObject &doc) {
         } else if (status == "rejected") {
             m_joined = false;
             emit joinedStatusChanged(m_joined);
-            qDebug() << "Join failed:" << message;
         }
 
     }else if(messageType == "join_notification"){
         QString message = doc["message"].toString();
-        qDebug() << message;
 
     }else if(messageType == "leave_game"){
         QString username = doc["username"].toString();
@@ -126,15 +120,6 @@ void Client::jsonReceived(const QJsonObject &doc) {
         int playersPerTeam = doc["players_per_team"].toInt();
 
         QString gameMode = doc["mode"].toString();
-
-        // if(gameMode == "time"){
-        //     int timeLimit = doc["limit"].toInt();
-
-        //     m_settings.setTimerMode(timeLimit);
-        // }else{
-        //     int goalLimit = doc["limit"].toInt();
-        //     m_settings.setGoalLimitMode(goalLimit);
-        // }
 
     }else if (messageType == "lobby_update") {
         QJsonArray redTeamArray = doc["red_team"].toArray();
@@ -155,17 +140,16 @@ void Client::jsonReceived(const QJsonObject &doc) {
 
         emit lobbyUpdated(redTeam, blueTeam);
 
-    }else if (messageType == "start_game") {
-        qDebug() << "Server signaled that the game is starting!";
-
     }else if(messageType == "positions"){
         QJsonObject player1 = doc["player1"].toObject();
         double p1x = player1["x"].toDouble();
         double p1y = player1["y"].toDouble();
+        int blueShootCircle = player1["shootCircle"].toInt();
 
         QJsonObject player2 = doc["player2"].toObject();
         double p2x = player2["x"].toDouble();
         double p2y = player2["y"].toDouble();
+        int redShootCircle = player2["shootCircle"].toInt();
 
         QJsonObject ball = doc["ball"].toObject();
         double bx = ball["x"].toDouble();
@@ -175,11 +159,13 @@ void Client::jsonReceived(const QJsonObject &doc) {
         QPointF posPN2(p2x, p2y);
         QPointF posBall(bx, by);
 
-        emit updatePositions(posPN1, posPN2, posBall);
+        emit updatePositions(posPN1, posPN2, posBall, blueShootCircle, redShootCircle);
 
     }else if(messageType == "ready"){
 
         emit setReadyFlag(true);
+
+    }else if(messageType == "start_game"){
 
     }else if(messageType == "scoretime"){
         QJsonObject score = doc["score"].toObject();
@@ -235,14 +221,12 @@ void Client::sendData(const QJsonObject &data){
 void Client::sendReadySignal() {
 
     if (m_readySent) {
-        qDebug() << "Ready signal already sent, ignoring...";
         return;
     }
     if (m_socket->state() == QAbstractSocket::ConnectedState) {
         QJsonObject readyMessage;
         readyMessage["type"] = "ready";
         sendData(readyMessage);
-        qDebug() << "Ready signal sent to server.";
         m_readySent=true;
     }else {
         qDebug() << "Socket NOT connected, cannot send ready.";

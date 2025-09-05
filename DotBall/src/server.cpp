@@ -33,8 +33,7 @@ bool Server::startServer(quint16 port){
         qDebug() << "Error: Unable to start server on port" << port;
         return false;
     }
-    qDebug() << "Server started on port" << port;
-    m_isRunning = true;
+        m_isRunning = true;
 
     loadLeaderboard();
 
@@ -64,7 +63,6 @@ void Server::stopServer(){
         this->close();
         m_isRunning = false;
 
-        qDebug() << "Server stopped.";
     } else {
         return;
     }
@@ -228,9 +226,9 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
 
         updateLobby(redTeam, blueTeam, "client", sender);
 
-    }else if (messageType == "ready") {
+    }
+    else if (messageType == "ready") {
         m_readyCount++;
-        //qDebug() << "Ready signal received. Current count:" << m_readyCount;
 
         if (m_readyCount >= m_requiredReadyCount) {
 
@@ -248,7 +246,6 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
         }
 
         clientPressedKeys = pressedKeys;
-        qDebug() << "pressed keys:" << pressedKeys;
     }
     else if (messageType == "game_over") {
         int redGoals = json["goalsPNR"].toInt();
@@ -314,7 +311,6 @@ void Server::startNewGame() {
     startMessage["message"] = "Game is starting!";
     broadcast(startMessage, nullptr);
 
-    qDebug() << "Game is starting!";
     m_readyCount = 0;
 }
 
@@ -326,13 +322,6 @@ void Server::updateClientSettings(){
     QJsonObject settingsMessage;
     settingsMessage["type"] = "settings_update";
     settingsMessage["players_per_team"] = m_settings.numOfPlayers();
-   // if(m_settings.getMode()->getModeInfo() == "Timer Mode"){
-     //   settingsMessage["mode"] = "time";
-    //     settingsMessage["limit"] = m_settings.timeLimit();
-    // }else{
-    //     settingsMessage["mode"] = "goals";
-    //     settingsMessage["limit"] = m_settings.maxGoals();
-    // }
 
     broadcast(settingsMessage, nullptr);
 }
@@ -356,7 +345,7 @@ void Server::notifyPlayerLeftGame(const QString &username, const QString &team) 
     broadcast(msg, nullptr);
 }
 
-void Server::sendPositions(QPointF posPN1, QPointF posPN2, QPointF posBall)
+void Server::sendPositions(QPointF posPN1, QPointF posPN2, QPointF posBall, int blueCirclePen, int redCirclePen)
 {
     QJsonObject json;
     json["type"] = "positions";
@@ -364,10 +353,12 @@ void Server::sendPositions(QPointF posPN1, QPointF posPN2, QPointF posBall)
     QJsonObject player1;
     player1["x"] = posPN1.x();
     player1["y"] = posPN1.y();
+    player1["shootCircle"] = blueCirclePen;
 
     QJsonObject player2;
     player2["x"] = posPN2.x();
     player2["y"] = posPN2.y();
+    player2["shootCircle"] = redCirclePen;
 
     QJsonObject ball;
     ball["x"] = posBall.x();
@@ -415,9 +406,7 @@ void Server::loadLeaderboard()
 
 {
     currentDir = QDir::currentPath();
-
-
-QString leaderboardFile = currentDir + "/../../leaderBoard.txt";
+    QString leaderboardFile = currentDir + "/../../leaderBoard.txt";
     QFile file(leaderboardFile);
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text)){
         return; // fajl ne postoji, krenemo prazno
@@ -441,12 +430,7 @@ QString leaderboardFile = currentDir + "/../../leaderBoard.txt";
 void Server::saveLeaderboard()
 {
     currentDir = QDir::currentPath();
-    qDebug() << currentDir;
-
-
-
-
-QString leaderboardFile = currentDir + "/../../leaderBoard.txt";
+    QString leaderboardFile = currentDir + "/../../leaderBoard.txt";
     QFile file(leaderboardFile);
     if (!file.open(QIODevice::WriteOnly | QIODevice::Text)){
 

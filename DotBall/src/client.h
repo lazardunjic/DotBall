@@ -43,7 +43,7 @@ signals:
     void playerLeftGame(const QString &username, const QString &team);
     void joinedStatusChanged(bool joined);
     void lobbyUpdated(const QList<QString> &redTeam, const QList<QString> &blueTeam);
-    void updatePositions(QPointF posPN1, QPointF posPN2, QPointF posBall);
+    void updatePositions(QPointF posPN1, QPointF posPN2, QPointF posBall, int blueShootCircle, int redShootCircle);
     void updateScoreTime(int goalsPN1,int goalsPN2,int timeLeft);
     void clientGameOver(int goalsPNR, int goalsPNB);
     void setReadyFlag(bool flag);
@@ -53,10 +53,10 @@ private:
     NewGameSettings m_settings;
     bool m_joined;
     bool m_hostLeft;
-    void jsonReceived(const QJsonObject &doc); //obrada podataka sa servera
+    void jsonReceived(const QJsonObject &doc);
     void addPlayerToTeam(const QString &team, const QString &username);
     void removePlayerFromTeam(const QString &team, const QString &username);
-    bool m_readySent = false; // Praćenje da li je klijent već poslao signal "ready"
+    bool m_readySent = false;
 
 };
 

@@ -121,8 +121,6 @@ void MainWindow::setUpConnections() {
 
 void MainWindow::onGameReady()
 {
-    qDebug() << m_settings.username() << " " << m_lobbyWindow->getRedTeam();
-
     if(m_isHost){
         if(!m_lobbyWindow->getRedTeam().empty() && m_settings.username() == m_lobbyWindow->getRedTeam()[0])
             m_hostRed = true;
@@ -181,7 +179,6 @@ void MainWindow::onGameReady()
 
 void MainWindow::updateTimerDisplay(QString time)
 {
-    qDebug() << time;
     m_game->field()->setTimerText(time);
     //ovo na terenu da se postavi
 }
@@ -201,6 +198,10 @@ void MainWindow::handleGameOver(int goalsPN1, int goalsPN2)
     } else {
         winnerText = "🤝 It's a Draw!";
     }
+
+    m_lobbyWindow->clearLobby();
+    ui->list_redTeam_lobby->clear();
+    ui->list_blueTeam_lobby->clear();
 
     QString shareLink = "https://gitlab.com/matf-bg-ac-rs/course-rs/projects-2024-2025/DotBall";
 
@@ -271,6 +272,18 @@ void MainWindow::handleGameOver(int goalsPN1, int goalsPN2)
 
     dialog.exec();
 
+
+    if(m_isHost && m_server){
+        m_server->stopServer();
+        m_isHost = false;
+    }
+    m_client->disconnectFromServer();
+
+
+    clearInput();
+
+    this->setFixedSize(1100,800);
+    ui->stackedWidget->setFixedSize(1100,800);
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
 }
 
@@ -421,12 +434,10 @@ void MainWindow::handleHostClicked()
 
 void MainWindow::handleLeaveLobbyClicked(){
     if(m_isHost && m_server){
-        qDebug() << "Host left the game.";
         m_server->notifyHostLeft();
         m_server->stopServer();
         m_isHost = false;
-        ui->line_code_cg->clear();
-        ui->line_username_cg->clear();
+        clearInput();
 
         m_lobbyWindow->clearLobby();
         ui->list_redTeam_lobby->clear();
@@ -436,8 +447,7 @@ void MainWindow::handleLeaveLobbyClicked(){
     }else{
         QString username = ui->line_username_jr->text();
         QString team;
-        ui->line_code_jr->clear();
-        ui->line_username_jr->clear();
+        clearInput();
 
         if(m_lobbyWindow->getRedTeam().contains(username)){
             removeListItem(ui->list_redTeam_lobby, username);
@@ -465,16 +475,14 @@ void MainWindow::removeListItem(QListWidget *listWidget, const QString &text)
 
 void MainWindow::handleJoinBackClicked()
 {
-    ui->line_code_jr->clear();
-    ui->line_username_jr->clear();
+    clearInput();
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
 
 }
 
 void MainWindow::handleCreateBackClicked()
 {
-    ui->line_code_cg->clear();
-    ui->line_username_cg->clear();
+    clearInput();
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
 
 }
@@ -651,8 +659,7 @@ void MainWindow::onPlayerLeftTeam(const QString &username, const QString &team){
 }
 
 void MainWindow::onHostLeft() {
-    ui->line_code_jr->clear();
-    ui->line_username_jr->clear();
+    clearInput();
 
     m_lobbyWindow->clearLobby();
     ui->list_redTeam_lobby->clear();
@@ -722,7 +729,7 @@ bool MainWindow::attemptJoin(const QString &username, const QString &code) {
 }
 
 void MainWindow::joinedIn(const QString &username){
-    qDebug() << "Player " << username << "joined game.";
+
     if(!m_isHost){
         m_lobbyWindow->setMaxPlayersPerTeam(m_settings.numOfPlayers());
     }
@@ -737,8 +744,6 @@ void MainWindow::playerLeft(const QString &username, const QString &team){
         removeListItem(ui->list_redTeam_lobby, username);
     else if(team == "blue")
         removeListItem(ui->list_blueTeam_lobby, username);
-
-    qDebug() << "Player " << username << " left the game.";
 }
 
 void MainWindow::syncTeamLists(const QList<QString> &redTeam, const QList<QString> &blueTeam) {
@@ -752,4 +757,13 @@ void MainWindow::syncTeamLists(const QList<QString> &redTeam, const QList<QStrin
     for (const QString& player : blueTeam) {
         ui->list_blueTeam_lobby->addItem(player);
     }
+}
+void MainWindow::clearInput(){
+
+    ui->line_code_jr->clear();
+    ui->line_username_jr->clear();
+    ui->line_code_cg->clear();
+    ui->line_username_cg->clear();
+    ui->line_ip_jr->clear();
+
 }
