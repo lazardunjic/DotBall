@@ -225,7 +225,8 @@ void Server::jsonReceived(Controller *sender, const QJsonObject &json) {
     }
     else if (messageType == "ready") {
         m_readyCount++;
-        startNewGame();
+        float fct = 1;
+        startNewGame(fct);
 
     }else if (messageType == "keys"){
         QJsonArray keysArray = json["keys"].toArray();
@@ -297,13 +298,13 @@ void Server::updateLobby(QList<QString> &red, QList<QString> &blue, const QStrin
     }
 }
 
-void Server::startNewGame() {
+void Server::startNewGame(float factor) {
     QJsonObject startMessage;
     startMessage["type"] = "start_game";
-    startMessage["moveFactor"] = 1;
+    startMessage["moveFactor"] = factor;
     startMessage["message"] = "Game is starting!";
 
-    emit unfreezeGame(1);
+    emit unfreezeGame(factor);
     broadcast(startMessage, nullptr);
 
     m_readyCount = 0;

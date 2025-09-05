@@ -22,7 +22,7 @@ public:
     ~Server();
     void notifyHostLeft();
     void updateLobby(QList<QString> &red, QList<QString> &blue, const QString from, Controller *excludeClient);
-    void startNewGame();
+    void startNewGame(float factor);
     void setSettings(NewGameSettings &settings);
     void updateClientSettings();
     void notifyPlayerJoined(const QString &username);

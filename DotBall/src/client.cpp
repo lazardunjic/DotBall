@@ -233,10 +233,6 @@ void Client::sendData(const QJsonObject &data){
 }
 
 void Client::sendReadySignal() {
-
-    if (m_readySent) {
-        return;
-    }
     if (m_socket->state() == QAbstractSocket::ConnectedState) {
         QJsonObject readyMessage;
         readyMessage["type"] = "ready";
