@@ -35,9 +35,9 @@ public:
 
     QSet<int> getClientPressedKeys() const;
 
-    void sendLeaderboard(Controller *exclude = nullptr);
     QList<QPair<QString,int>> getLeaderboard() const ;
     void loadLeaderboard();
+    void sendLeaderboard();
 
 
 

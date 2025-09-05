@@ -47,6 +47,8 @@ signals:
     void updateScoreTime(int goalsPN1,int goalsPN2,int timeLeft);
     void clientGameOver(int goalsPNR, int goalsPNB);
     void setReadyFlag(bool flag);
+    void leaderboardReceived(const QList<QPair<QString,int>> &leaderboard);
+
 
 private:
     QTcpSocket *m_socket;

@@ -148,8 +148,10 @@ void MainWindow::onGameReady()
     connect(m_game, &Game::gameOver, this, &MainWindow::handleGameOver);
     connect(m_game, &Game::winnerDecided, this, &MainWindow::handleWinner);
 
-    connect(m_server, &Server::leaderboardUpdated,
+    connect(m_server, &Server::leaderboardUpdated,m_bestPlayers, &BestPlayers::setLeaderboard);
+    connect(m_client, &Client::leaderboardReceived,
             m_bestPlayers, &BestPlayers::setLeaderboard);
+
 
 
 

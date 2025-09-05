@@ -468,9 +468,29 @@ void Server::updateLeaderboard(const QString &winner)
 
     saveLeaderboard();
     emit leaderboardUpdated(m_leaderboard);
+    sendLeaderboard();
+
 }
 QList<QPair<QString,int>> Server ::  getLeaderboard() const {
     return m_leaderboard;
 }
+void Server::sendLeaderboard() {
+    QJsonObject msg;
+    msg["type"] = "leaderboard";
+
+    QJsonArray playersArray;
+    for (const auto &player : m_leaderboard) {
+        QJsonObject playerObj;
+        playerObj["username"] = player.first;
+        playerObj["wins"] = player.second;
+        playersArray.append(playerObj);
+    }
+
+    msg["players"] = playersArray;
+
+
+  broadcast(msg, nullptr); // šaljemo svima
+}
+
 
 

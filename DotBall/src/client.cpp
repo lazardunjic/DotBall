@@ -74,7 +74,18 @@ bool Client::getJoinedStatus(){
 
 void Client::jsonReceived(const QJsonObject &doc) {
     QString messageType = doc["type"].toString();
-
+    if (messageType == "leaderboard") {
+        QList<QPair<QString,int>> lb;
+        QJsonArray arr = doc["players"].toArray();
+        for (const auto &v : arr) {
+            QJsonObject p = v.toObject();
+            QString username = p["username"].toString();
+            int wins = p["wins"].toInt();
+            lb.append(qMakePair(username, wins));
+        }
+        emit leaderboardReceived(lb); // šalje GUI-u
+        return; // ne ide dalje u ostatak funkcije
+    }
     if(messageType == "host_left"){
         m_hostLeft = true;
 

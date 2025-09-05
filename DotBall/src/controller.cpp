@@ -56,23 +56,7 @@ void Controller::receiveJson() {
             break;
         }
 
-      /*  QJsonObject obj = jsonDoc.object();
-        QString type = obj["type"].toString();
 
-        if (type == "leaderboard") {
-            QList<QPair<QString,int>> lb;
-            QJsonArray arr = obj["players"].toArray();
-            for (const auto &v : arr) {
-                QJsonObject p = v.toObject();
-                QString username = p["username"].toString();
-                int wins = p["wins"].toInt();
-                lb.append(qMakePair(username, wins));
-            }
-            emit leaderboardReceived(lb); // signal za UI da update-uje tabelu
-        } else {
-            // sve ostale poruke prosleđujemo serveru ili drugim slotovima
-            emit jsonReceived(obj);
-        }*/
     }
 
 }
