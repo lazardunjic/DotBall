@@ -1,0 +1,6 @@
+ana,4
+sara,3
+tamara,1
+lazar,1
+maja,1
+mila,1

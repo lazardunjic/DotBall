@@ -49,12 +49,12 @@ QString TimerMode::getFormattedTime() const
 
 void TimerMode::tick() {
     if (m_time > 0) {
-        --m_time; // Smanjujemo preostalo vreme
-        emit timeUpdated(getFormattedTime()); // Emitujemo signal sa ažuriranim vremenom
+        --m_time;
+        emit timeUpdated(getFormattedTime());
 
         if (m_time == 0) {
-            m_timer->stop(); // Zaustavljamo tajmer
-            emit timeOver(); // Emitujemo signal da je igra završena
+            m_timer->stop();
+            emit timeOver();
         }
     }
 }

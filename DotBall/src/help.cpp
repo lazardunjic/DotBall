@@ -4,7 +4,7 @@
 #include <QPixmap>
 
 Help::Help(QWidget *parent) : QDialog(parent), ui(new Ui::Help) {
-    ui->setupUi(this);  // Inicijalizuje GUI komponente
+    ui->setupUi(this);
 }
 
 Help::~Help() {

@@ -119,18 +119,18 @@ void Field::generatePolygon(int penWidth)
 
     QPolygonF polygon;
 
-    polygon << QPointF(leftGoal.topLeft().x() + penWidth, leftGoal.topLeft().y() + penWidth)            //leftGoal.topLeft
-            << QPointF(leftGoal.topRight().x(), leftGoal.topRight().y() + penWidth)                     //leftGoal.topRight
-            << QPointF(field.topLeft().x() +  penWidth, field.topLeft().y() + penWidth)                 //field.topLeft
-            << QPointF(field.topRight().x() -  penWidth, field.topRight().y() + penWidth)               //field.topRight
-            << QPointF(rightGoal.topLeft().x(), rightGoal.topLeft().y() + penWidth)                     //rightGoal.topLeft
-            << QPointF(rightGoal.topRight().x() -  penWidth, rightGoal.topRight().y() + penWidth)       //rightGoal.topRight
-            << QPointF(rightGoal.bottomRight().x() -  penWidth, rightGoal.bottomRight().y() - penWidth) //rightGoal.bottomRight
-            << QPointF(rightGoal.bottomLeft().x(), rightGoal.bottomLeft().y() - penWidth)               //rightGoal.bottomLeft
-            << QPointF(field.bottomRight().x() -  penWidth, field.bottomRight().y() - penWidth)         //field.bottomRight
-            << QPointF(field.bottomLeft().x() +  penWidth, field.bottomLeft().y() - penWidth)           //field.bottomLeft
-            << QPointF(leftGoal.bottomRight().x(), leftGoal.bottomRight().y() - penWidth)               //leftGoal.bottomRight
-            << QPointF(leftGoal.bottomLeft().x() + penWidth, leftGoal.bottomRight().y() - penWidth);    //leftGoal.bottomLeft
+    polygon << QPointF(leftGoal.topLeft().x() + penWidth, leftGoal.topLeft().y() + penWidth)
+            << QPointF(leftGoal.topRight().x(), leftGoal.topRight().y() + penWidth)
+            << QPointF(field.topLeft().x() +  penWidth, field.topLeft().y() + penWidth)
+            << QPointF(field.topRight().x() -  penWidth, field.topRight().y() + penWidth)
+            << QPointF(rightGoal.topLeft().x(), rightGoal.topLeft().y() + penWidth)
+            << QPointF(rightGoal.topRight().x() -  penWidth, rightGoal.topRight().y() + penWidth)
+            << QPointF(rightGoal.bottomRight().x() -  penWidth, rightGoal.bottomRight().y() - penWidth)
+            << QPointF(rightGoal.bottomLeft().x(), rightGoal.bottomLeft().y() - penWidth)
+            << QPointF(field.bottomRight().x() -  penWidth, field.bottomRight().y() - penWidth)
+            << QPointF(field.bottomLeft().x() +  penWidth, field.bottomLeft().y() - penWidth)
+            << QPointF(leftGoal.bottomRight().x(), leftGoal.bottomRight().y() - penWidth)
+            << QPointF(leftGoal.bottomLeft().x() + penWidth, leftGoal.bottomRight().y() - penWidth);
 
     m_goalPosts.append(QPointF(leftGoal.topRight().x(), leftGoal.topRight().y() + penWidth));
     m_goalPosts.append(QPointF(rightGoal.topLeft().x(), rightGoal.topLeft().y() + penWidth));

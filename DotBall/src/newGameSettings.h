@@ -16,9 +16,7 @@ private:
     int m_timeLimit;
     int m_numOfPlayers;
     QString m_generatedCode;
-
     std::unique_ptr<Mode> m_mode;
-
 
 public:
     NewGameSettings();

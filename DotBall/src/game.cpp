@@ -8,11 +8,14 @@
 #include <QDebug>
 #include "goallimit.h"
 #include "timermode.h"
+#include "lobbywindow.h"
 
-Game::Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* server, Client* client)
+Game::Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* server, Client* client,const QString &redPlayerUsername,const QString &bluePlayerUsername)
     : m_settings(settings)
     , m_server(server)
     , m_client(client)
+    , m_redPlayerUsername(redPlayerUsername)
+    , m_bluePlayerUsername(bluePlayerUsername)
 
 {
     connect(m_server, &Server::unfreezeGame, this, &Game::unfreezeGame);
@@ -46,6 +49,11 @@ Game::Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* ser
 
     m_field->addPlayer(m_bluePlayerNode);
     m_field->addPlayer(m_redPlayerNode);
+
+
+
+
+
 
 
     if(isServer){
@@ -99,6 +107,20 @@ void Game::endGame()
     if(m_isServer){
          m_server->sendGameOver(m_redPlayerNode->goalNum(), m_bluePlayerNode->goalNum());
         emit gameOver(m_redPlayerNode->goalNum(), m_bluePlayerNode->goalNum());
+
+         QString winner;
+         if (m_redPlayerNode->goalNum() > m_bluePlayerNode->goalNum()) {
+             winner = m_redPlayerUsername;
+         } else if (m_bluePlayerNode->goalNum() > m_redPlayerNode->goalNum()) {
+             winner = m_bluePlayerUsername;
+         } else {
+             winner = "";
+         }
+
+
+         if (!winner.isEmpty() && winner != "") {
+            emit winnerDecided(winner);
+         }
     }
 }
 
@@ -280,9 +302,10 @@ void Game::updateScoreTime(int goalsPN1, int goalsPN2, int timeLeft)
 
 void Game::onGameOver(int goalsPNR, int goalsPNB)
 {
+
+
     emit gameOver(goalsPNR, goalsPNB);
 }
-
 void Game::onTimeOver()
 {
     if (m_isServer && !m_gameOverHandled) {
@@ -290,6 +313,7 @@ void Game::onTimeOver()
         endGame();
     }
 }
+
 
 PlayerNode *Game::getRedPlayerNode() const
 {

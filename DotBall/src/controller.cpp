@@ -3,6 +3,8 @@
 #include <QDataStream>
 #include <QJsonDocument>
 #include <QJsonParseError>
+#include <QJsonArray>
+
 #include <QJsonObject>
 
 Controller::Controller(QObject *parent)
@@ -38,10 +40,10 @@ void Controller::receiveJson() {
     for (;;) {
         socketStream.startTransaction();
         socketStream >> jsonData;
-
+        QJsonParseError parseError;
+        const QJsonDocument jsonDoc = QJsonDocument::fromJson(jsonData, &parseError);
         if (socketStream.commitTransaction()) {
-            QJsonParseError parseError;
-            const QJsonDocument jsonDoc = QJsonDocument::fromJson(jsonData, &parseError);
+
             if (parseError.error == QJsonParseError::NoError) {
                 if (jsonDoc.isObject())
                     emit jsonReceived(jsonDoc.object());
@@ -53,6 +55,8 @@ void Controller::receiveJson() {
         } else {
             break;
         }
+
+
     }
 
 }

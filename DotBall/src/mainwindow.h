@@ -1,6 +1,7 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 #include "game.h"
+#include "bestPlayers.h"
 #include <QMainWindow>
 #include <QWidget>
 #include <QListWidget>
@@ -61,18 +62,14 @@ private slots:
     void handleLeaveBlue();
     void onRadioButtonTimer(bool checked);
     void onRadioButtonGoals(bool checked);
+    void handleWinner(QString winner);
     void clearInput();
-
-    //dasdd
-    //void onGameLaunch();
 
     void onLobbyChanged(const QList<QString> &redTeam, const QList<QString> &blueTeam);
     void onLobbyChangedClient(const QList<QString> &redTeam, const QList<QString> &blueTeam);
     void onPlayerSelectedTeam(const QString &username, const QString &team);
     void onPlayerLeftTeam(const QString &username, const QString &team);
 
-
-    //server client deo
     void onHostLeft();
     void attemptConnection();
     bool attemptJoin(const QString &username, const QString &code);
@@ -98,6 +95,9 @@ private:
     bool m_isClient;
     bool m_hostRed;
     Game* m_game = nullptr;
+    BestPlayers* m_bestPlayers;
+    Controller* m_controller;
     bool m_clientReadyFlag;
+    bool gameOver = false;
 };
 #endif // MAINWINDOW_H

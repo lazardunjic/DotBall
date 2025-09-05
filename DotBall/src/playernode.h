@@ -27,6 +27,7 @@ public:
     bool moving() const;
     void setSpeed(const QVector2D &newSpeed);
     int goalNum();
+
     void increaseScore();
     void processGoal();
     QGraphicsLineItem *getDissalowedLine() const;

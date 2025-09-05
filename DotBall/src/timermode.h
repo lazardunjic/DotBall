@@ -10,8 +10,8 @@ class TimerMode : public Mode {
     Q_OBJECT
 private:
     int m_time;
-    int m_remainingTime;        // Preostalo vreme u sekundama
-    QTimer* m_timer; // Interni tajmer za odbrojavanje
+    int m_remainingTime;
+    QTimer* m_timer;
 public:
     explicit TimerMode(int t, QObject* parent = nullptr);
     ~TimerMode();

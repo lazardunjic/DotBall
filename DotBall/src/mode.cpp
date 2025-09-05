@@ -1,7 +1,7 @@
 #include "mode.h"
 
 Mode::Mode(QObject* parent)
-    : QObject(parent) // Poziv konstruktora QObject-a
+    : QObject(parent)
 {}
 
 Mode::~Mode() {}

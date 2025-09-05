@@ -9,6 +9,7 @@
 #include "movingcontrol.h"
 #include "server.h"
 #include "client.h"
+#include "lobbywindow.h"
 
 enum Goal{
     LEFT_PLAYER_SCORED,
@@ -20,7 +21,7 @@ class Game : public QObject
 {
     Q_OBJECT
 public:
-    Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* server, Client* client);
+    Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* server, Client* client, const QString &redPlayer, const QString &bluePlayer);
     ~Game();
 
     void beginGame();
@@ -41,6 +42,7 @@ public:
     PlayerNode *getRedPlayerNode() const;
 
 
+
 protected:
 
     //void closeEvent(QCloseEvent *event) override;
@@ -55,6 +57,8 @@ protected:
 
 signals:
     void gameOver(int goalsPNR, int goalsPNB);
+    void winnerDecided(const QString &username);
+
 
 
 public slots:
@@ -78,6 +82,8 @@ private:
     Server *m_server;
     Client *m_client;
     bool m_timerFlag = false;
+    QString m_bluePlayerUsername;
+    QString m_redPlayerUsername;
 };
 
 #endif // GAME_H
