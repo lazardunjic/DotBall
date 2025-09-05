@@ -101,7 +101,6 @@ void Server::broadcast(const QJsonObject &message, Controller *exclude) {
     for (Controller *worker : m_clients) {
         if (worker == exclude)
             continue;
-
         sendJson(worker, message);
     }
 }
@@ -488,9 +487,12 @@ void Server::sendLeaderboard() {
 
     msg["players"] = playersArray;
 
-
-  broadcast(msg, nullptr); // šaljemo svima
+    qDebug() << "[SERVER] Sending leaderboard:"
+             << QJsonDocument(msg).toJson(QJsonDocument::Compact);
+    emit leaderboardUpdated(m_leaderboard);
+    broadcast(msg, nullptr);
 }
+
 
 
 

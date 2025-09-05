@@ -50,8 +50,9 @@ signals:
     void leaderboardReceived(const QList<QPair<QString,int>> &leaderboard);
 
 
-private:
+public:
     QTcpSocket *m_socket;
+private:
     NewGameSettings m_settings;
     bool m_joined;
     bool m_hostLeft;

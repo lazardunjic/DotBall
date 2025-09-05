@@ -149,12 +149,7 @@ void MainWindow::onGameReady()
     connect(m_game, &Game::winnerDecided, this, &MainWindow::handleWinner);
 
     connect(m_server, &Server::leaderboardUpdated,m_bestPlayers, &BestPlayers::setLeaderboard);
-    connect(m_client, &Client::leaderboardReceived,
-            m_bestPlayers, &BestPlayers::setLeaderboard);
-
-
-
-
+    connect(m_client, &Client::leaderboardReceived,m_bestPlayers, &BestPlayers::setLeaderboard);
 
     ui->graphicsView->setScene(m_game->field());
     ui->graphicsView->setRenderHint(QPainter::Antialiasing);
@@ -272,21 +267,24 @@ void MainWindow::handleGameOver(int goalsPN1, int goalsPN2)
     animation->setEndValue(1.0);
     animation->start(QAbstractAnimation::DeleteWhenStopped);
 
+
     dialog.exec();
-
-
-    if(m_isHost && m_server){
-        m_server->stopServer();
-        m_isHost = false;
-    }
-    m_client->disconnectFromServer();
-
 
     clearInput();
 
     this->setFixedSize(1100,800);
     ui->stackedWidget->setFixedSize(1100,800);
     ui->stackedWidget->setCurrentWidget(ui->firstpage);
+
+    //m_client->m_socket->flush();
+
+    if(m_isHost && m_server){
+        m_server->stopServer();
+        m_isHost = false;
+    }
+     m_client->disconnectFromServer();
+
+
 }
 
 

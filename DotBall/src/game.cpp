@@ -104,6 +104,7 @@ void Game::endGame()
     m_timer->stop();
 
     if(m_isServer){
+        m_server->sendLeaderboard();
          m_server->sendGameOver(m_redPlayerNode->goalNum(), m_bluePlayerNode->goalNum());
          emit gameOver(m_redPlayerNode->goalNum(), m_bluePlayerNode->goalNum());
 
