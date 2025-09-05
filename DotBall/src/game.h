@@ -58,6 +58,7 @@ signals:
 
 
 public slots:
+    void unfreezeGame(float factor, bool timerFlag);
     void updatePositions(QPointF posPN1, QPointF posPN2, QPointF posBall, int blueShootCircle, int redShootCircle);
     void updateScoreTime(int goalsPN1,int goalsPN2,int timeLeft);
     void onGameOver(int goalsPNR, int goalsPNB);
@@ -76,6 +77,7 @@ private:
     bool m_gameOverHandled = false;
     Server *m_server;
     Client *m_client;
+    bool m_timerFlag = false;
 };
 
 #endif // GAME_H

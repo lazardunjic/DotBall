@@ -208,7 +208,7 @@ void PlayerNode::timerOutEvent()
     if (m_pressedKeys->contains(Qt::Key_Down))  dy += 1.0;
 
     if (dx != 0 || dy != 0) {
-        addSpeed(dx, dy);
+        addSpeed(m_moveFactor*dx, m_moveFactor*dy);
     } else {
         m_moving = false;
     }
@@ -263,6 +263,11 @@ void PlayerNode::processShotCircle(const int penWidth)
     m_shotCirclePen->setWidth(penWidth);
     m_shotCircle->setPen(*m_shotCirclePen);
     moveShotCircle();
+}
+
+void PlayerNode::setMoveFactor(float factor)
+{
+    m_moveFactor = factor;
 }
 
 

@@ -15,6 +15,8 @@ Game::Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* ser
     , m_client(client)
 
 {
+    connect(m_server, &Server::unfreezeGame, this, &Game::unfreezeGame);
+    connect(m_client, &Client::unfreezeGame, this, &Game::unfreezeGame);
     connect(m_client, &Client::updatePositions, this, &Game::updatePositions);
     connect(m_client, &Client::updateScoreTime, this, &Game::updateScoreTime);
     connect(m_client, &Client::clientGameOver, this, &Game::gameOver);
@@ -77,11 +79,10 @@ Game::Game(NewGameSettings* settings, bool isServer, bool isHostRed, Server* ser
 
     m_timer = new QTimer();
     m_timer->setInterval(15);
+
     m_timer->start();
 
     m_field->connect(m_timer, &QTimer::timeout, this, &Game::playGame);
-
-
 }
 
 Game::~Game()
@@ -240,6 +241,20 @@ void Game::setBeginingPositions()
     m_ball->setSpeed({0,0});
     m_bluePlayerNode->setPos(m_field->firstPlayerStartingPos());
     m_redPlayerNode->setPos(m_field->secondPlayerStartingPos());
+}
+
+void Game::unfreezeGame(float factor, bool timerFlag)
+{
+    if(m_isServer){
+        m_redPlayerNode->setMoveFactor(factor);
+        m_bluePlayerNode->setMoveFactor(factor);
+        m_timerFlag = timerFlag;
+    }else{
+        m_redPlayerNode->setMoveFactor(factor);
+        m_bluePlayerNode->setMoveFactor(factor);
+        m_timerFlag = timerFlag;
+    }
+    //OVDE RESETUJ TAJMER
 }
 
 void Game::updatePositions(QPointF posPN1, QPointF posPN2, QPointF posBall, int blueShootCircle, int redShootCircle)

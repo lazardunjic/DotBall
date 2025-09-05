@@ -43,6 +43,7 @@ signals:
     void lobbyUpdated(const QList<QString> &redTeam, const QList<QString> &blueTeam);
     void playerJoined(const QString &username);
     void playerLeftGame(const QString &username, const QString &team);
+    void unfreezeGame(float factor, bool flag);
 
 public slots:
     bool startServer(quint16 port);

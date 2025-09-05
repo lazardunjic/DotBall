@@ -36,6 +36,7 @@ public:
     void setPressedKeys(QSet<int> newPressedKeys);
     int shotCirclePenWidth() const;
     void processShotCircle(const int penWidth);
+    void setMoveFactor(float factor);
 
 private:
     void setOldPos();
@@ -64,6 +65,7 @@ private:
     bool m_shotPossible = true;
     bool m_moving = false;
     bool m_hitBounds = false;
+    float m_moveFactor = 0;
 };
 
 #endif // PLAYERNODE_H

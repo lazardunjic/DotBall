@@ -274,7 +274,11 @@ void Server::updateLobby(QList<QString> &red, QList<QString> &blue, const QStrin
 void Server::startNewGame() {
     QJsonObject startMessage;
     startMessage["type"] = "start_game";
+    startMessage["moveFactor"] = 1;
+    startMessage["timerFlag"] = true;
     startMessage["message"] = "Game is starting!";
+
+    emit unfreezeGame(1, true);
     broadcast(startMessage, nullptr);
 
     m_readyCount = 0;
