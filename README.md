@@ -5,6 +5,8 @@
 ---
 Fudbalska multiplayer igrica u 2D. Igrači se kreću po terenu, mogu da dodaju loptu i da šutnu. Imaće 2 moda, vremenski i do određenog broja golova.
 
+### [DEMO](https://www.youtube.com/)
+
 Članovi:
  - <a href="https://gitlab.com/lazardunjic">Lazar Dunjić 265/2021</a>
  - <a href="https://gitlab.com/arsiccana">Ana Arsić 99/2021</a>
