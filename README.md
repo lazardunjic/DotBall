@@ -29,6 +29,14 @@ Jednostavna, ali taktički zahtevna, DotBall kombinuje brzinu i preciznost, stva
 
 4. Pokreni aplikaciju.
 
+**Kontrole**
+
+Kretanje igrača: 
+  `↑` `↓` `←` `→`
+
+Šut: `Space`
+
+
 
 
 ### [DEMO](https://www.youtube.com/)
