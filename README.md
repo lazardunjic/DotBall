@@ -2,7 +2,9 @@
   <img src="DotBall/images/banner.gif">
 </p>
 
----
+
+**DOTBALL**
+
 DotBall je dinamična fudbalska igra u kojoj se igrači nadmeću na terenu u pokušaju da postignu što više golova. Svaki igrač može slobodno da se kreće i da snažnim udarcem pokuša da savlada protivnika.
 
 Igra nudi dva različita režima:
@@ -13,9 +15,25 @@ Mod do određenog broja golova - u kojem pobedu odnosi ekipa koja prva dostigne 
 
 Jednostavna, ali taktički zahtevna, DotBall kombinuje brzinu i preciznost, stvarajući uzbudljivo iskustvo za sve ljubitelje fudbalskih arkadnih igara.
 
+
+
+**Instalacija i pokretanje**
+
+1. Kloniraj repozitorijum:
+
+   git clone https://gitlab.com/matf-bg-ac-rs/projects-2024-2025/DotBall
+
+2. Instaliraj potrebne Qt biblioteke (ako već nisu instalirane).
+
+3. Otvori projekat u **Qt Creator-u** (otvori fajl `CMakeLists.txt`).
+
+4. Pokreni aplikaciju.
+
+
+
 ### [DEMO](https://www.youtube.com/)
 
-Članovi:
+**Članovi:**
  - <a href="https://gitlab.com/lazardunjic">Lazar Dunjić 265/2021</a>
  - <a href="https://gitlab.com/arsiccana">Ana Arsić 99/2021</a>
  - <a href="https://gitlab.com/matejasilva">Mateja Milošević 31/2021</a>
