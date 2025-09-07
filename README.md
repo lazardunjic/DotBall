@@ -3,7 +3,15 @@
 </p>
 
 ---
-Fudbalska multiplayer igrica u 2D. Igrači se kreću po terenu, mogu da dodaju loptu i da šutnu. Imaće 2 moda, vremenski i do određenog broja golova.
+DotBall je dinamična fudbalska igra u kojoj se igrači nadmeću na terenu u pokušaju da postignu što više golova. Svaki igrač može slobodno da se kreće i da snažnim udarcem pokuša da savlada protivnika.
+
+Igra nudi dva različita režima:
+
+Vremenski mod - gde je cilj postići što više golova u ograničenom vremenu.
+
+Mod do određenog broja golova - u kojem pobedu odnosi ekipa koja prva dostigne zadati broj pogodaka.
+
+Jednostavna, ali taktički zahtevna, DotBall kombinuje brzinu i preciznost, stvarajući uzbudljivo iskustvo za sve ljubitelje fudbalskih arkadnih igara.
 
 ### [DEMO](https://www.youtube.com/)
 
