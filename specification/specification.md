@@ -3,15 +3,15 @@
 
 **Kratak opis igre:**  
 <div style="text-align: justify;">
-Igra "DotBall" je multiplayer igrica koju mogu da igraju 2 ili 4 igrača. Svaki igrač na tabli (terenu)
+Igra "DotBall" je multiplayer igrica koju mogu da igraju 2 igrača. Svaki igrač na tabli (terenu)
 predstavljen je krugom, igrači su podeljeni u timove, manji krug predstavlja loptu i cilj igre je
 dati što više golova protivniku i pobediti ga. Igrači se kreću po terenu i imaju mogućnost
 šutiranja lopte ako je ona dovoljno blizu. Postoje dva moda za igru, jedan je na vreme dok je
 drugi na broj postignutih golova. Jedan igrač je vlasnik igre(host) i on pri pokretanju nove igre
-bira ukupan broj igrača, mod igre i na kraju generiše kod za igru koji prosleđuje ostalim
-igračima. Ostali igrači se povezuju u igru koristeći dobijeni kod i igra može da počne. Takođe,
+bira mod igre i na kraju generiše kod za igru koji zajendo sa IP adresom servera prosleđuje drugom 
+igraču, koji se povezuje u igru koristeći dobijeni kod i IP adresu i igra može da počne. Takođe,
 po svakoj završenoj partiji automatski se čuva učinak igrača i svaki korisnik ima mogućnost da
-vidi 10 najboljih igrača klikom na opciju "Best players" u glavnom meniju. U glavnom meniju
+vidi listu najboljih igrača klikom na opciju "Best players" u glavnom meniju. U glavnom meniju
 takođe postoji opcija "Help", koja se odnosi na pravila igre i "Game settings", koja omogućava
 podešavanje same aplikacije.
 </div>
@@ -252,4 +252,4 @@ najnovijih podataka o rezultatima.
 
 ## Dijagram klasa
 
-<img src="dijagram_klasa1.png">
+<img src="dijagram_klasa.jpg">
