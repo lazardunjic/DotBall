@@ -39,7 +39,7 @@ MainWindow::MainWindow(QWidget *parent)
     , m_isClient(false)
     , m_hostRed(false)
     , m_clientReadyFlag(false)
-    ,m_bestPlayers(new BestPlayers(this))
+    , m_bestPlayers(new BestPlayers(this))
 
 
 {
@@ -77,6 +77,9 @@ void MainWindow::setUpAudio() {
     player->setSource(QUrl("qrc:/sounds/AylexEnergizer.mp3"));
     audioOutput->setVolume(0.3);
     player->play();
+
+    if(player->mediaStatus() == QMediaPlayer::EndOfMedia)
+        player->deleteLater();
 }
 
 void MainWindow::setUpConnections() {
