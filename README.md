@@ -39,7 +39,7 @@ Kretanje igrača:
 
 
 
-### [DEMO](https://www.youtube.com/)
+### [DEMO ](https://drive.google.com/file/d/1w6MI2Fa4HFGvWLxSt2aNa9RemB7CScCB/view?usp=drivesdk)
 
 **Članovi:**
  - <a href="https://gitlab.com/lazardunjic">Lazar Dunjić 265/2021</a>
