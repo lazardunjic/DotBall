@@ -30,9 +30,9 @@ signals:
 
 
 private:
-    QList<QString> m_redTeamList; // Lista za crveni tim
-    QList<QString> m_blueTeamList; // Lista za plavi tim
-    int m_maxPlayersPerTeam=1; //default neka bude 1
+    QList<QString> m_redTeamList;
+    QList<QString> m_blueTeamList;
+    int m_maxPlayersPerTeam=1;
 
 };
 

@@ -23,7 +23,7 @@ public:
     int getGoalNum() const;
     void increaseScore();
 
-protected: //changed to protected because of class Host
+protected:
     int goalNum = 0;
     QString m_username;
     std::pair<float, float> m_position;
@@ -31,9 +31,6 @@ protected: //changed to protected because of class Host
     float m_shotRadius;
     float m_speed;
     GameSett m_gameSett;
-
-
-
 };
 
 #endif // PLAYER_H

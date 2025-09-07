@@ -49,7 +49,7 @@ set(PROJECT_SOURCES
         src/help.ui
 
         src/game.h src/game.cpp
-        src/host.h src/host.cpp
+
         src/newGameSettings.h src/newGameSettings.cpp
 
 

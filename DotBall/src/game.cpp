@@ -279,9 +279,11 @@ void Game::unfreezeGame(float factor)
     if(m_isServer){
         m_redPlayerNode->setMoveFactor(factor);
         m_bluePlayerNode->setMoveFactor(factor);
+        qDebug() << "Server faktor: " << factor;
     }else{
         m_redPlayerNode->setMoveFactor(factor);
         m_bluePlayerNode->setMoveFactor(factor);
+        qDebug() << "Client faktor: " << factor;
     }
 }
 
@@ -351,7 +353,6 @@ NewGameSettings* Game::settings() const
 
 int Game::getElapsedTime() const
 {
-    //TO DO
     return 1;
 }
 
